@@ -1,14 +1,18 @@
 ---
-layout: default
+layout: snail-cafe
 ---
-<article class="post">
-  <header class="post__header">
-    <p class="eyebrow">{{ page.date | date: "%Y年%m月%d日" }} · {{ page.tags | array_to_sentence_string }}</p>
-    <h1 class="post__title">{{ page.title }}</h1>
-    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+<article class="snail-cafe-post solarpunk-shell">
+  <a class="snail-cafe-post__back" href="{{ '/snail-cafe/blog/' | relative_url }}"><span aria-hidden="true">←</span> 返回咖啡馆日志</a>
+  <header class="snail-cafe-post__header">
+    <p class="snail-cafe-kicker">{{ page.date | date: "%Y年%m月%d日" }}{% if page.tags.size > 0 %} · {{ page.tags | array_to_sentence_string }}{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p>{{ page.summary }}</p>{% endif %}
   </header>
-
-  <div class="post__content">
-    {{ content }}
+  <div class="snail-cafe-post__content">
+    {{ content | replace: '<pre', '<pre tabindex="0"' }}
   </div>
+  <footer class="snail-cafe-post__footer">
+    <a href="{{ '/snail-cafe/blog/' | relative_url }}">继续阅读其他日志</a>
+    <a href="{{ '/feed.xml' | relative_url }}">通过 RSS 订阅</a>
+  </footer>
 </article>

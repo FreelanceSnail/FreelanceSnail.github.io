@@ -33,6 +33,21 @@ navigation:
   - name: 关于
     url: /about/
 
+snail_cafe_navigation:
+  - name: 首页
+    url: /snail-cafe/
+  - name: 日志
+    url: /snail-cafe/blog/
+  - name: 量化实验室
+    url: /snail-cafe/lab/
+    children:
+      - name: 动量轮动
+        url: /snail-cafe/lab/momentum-rotation/
+      - name: 净值曲线
+        url: /snail-cafe/lab/nav-chart/
+  - name: 关于
+    url: /snail-cafe/about/
+
 plugins:
   - jekyll-feed
 

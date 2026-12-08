@@ -18,6 +18,13 @@ Create a new file under `.scratch/<feature-slug>/` (creating the directory if ne
 
 Read the file at the referenced path. The user will normally pass the path or the issue number directly.
 
+## Implementation issue lifecycle
+
+- Implementation issues use `Status: ready-for-agent`, `Status: in-progress`, and `Status: closed`. The five triage roles in `triage-labels.md` classify incoming work; they do not replace this implementation lifecycle.
+- Before starting implementation, read every ticket listed in `Blocked by:` and confirm that each one is `closed`. If any prerequisite is not closed, stop before changing implementation files: close it only after verifying its completion evidence, or ask the user to resolve the dependency. Never treat committed code alone as proof that the ticket was closed.
+- When work starts, set the referenced ticket to `in-progress`. When its acceptance checks pass, check off its acceptance items, append verification evidence under `## Comments`, and set it to `closed` as part of the same delivery.
+- A ticket reference is not permission to bypass its dependencies. Skills such as `/implement` must apply this gate even when the referenced ticket itself says `ready-for-agent`.
+
 ## Wayfinding operations
 
 Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.

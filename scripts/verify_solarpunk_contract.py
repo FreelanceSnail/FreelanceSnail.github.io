@@ -3,6 +3,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 
 
@@ -57,6 +58,9 @@ class ParsedPage(HTMLParser):
     def __init__(self, html: str) -> None:
         super().__init__()
         self.links: list[dict[str, str | None]] = []
+        self.canonical_hrefs: list[str] = []
+        self.meta_descriptions: list[str] = []
+        self.meta_refresh: list[str] = []
         self.ids: set[str] = set()
         self.svg_count = 0
         self._text: list[str] = []
@@ -65,6 +69,14 @@ class ParsedPage(HTMLParser):
         attributes = dict(attrs)
         if tag == "a":
             self.links.append(attributes)
+        if tag == "link" and attributes.get("rel") == "canonical":
+            if href := attributes.get("href"):
+                self.canonical_hrefs.append(href)
+        if tag == "meta" and attributes.get("http-equiv") == "refresh":
+            if content := attributes.get("content"):
+                self.meta_refresh.append(content)
+        if tag == "meta" and attributes.get("name") == "description":
+            self.meta_descriptions.append(attributes.get("content") or "")
         if element_id := attributes.get("id"):
             self.ids.add(element_id)
         if tag == "svg":
@@ -217,6 +229,130 @@ class SolarPunkContractTest(unittest.TestCase):
                             any(link.get("href") == expected_href for link in matching_links),
                             f"The {relation} link must target {expected_href}",
                         )
+
+
+class SnailCafeContractTest(unittest.TestCase):
+    POSTS = (
+        (
+            "2026/06/29/v2raya-geoip-geosite-dat-missing/",
+            "v2raya更新后丢失geoip.dat和geosite.dat的问题解决",
+            "循环自引用的符号链接",
+        ),
+        (
+            "2025/05/05/resetting-the-snail/",
+            "重启：蜗牛咖啡馆",
+            "将博客清空重建，是一次必要的“减法”",
+        ),
+    )
+
+    def assert_cafe_context(self, html: str, page: ParsedPage) -> None:
+        self.assertIn("蜗牛咖啡馆", page.text)
+        self.assertIn("← SolarPunkAI", page.text)
+        for href in (
+            "/snail-cafe/",
+            "/snail-cafe/blog/",
+            "/snail-cafe/lab/",
+            "/snail-cafe/lab/momentum-rotation/",
+            "/snail-cafe/lab/nav-chart/",
+            "/snail-cafe/about/",
+            "/",
+        ):
+            self.assertTrue(
+                any(link.get("href") == href for link in page.links),
+                f"Snail Cafe navigation must link to {href}",
+            )
+        for href in ("#manifesto", "#solutions", "#boundaries"):
+            self.assertFalse(
+                any(link.get("href") == href for link in page.links),
+                f"Snail Cafe navigation must not reuse the SolarPunkAI anchor {href}",
+            )
+        self.assertIn('href="/feed.xml"', html)
+        self.assertIn("https://github.com/FreelanceSnail", html)
+
+    def test_cafe_home_preserves_original_content_in_the_new_context(self) -> None:
+        html, page = read_page("snail-cafe/index.html")
+
+        self.assert_cafe_context(html, page)
+        self.assertIn(
+            "一个极简、安静的角落，用来记录长期投资、自由职业实践、哲学思考与学习笔记。",
+            page.text,
+        )
+        for title, description in (
+            ("投资笔记", "自下而上的研究、资产配置、风控节奏。"),
+            ("自由职业生活", "从项目到产品，从习惯到系统"),
+            ("哲学感悟", "在不确定中寻找秩序"),
+            ("学习日志", "学习方法、读书卡片和技能拆解"),
+        ):
+            self.assertIn(title, page.text)
+            self.assertIn(description, page.text)
+        self.assertIn("最新咖啡馆日志", page.text)
+        self.assertIn("量化实验室", page.text)
+        for _, title, _ in self.POSTS:
+            self.assertIn(title, page.text)
+
+    def test_cafe_archive_and_about_are_complete_and_isolated(self) -> None:
+        archive_html, archive = read_page("snail-cafe/blog/index.html")
+        self.assert_cafe_context(archive_html, archive)
+        for permalink, title, _ in self.POSTS:
+            self.assertIn(title, archive.text)
+            self.assertTrue(any(link.get("href") == f"/{permalink}" for link in archive.links))
+
+        about_html, about = read_page("snail-cafe/about/index.html")
+        self.assert_cafe_context(about_html, about)
+        self.assertIn("关于蜗牛咖啡馆", about.text)
+        self.assertIn("计算机专业本硕", about.text)
+        self.assertIn("仅使用自有资金，不替任何其他人打理", about.text)
+        self.assertIn("如果你也在做类似的探索，欢迎交流。", about.text)
+
+    def test_posts_keep_their_permalinks_and_use_the_cafe_layout(self) -> None:
+        for permalink, title, body_marker in self.POSTS:
+            with self.subTest(permalink=permalink):
+                html, page = read_page(f"{permalink}index.html")
+                self.assert_cafe_context(html, page)
+                self.assertIn(title, page.text)
+                self.assertIn(body_marker, page.text)
+                self.assertTrue(
+                    page.meta_descriptions and all(page.meta_descriptions),
+                    "Every post must retain a non-empty meta description",
+                )
+                if permalink.startswith("2026/"):
+                    self.assertIn('<pre tabindex="0"', html)
+                self.assertTrue(
+                    any(link.get("href") == "/snail-cafe/blog/" for link in page.links),
+                    "Every post must offer a route back to the cafe archive",
+                )
+
+    def test_feed_still_publishes_the_existing_posts(self) -> None:
+        feed = (SITE_ROOT / "feed.xml").read_text(encoding="utf-8")
+        for permalink, title, _ in self.POSTS:
+            self.assertIn(title, feed)
+            self.assertRegex(feed, rf"https?://[^<\s]+/{re.escape(permalink)}")
+
+    def test_legacy_default_layout_keeps_its_original_navigation(self) -> None:
+        _, page = read_page("dashboard/index.html")
+        for href in ("/blog/", "/about/"):
+            self.assertTrue(any(link.get("href") == href for link in page.links))
+        self.assertFalse(any(link.get("href") == "/snail-cafe/blog/" for link in page.links))
+
+    def test_cafe_lab_navigation_targets_exist(self) -> None:
+        for route in ("snail-cafe/lab/", "snail-cafe/lab/momentum-rotation/", "snail-cafe/lab/nav-chart/"):
+            with self.subTest(route=route):
+                self.assertTrue((SITE_ROOT / route / "index.html").is_file())
+
+    def test_legacy_blog_and_about_pages_redirect_with_fallbacks(self) -> None:
+        for legacy_path, target in (
+            ("blog/", "/snail-cafe/blog/"),
+            ("about/", "/snail-cafe/about/"),
+        ):
+            with self.subTest(legacy_path=legacy_path):
+                _, page = read_page(f"{legacy_path}index.html")
+                self.assertEqual([f"0; url={target}"], page.meta_refresh)
+                self.assertEqual([f"https://snail-cafe.cn{target}"], page.canonical_hrefs)
+                self.assertTrue(
+                    any(link.get("href") == target for link in page.links),
+                    f"The legacy {legacy_path} page must include a manual "
+                    f"fallback to {target}",
+                )
 
 
 if __name__ == "__main__":

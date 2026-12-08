@@ -39,7 +39,7 @@
 
 ### Issue tracker
 
-Issues are tracked as local Markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
+Issues are tracked as local Markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`. Triage labels describe review state; implementation issues additionally follow that document's ready → in-progress → closed lifecycle and dependency gate.
 
 ### Triage labels
 

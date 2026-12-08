@@ -54,4 +54,4 @@ cover_image: /assets/images/cover-your-image.svg
 
 ---
 
-_本文首发于 [蜗牛咖啡馆](/)。_
+_本文首发于 [蜗牛咖啡馆](/snail-cafe/)。_

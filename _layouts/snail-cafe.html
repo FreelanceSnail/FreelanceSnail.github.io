@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != '/snail-cafe/' %}{{ page.title }} · {% endif %}蜗牛咖啡馆</title>
+  <meta name="description" content="{{ page.description | default: page.summary | default: '记录长期投资、自由职业实践、哲学思考与学习笔记。' | strip_html | normalize_whitespace }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="蜗牛咖啡馆 RSS" href="{{ '/feed.xml' | relative_url }}">
+</head>
+<body class="solarpunk-body snail-cafe-body">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="snail-cafe-header">
+    <div class="solarpunk-shell snail-cafe-header__inner">
+      <a class="snail-cafe-brand" href="{{ '/snail-cafe/' | relative_url }}" aria-label="蜗牛咖啡馆首页">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="17" cy="17" r="10"></circle>
+          <path d="M17 12a5 5 0 1 0 5 5c0-2-1.5-3-3-3M5 30c4-4 8-4 12-2 4 2 8 2 13 0h6M32 27v-5m3 5v-7M31 22h2m1-2h2"></path>
+        </svg>
+        <span><strong>蜗牛咖啡馆</strong><small>SNAIL CAFÉ</small></span>
+      </a>
+      <nav class="snail-cafe-nav" aria-label="蜗牛咖啡馆主导航">
+        {% for item in site.snail_cafe_navigation %}
+          {% if item.children %}
+            <div class="snail-cafe-nav__dropdown">
+              <a class="snail-cafe-nav__link{% if page.url == item.url %} snail-cafe-nav__link--active{% endif %}" href="{{ item.url | relative_url }}">{{ item.name }}<span aria-hidden="true">⌄</span></a>
+              <div class="snail-cafe-nav__menu">
+                {% for child in item.children %}
+                  <a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.name }}</a>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <a class="snail-cafe-nav__link{% if page.url == item.url or page.layout == 'post' and item.url == '/snail-cafe/blog/' %} snail-cafe-nav__link--active{% endif %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a>
+          {% endif %}
+        {% endfor %}
+        <a class="snail-cafe-nav__home" href="{{ '/' | relative_url }}">← SolarPunkAI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="snail-cafe-main">
+    {{ content }}
+  </main>
+
+  <footer class="snail-cafe-footer">
+    <div class="solarpunk-shell snail-cafe-footer__inner">
+      <p><strong>蜗牛咖啡馆</strong><span>一边认真投资，一边自由生活。</span></p>
+      <p><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a><a href="https://github.com/FreelanceSnail">GitHub <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </footer>
+</body>
+</html>

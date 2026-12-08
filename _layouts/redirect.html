@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · 蜗牛咖啡馆</title>
+  <meta name="description" content="页面已迁至 {{ page.redirect_to }}">
+  <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+  <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body class="solarpunk-body snail-cafe-body">
+  <main class="snail-cafe-redirect solarpunk-shell">
+    <p class="snail-cafe-kicker">SNAIL CAFÉ · REDIRECT</p>
+    <h1>继续前往<br>你的目的地。</h1>
+    <p>正在自动跳转。如果没有跳转，请继续下面的链接。</p>
+    <a class="snail-cafe-button" href="{{ page.redirect_to | relative_url }}">继续前往 {{ page.redirect_to }} <span aria-hidden="true">→</span></a>
+  </main>
+</body>
+</html>
