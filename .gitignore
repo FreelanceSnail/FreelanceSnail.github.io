@@ -44,3 +44,5 @@ var/
 .vscode/
 *.swp
 *.swo
+
+.scratch/
