@@ -1,0 +1,33 @@
+---
+layout: solarpunk
+---
+<div class="solarpunk-document solarpunk-shell">
+  <a class="solarpunk-document__back" href="{{ '/#solutions' | relative_url }}">
+    <span aria-hidden="true">←</span> 返回工程方案
+  </a>
+
+  <header class="solarpunk-document__header">
+    <p class="solarpunk-kicker">ENGINEERING NOTE · {{ page.category }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="solarpunk-document__summary">{{ page.summary }}</p>
+  </header>
+
+  <div class="solarpunk-document__layout">
+    <aside class="solarpunk-document__aside" aria-labelledby="document-highlights">
+      <h2 id="document-highlights">本篇要点 / AT A GLANCE</h2>
+      <ul class="solarpunk-document__highlights">
+        {% for highlight in page.highlights %}
+          <li>{{ highlight }}</li>
+        {% endfor %}
+      </ul>
+    </aside>
+
+    <article class="solarpunk-document__content">
+      {{ content }}
+      <footer class="solarpunk-document__footer">
+        <p>SolarPunkAI 工程方案 · {{ page.category }}</p>
+        <a href="{{ '/#manifesto' | relative_url }}">重读理念宣言 <span aria-hidden="true">↗</span></a>
+      </footer>
+    </article>
+  </div>
+</div>

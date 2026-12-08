@@ -1,9 +1,22 @@
-title: 蜗牛咖啡馆
-description: 一个简单、自由的个人blog，用来分享投资、自由职业、学习笔记和胡思乱想。
+title: SolarPunkAI
+description: 面向每个人的开放个人 AI 理念与工程方案：低门槛、可替换、可验证，并始终保留数字退出权。
 lang: zh-CN
-url: ""
+url: "https://snail-cafe.cn"
 baseurl: ""
 permalink: /:year/:month/:day/:title/
+
+collections:
+  solarpunk:
+    output: true
+    permalink: /solarpunk/:name/
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: solarpunk
+    values:
+      layout: solarpunk-document
 
 navigation:
   - name: 首页

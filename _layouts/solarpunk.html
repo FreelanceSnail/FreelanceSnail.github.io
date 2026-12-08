@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body class="solarpunk-body">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="solarpunk-header">
+    <div class="solarpunk-shell solarpunk-header__inner">
+      <a class="solarpunk-brand" href="{{ '/' | relative_url }}" aria-label="SolarPunkAI 首页">
+        <svg class="solarpunk-brand__sun" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="5"></circle>
+          <path d="M16 2v5M16 25v5M2 16h5M25 16h5M6.1 6.1l3.5 3.5M22.4 22.4l3.5 3.5M25.9 6.1l-3.5 3.5M9.6 22.4l-3.5 3.5"></path>
+        </svg>
+        <span>SolarPunkAI</span>
+      </a>
+      <nav class="solarpunk-nav" aria-label="SolarPunkAI 主导航">
+        {% if page.url == '/' %}
+          <a href="#manifesto">理念宣言</a>
+          <a href="#solutions">工程方案</a>
+          <a href="#boundaries">边界说明</a>
+        {% else %}
+          <a href="{{ '/#manifesto' | relative_url }}">理念宣言</a>
+          <a href="{{ '/#solutions' | relative_url }}">工程方案</a>
+          <a href="{{ '/#boundaries' | relative_url }}">边界说明</a>
+        {% endif %}
+        <a class="solarpunk-nav__cafe" href="{{ '/snail-cafe/' | relative_url }}">蜗牛咖啡馆 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {{ content }}
+  </main>
+
+  <footer class="solarpunk-footer">
+    <div class="solarpunk-shell solarpunk-footer__inner">
+      <p><strong>SolarPunkAI</strong> · 宣言与文档采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a></p>
+      <p>在开放中建造，也保留离开的自由。<a href="https://github.com/FreelanceSnail">GitHub (@FreelanceSnail) <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </footer>
+</body>
+</html>

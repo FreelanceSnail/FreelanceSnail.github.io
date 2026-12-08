@@ -261,3 +261,1135 @@ pre code {
   .nav { flex-wrap: wrap; }
   .post__title { font-size: 1.5rem; }
 }
+
+/* SolarPunkAI: a sunlit workshop, built with the site's original static CSS. */
+:root {
+  --bg-paper: #F7F5EE;
+  --bg-surface: #EFECE2;
+  --bg-card: #FCFBF7;
+  --ink-primary: #1A231E;
+  --ink-muted: #526158;
+  --brand-forest: #1C4B38;
+  --brand-sage: #3B6E56;
+  --accent-sun: #B77A1E;
+  --border-hairline: #DDD7C7;
+}
+
+.solarpunk-body {
+  --bg: var(--bg-paper);
+  --card: var(--bg-card);
+  --text: var(--ink-primary);
+  --muted: var(--ink-muted);
+  --accent: var(--brand-forest);
+  margin: 0;
+  background:
+    radial-gradient(circle at 84% 7%, rgba(183, 122, 30, 0.09), transparent 26rem),
+    var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.solarpunk-body h1,
+.solarpunk-body h2,
+.solarpunk-body h3,
+.solarpunk-body h4 {
+  color: var(--ink-primary);
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    STSong, Georgia, serif;
+  font-weight: 600;
+}
+
+.solarpunk-body a {
+  color: var(--brand-forest);
+  text-decoration: none;
+}
+
+.solarpunk-body a:hover {
+  text-decoration: none;
+}
+
+.solarpunk-body :focus-visible {
+  outline: 3px solid var(--accent-sun);
+  outline-offset: 4px;
+}
+
+.solarpunk-body ::selection {
+  background: rgba(183, 122, 30, 0.22);
+  color: var(--ink-primary);
+}
+
+.solarpunk-shell {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--brand-forest);
+  color: var(--bg-paper);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  color: var(--bg-paper);
+  transform: translateY(0);
+}
+
+.solarpunk-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid rgba(221, 215, 199, 0.8);
+  background: rgba(247, 245, 238, 0.94);
+  backdrop-filter: blur(14px);
+}
+
+.solarpunk-header__inner {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.solarpunk-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 11px;
+  color: var(--brand-forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.solarpunk-brand__sun {
+  width: 29px;
+  height: 29px;
+  overflow: visible;
+  fill: var(--accent-sun);
+  stroke: var(--accent-sun);
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.solarpunk-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.solarpunk-nav > a:not(.solarpunk-nav__cafe) {
+  position: relative;
+  padding-block: 10px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.solarpunk-nav > a:not(.solarpunk-nav__cafe)::after {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  height: 1px;
+  background: var(--brand-forest);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+.solarpunk-nav > a:not(.solarpunk-nav__cafe):hover {
+  color: var(--brand-forest);
+}
+
+.solarpunk-nav > a:not(.solarpunk-nav__cafe):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.solarpunk-nav__cafe {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  border: 1px solid var(--brand-forest);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.solarpunk-nav__cafe:hover {
+  background: var(--brand-forest);
+  color: var(--bg-paper);
+}
+
+.solarpunk-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(420px, 0.98fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+  min-height: 690px;
+  padding-block: 70px 76px;
+}
+
+.solarpunk-kicker,
+.solarpunk-section__index {
+  margin: 0 0 22px;
+  color: var(--brand-sage);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.solarpunk-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.08em;
+}
+
+.solarpunk-kicker > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-sun);
+  box-shadow: 0 0 0 5px rgba(183, 122, 30, 0.1);
+}
+
+.solarpunk-hero h1 {
+  max-width: 680px;
+  margin: 0;
+  font-size: clamp(48px, 5.4vw, 76px);
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+}
+
+.solarpunk-hero h1 em {
+  color: var(--brand-forest);
+  font-style: normal;
+}
+
+.solarpunk-hero__lead {
+  max-width: 590px;
+  margin: 30px 0 0;
+  color: var(--ink-muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.solarpunk-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  margin-top: 36px;
+}
+
+.solarpunk-button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px 22px;
+  border: 1px solid var(--brand-forest);
+  border-radius: 4px;
+  background: var(--brand-forest);
+  color: var(--bg-paper) !important;
+  font-size: 14px;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.solarpunk-button:hover {
+  background: var(--brand-sage);
+  transform: translateY(-2px);
+}
+
+.solarpunk-text-link {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 14px;
+}
+
+.solarpunk-text-link:hover {
+  border-color: var(--brand-forest);
+}
+
+.solarpunk-hero__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin: 42px 0 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.solarpunk-hero__notes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.solarpunk-hero__notes li::before {
+  color: var(--accent-sun);
+  content: "✦";
+  font-size: 9px;
+}
+
+.solarpunk-architecture {
+  position: relative;
+  margin: 0;
+  padding: 26px 26px 20px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 240px 240px 12px 12px;
+  background: rgba(252, 251, 247, 0.66);
+  box-shadow: 0 22px 70px rgba(28, 75, 56, 0.07);
+}
+
+.solarpunk-architecture__caption,
+.solarpunk-architecture__footnote {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink-muted);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+
+.solarpunk-architecture__caption {
+  padding-inline: 8px;
+}
+
+.solarpunk-architecture__caption span:first-child {
+  color: var(--brand-sage);
+  font-weight: 700;
+}
+
+.solarpunk-architecture__footnote {
+  display: block;
+  margin-top: -4px;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.solarpunk-architecture svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.architecture-halo {
+  fill: var(--bg-surface);
+  opacity: 0.58;
+}
+
+.architecture-sun {
+  fill: var(--accent-sun);
+  stroke: var(--accent-sun);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.architecture-house,
+.architecture-ground {
+  fill: none;
+  stroke: var(--brand-sage);
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+
+.architecture-ground {
+  stroke: var(--border-hairline);
+}
+
+.architecture-layer rect {
+  stroke: var(--border-hairline);
+  stroke-width: 1;
+}
+
+.architecture-layer--experience rect {
+  fill: #F1E4C9;
+}
+
+.architecture-layer--intelligence rect {
+  fill: #DCE6DD;
+}
+
+.architecture-layer--protocol rect {
+  fill: var(--bg-card);
+}
+
+.architecture-layer--data rect {
+  fill: var(--brand-forest);
+  stroke: var(--brand-forest);
+}
+
+.architecture-layer__number {
+  fill: var(--brand-sage);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.architecture-layer__title {
+  fill: var(--ink-primary);
+  font-family: "Songti SC", STSong, serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.architecture-layer__meta {
+  fill: var(--ink-muted);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.architecture-layer--data .architecture-layer__number,
+.architecture-layer--data .architecture-layer__meta {
+  fill: #C7D5C9;
+}
+
+.architecture-layer--data .architecture-layer__title {
+  fill: var(--bg-paper);
+}
+
+.architecture-leaf {
+  fill: var(--brand-sage);
+  opacity: 0.8;
+}
+
+.architecture-node {
+  fill: var(--brand-sage);
+}
+
+.architecture-tool,
+.architecture-book {
+  fill: none;
+  stroke: var(--brand-sage);
+  stroke-width: 1.4;
+}
+
+.architecture-book {
+  stroke: #C7D5C9;
+}
+
+.solarpunk-section {
+  padding-block: 108px;
+  scroll-margin-top: 80px;
+}
+
+.solarpunk-section__header {
+  max-width: 800px;
+  margin-bottom: 64px;
+}
+
+.solarpunk-section__header h2 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.solarpunk-section__header > p:last-child {
+  max-width: 680px;
+  margin: 24px 0 0;
+  color: var(--ink-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.solarpunk-section__index {
+  color: var(--brand-sage);
+}
+
+.solarpunk-principles {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.5fr);
+  gap: clamp(60px, 10vw, 144px);
+  align-items: start;
+}
+
+.solarpunk-principles__intro {
+  position: sticky;
+  top: 126px;
+}
+
+.solarpunk-principles__intro h3 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.solarpunk-principles__intro > p:last-child {
+  margin: 20px 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.solarpunk-principles__list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-hairline);
+  list-style: none;
+}
+
+.solarpunk-principles__list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 20px;
+  padding-block: 30px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.solarpunk-principles__number {
+  padding-top: 5px;
+  color: var(--brand-sage);
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.solarpunk-principles__list h4 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.solarpunk-principles__list p {
+  margin: 12px 0 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.solarpunk-solutions {
+  border-block: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.solarpunk-section__header--row {
+  display: flex;
+  max-width: none;
+  align-items: end;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.solarpunk-section__header--row > p:last-child {
+  max-width: 390px;
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.solarpunk-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  counter-reset: solution;
+}
+
+.solarpunk-solution-card {
+  position: relative;
+  min-width: 0;
+  min-height: 330px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  background: var(--bg-card);
+  counter-increment: solution;
+  transition: border-color 180ms ease, transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.solarpunk-solution-card::after {
+  position: absolute;
+  right: 18px;
+  bottom: -45px;
+  color: rgba(28, 75, 56, 0.045);
+  content: counter(solution, decimal-leading-zero);
+  font-family: Georgia, serif;
+  font-size: 160px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.solarpunk-solution-card:hover {
+  border-color: var(--brand-sage);
+  box-shadow: 0 18px 40px rgba(28, 75, 56, 0.08);
+  transform: translateY(-4px);
+}
+
+.solarpunk-solution-card > a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  min-height: 330px;
+  flex-direction: column;
+  padding: 28px;
+}
+
+.solarpunk-solution-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--brand-sage);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.solarpunk-solution-card__meta span:last-child {
+  color: var(--ink-muted);
+}
+
+.solarpunk-solution-card h3 {
+  margin: 48px 0 16px;
+  font-size: 28px;
+}
+
+.solarpunk-solution-card p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.85;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.solarpunk-solution-card__link {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 26px;
+  font-size: 13px;
+}
+
+.solarpunk-boundaries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--border-hairline);
+}
+
+.solarpunk-boundaries article {
+  padding: 34px 38px 38px 0;
+}
+
+.solarpunk-boundaries article + article {
+  padding-left: 38px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.solarpunk-boundaries article > span {
+  color: var(--brand-sage);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.solarpunk-boundaries h3 {
+  margin: 36px 0 16px;
+  font-size: 24px;
+}
+
+.solarpunk-boundaries p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.solarpunk-boundaries__closing {
+  max-width: 620px;
+  margin: 48px 0 0 auto;
+  color: var(--brand-forest);
+  font-family: "Songti SC", STSong, serif;
+  font-size: 22px;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.solarpunk-footer {
+  padding-block: 38px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-paper);
+}
+
+.solarpunk-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.solarpunk-footer p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.solarpunk-footer strong {
+  color: var(--brand-forest);
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.solarpunk-footer a {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.solarpunk-footer p:last-child a {
+  margin-left: 18px;
+}
+
+/* Evergreen solution documents share the same quiet reading room. */
+.solarpunk-document {
+  padding-block: 72px 110px;
+}
+
+.solarpunk-document__back {
+  display: inline-flex;
+  gap: 10px;
+  margin-bottom: 58px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.solarpunk-document__back:hover {
+  color: var(--brand-forest);
+}
+
+.solarpunk-document__header {
+  max-width: 850px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.solarpunk-document__header h1 {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 70px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.solarpunk-document__summary {
+  max-width: 760px;
+  margin: 28px 0 0;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.solarpunk-document__layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 760px);
+  gap: clamp(50px, 8vw, 110px);
+  align-items: start;
+  padding-top: 64px;
+}
+
+.solarpunk-document__aside {
+  position: sticky;
+  top: 122px;
+}
+
+.solarpunk-document__aside h2 {
+  margin: 0 0 20px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.solarpunk-document__highlights {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-hairline);
+  list-style: none;
+}
+
+.solarpunk-document__highlights li {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.solarpunk-document__highlights li::before {
+  margin-right: 8px;
+  color: var(--accent-sun);
+  content: "✦";
+  font-size: 8px;
+}
+
+.solarpunk-document__content {
+  min-width: 0;
+  color: var(--ink-primary);
+  font-size: 16px;
+  line-height: 2;
+}
+
+.solarpunk-document__content > p:first-child {
+  color: var(--brand-forest);
+  font-family: "Songti SC", STSong, serif;
+  font-size: 22px;
+  line-height: 1.85;
+}
+
+.solarpunk-document__content h2 {
+  margin: 64px 0 20px;
+  font-size: 30px;
+  line-height: 1.5;
+}
+
+.solarpunk-document__content p,
+.solarpunk-document__content ul,
+.solarpunk-document__content ol {
+  margin-block: 0 24px;
+}
+
+.solarpunk-document__content li + li {
+  margin-top: 8px;
+}
+
+.solarpunk-document__content a {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.solarpunk-document__content table {
+  display: block;
+  width: 100%;
+  margin-block: 32px;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.solarpunk-document__content th,
+.solarpunk-document__content td {
+  padding: 14px 16px;
+  border: 1px solid var(--border-hairline);
+  text-align: left;
+}
+
+.solarpunk-document__content th {
+  background: var(--bg-surface);
+  color: var(--brand-forest);
+}
+
+.solarpunk-document__content pre {
+  margin-block: 28px;
+  padding: 26px;
+  border-radius: 6px;
+  background: #173B2D;
+  color: #E8EDDF;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.solarpunk-document__content :not(pre) > code {
+  background: var(--bg-surface);
+  color: var(--brand-forest);
+}
+
+.solarpunk-document__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 80px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 13px;
+}
+
+.solarpunk-document__footer p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1000px) {
+  .solarpunk-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 0.85fr);
+    gap: 36px;
+  }
+
+  .solarpunk-hero h1 {
+    font-size: clamp(44px, 5.6vw, 60px);
+  }
+
+  .solarpunk-architecture {
+    padding-inline: 18px;
+  }
+
+  .solarpunk-principles {
+    gap: 60px;
+  }
+
+  .solarpunk-document__layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 50px;
+  }
+}
+
+@media (max-width: 760px) {
+  .solarpunk-shell {
+    width: min(100% - 40px, 620px);
+  }
+
+  .solarpunk-header {
+    position: relative;
+  }
+
+  .solarpunk-header__inner {
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 18px 14px;
+  }
+
+  .solarpunk-brand {
+    font-size: 22px;
+  }
+
+  .solarpunk-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .solarpunk-nav__cafe {
+    gap: 6px;
+    padding: 7px 11px;
+  }
+
+  .solarpunk-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 54px;
+    min-height: 0;
+    padding-block: 64px;
+  }
+
+  .solarpunk-hero h1 {
+    font-size: clamp(43px, 12vw, 62px);
+  }
+
+  .solarpunk-hero__lead {
+    font-size: 16px;
+  }
+
+  .solarpunk-architecture {
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+
+  .solarpunk-section {
+    padding-block: 76px;
+    scroll-margin-top: 20px;
+  }
+
+  .solarpunk-section__header {
+    margin-bottom: 42px;
+  }
+
+  .solarpunk-section__header--row {
+    display: block;
+  }
+
+  .solarpunk-section__header--row > p:last-child {
+    margin-top: 22px;
+  }
+
+  .solarpunk-principles,
+  .solarpunk-document__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+
+  .solarpunk-principles__intro,
+  .solarpunk-document__aside {
+    position: static;
+  }
+
+  .solarpunk-principles__intro {
+    max-width: 460px;
+  }
+
+  .solarpunk-solution-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solarpunk-solution-card,
+  .solarpunk-solution-card > a {
+    min-height: 300px;
+  }
+
+  .solarpunk-boundaries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solarpunk-boundaries article,
+  .solarpunk-boundaries article + article {
+    padding: 28px 0;
+    border-left: 0;
+  }
+
+  .solarpunk-boundaries article + article {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .solarpunk-boundaries h3 {
+    margin-top: 20px;
+  }
+
+  .solarpunk-boundaries__closing {
+    margin-top: 36px;
+    font-size: 19px;
+    text-align: left;
+  }
+
+  .solarpunk-footer__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .solarpunk-footer p:last-child a {
+    display: inline-block;
+    margin: 8px 0 0;
+  }
+
+  .solarpunk-document {
+    padding-block: 48px 76px;
+  }
+
+  .solarpunk-document__back {
+    margin-bottom: 42px;
+  }
+
+  .solarpunk-document__header {
+    padding-bottom: 40px;
+  }
+
+  .solarpunk-document__summary {
+    font-size: 16px;
+  }
+
+  .solarpunk-document__layout {
+    padding-top: 42px;
+  }
+
+  .solarpunk-document__highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .solarpunk-document__highlights li {
+    padding: 14px;
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .solarpunk-document__content h2 {
+    margin-top: 48px;
+    font-size: 26px;
+  }
+
+  .solarpunk-document__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 430px) {
+  .solarpunk-shell {
+    width: calc(100% - 32px);
+  }
+
+  .solarpunk-nav {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .solarpunk-nav__cafe {
+    padding-inline: 9px;
+  }
+
+  .solarpunk-hero h1 {
+    font-size: 42px;
+  }
+
+  .solarpunk-hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .solarpunk-architecture {
+    padding: 20px 10px 16px;
+    border-radius: 180px 180px 10px 10px;
+  }
+
+  .solarpunk-architecture__caption {
+    font-size: 8px;
+  }
+
+  .solarpunk-principles__list li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .solarpunk-principles__list h4 {
+    font-size: 22px;
+  }
+
+  .solarpunk-document__highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solarpunk-document__highlights li {
+    padding-inline: 0;
+    border-right: 0;
+  }
+
+  .solarpunk-document__content {
+    font-size: 15px;
+  }
+
+  .solarpunk-document__content > p:first-child {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .solarpunk-body *,
+  .solarpunk-body *::before,
+  .solarpunk-body *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
