@@ -58,6 +58,7 @@ class ParsedPage(HTMLParser):
     def __init__(self, html: str) -> None:
         super().__init__()
         self.links: list[dict[str, str | None]] = []
+        self.stylesheet_hrefs: list[str] = []
         self.canonical_hrefs: list[str] = []
         self.meta_descriptions: list[str] = []
         self.meta_refresh: list[str] = []
@@ -69,6 +70,9 @@ class ParsedPage(HTMLParser):
         attributes = dict(attrs)
         if tag == "a":
             self.links.append(attributes)
+        if tag == "link" and attributes.get("rel") == "stylesheet":
+            if href := attributes.get("href"):
+                self.stylesheet_hrefs.append(href)
         if tag == "link" and attributes.get("rel") == "canonical":
             if href := attributes.get("href"):
                 self.canonical_hrefs.append(href)
@@ -352,6 +356,29 @@ class SnailCafeContractTest(unittest.TestCase):
                     any(link.get("href") == target for link in page.links),
                     f"The legacy {legacy_path} page must include a manual "
                     f"fallback to {target}",
+                )
+
+
+class StylesheetContractTest(unittest.TestCase):
+    def test_generated_stylesheet_matches_the_source(self) -> None:
+        source = SITE_ROOT.parent / "assets/css/site.css"
+        generated = SITE_ROOT / "assets/css/site.css"
+        self.assertEqual(
+            source.read_bytes(),
+            generated.read_bytes(),
+            "Jekyll must not replace the site stylesheet with a theme asset",
+        )
+
+    def test_all_layouts_cache_bust_the_shared_stylesheet(self) -> None:
+        for route in ("index.html", "snail-cafe/index.html", "dashboard/index.html", "blog/index.html"):
+            with self.subTest(route=route):
+                _, page = read_page(route)
+                self.assertTrue(
+                    any(
+                        re.fullmatch(r"/assets/css/site\.css\?v=\d+", href)
+                        for href in page.stylesheet_hrefs
+                    ),
+                    f"{route} must version the shared stylesheet URL",
                 )
 
 

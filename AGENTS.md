@@ -4,7 +4,7 @@
 - Jekyll static site hosted on **GitHub Pages** (Chinese content). Pages live at the root (`index.md`, `about.md`, `blog.md`, `dashboard.md`, `404.html`); blog posts live in `_posts/` using Jekyll’s `YYYY-MM-DD-title.md` pattern (lowercase, hyphenated slugs) with `permalink: /:year/:month/:day/:title/`. Lab pages live under `lab/` (e.g., `lab/momentum-rotation.md`, `lab/nav-chart.md`).
 - Layout templates are in `_layouts/` (`default.html`, `page.html`, `post.html`). Navigation (including dropdown menus via `item.children`) and site meta live in `_config.yml`.
 - **Quant Lab (Client-Side Rendering)**: Unlike blog posts, lab pages do **not** rely on Jekyll `site.data`. They embed HTML/JS to fetch static JSON at runtime (`lab/momentum-rotation.md` → `/lab/momentum-data.json`, `lab/nav-chart.md` → `/lab/nav-data.json` with ECharts). `lab/tools/momentum_rotation.py` uses `akshare` (Sina API first, Eastmoney fallback) to generate JSON committed to the repo so GitHub Pages can serve it statically.
-- Static assets (images, styles, downloadable files) go in `assets/` (global CSS in `assets/css/style.css` with no build step; images in `assets/images/`); lab-specific styles live in `lab/*.css`. Reuse `favicon.ico` unless replacing intentionally. Custom domain is set via `CNAME`.
+- Static assets (images, styles, downloadable files) go in `assets/` (global CSS in `assets/css/site.css` with no build step; images in `assets/images/`); lab-specific styles live in `lab/*.css`. Reuse `favicon.ico` unless replacing intentionally. Custom domain is set via `CNAME`.
 - Local/derived artifacts (`_site/`, `vendor/`, `venv/`) should not be committed.
 
 ## Build, Test, and Development Commands

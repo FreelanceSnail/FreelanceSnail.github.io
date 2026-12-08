@@ -7,7 +7,7 @@
   <meta name="description" content="页面已迁至 {{ page.redirect_to }}">
   <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
   <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="solarpunk-body snail-cafe-body">
   <main class="snail-cafe-redirect solarpunk-shell">
