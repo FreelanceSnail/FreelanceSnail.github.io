@@ -102,6 +102,15 @@ def read_page(relative_path: str) -> tuple[str, ParsedPage]:
     return html, page
 
 
+def assert_quant_lab_absent(test: unittest.TestCase, page: ParsedPage) -> None:
+    for link in page.links:
+        href = link.get("href") or ""
+        test.assertFalse(
+            href.startswith(("/dashboard", "/snail-cafe/lab")),
+            f"Retained pages must not link to the retired Quant Lab: {href}",
+        )
+
+
 class SolarPunkContractTest(unittest.TestCase):
     def assert_shared_footer(self, page: ParsedPage) -> None:
         for href in (
@@ -128,6 +137,7 @@ class SolarPunkContractTest(unittest.TestCase):
             any(link.get("href") == "/snail-cafe/" for link in page.links),
             "SolarPunkAI navigation must expose the Snail Cafe entrance",
         )
+        assert_quant_lab_absent(self, page)
 
     def test_home_presents_the_manifesto_open_workshop_and_first_solution(self) -> None:
         _, page = read_page("index.html")
@@ -255,9 +265,6 @@ class SnailCafeContractTest(unittest.TestCase):
         for href in (
             "/snail-cafe/",
             "/snail-cafe/blog/",
-            "/snail-cafe/lab/",
-            "/snail-cafe/lab/momentum-rotation/",
-            "/snail-cafe/lab/nav-chart/",
             "/snail-cafe/about/",
             "/",
         ):
@@ -265,6 +272,7 @@ class SnailCafeContractTest(unittest.TestCase):
                 any(link.get("href") == href for link in page.links),
                 f"Snail Cafe navigation must link to {href}",
             )
+        assert_quant_lab_absent(self, page)
         for href in ("#manifesto", "#solutions", "#boundaries"):
             self.assertFalse(
                 any(link.get("href") == href for link in page.links),
@@ -290,7 +298,6 @@ class SnailCafeContractTest(unittest.TestCase):
             self.assertIn(title, page.text)
             self.assertIn(description, page.text)
         self.assertIn("最新咖啡馆日志", page.text)
-        self.assertIn("量化实验室", page.text)
         for _, title, _ in self.POSTS:
             self.assertIn(title, page.text)
 
@@ -332,16 +339,24 @@ class SnailCafeContractTest(unittest.TestCase):
             self.assertIn(title, feed)
             self.assertRegex(feed, rf"https?://[^<\s]+/{re.escape(permalink)}")
 
-    def test_legacy_default_layout_keeps_its_original_navigation(self) -> None:
-        _, page = read_page("dashboard/index.html")
-        for href in ("/blog/", "/about/"):
-            self.assertTrue(any(link.get("href") == href for link in page.links))
-        self.assertFalse(any(link.get("href") == "/snail-cafe/blog/" for link in page.links))
-
-    def test_cafe_lab_navigation_targets_exist(self) -> None:
-        for route in ("snail-cafe/lab/", "snail-cafe/lab/momentum-rotation/", "snail-cafe/lab/nav-chart/"):
-            with self.subTest(route=route):
-                self.assertTrue((SITE_ROOT / route / "index.html").is_file())
+    def test_quant_lab_routes_and_assets_are_absent(self) -> None:
+        for retired_path in (
+            "dashboard/index.html",
+            "dashboard/momentum-rotation/index.html",
+            "dashboard/nav-chart/index.html",
+            "snail-cafe/lab/index.html",
+            "snail-cafe/lab/momentum-rotation/index.html",
+            "snail-cafe/lab/nav-chart/index.html",
+            "lab/momentum-data.json",
+            "lab/nav-data.json",
+            "lab/momentum-rotation.css",
+            "lab/nav-chart.css",
+            "lab/tools/momentum_rotation.py",
+            "scripts/export-momentum-json.sh",
+            "scripts/export-nav-json.sh",
+        ):
+            with self.subTest(retired_path=retired_path):
+                self.assertFalse((SITE_ROOT / retired_path).exists())
 
     def test_legacy_blog_and_about_pages_redirect_with_fallbacks(self) -> None:
         for legacy_path, target in (
@@ -370,7 +385,7 @@ class StylesheetContractTest(unittest.TestCase):
         )
 
     def test_all_layouts_cache_bust_the_shared_stylesheet(self) -> None:
-        for route in ("index.html", "snail-cafe/index.html", "dashboard/index.html", "blog/index.html"):
+        for route in ("index.html", "snail-cafe/index.html", "404.html", "blog/index.html"):
             with self.subTest(route=route):
                 _, page = read_page(route)
                 self.assertTrue(

@@ -10,7 +10,7 @@ description: 一个极简、安静的角落，用来记录长期投资、自由�
     <p class="snail-cafe-home-hero__lead">一个极简、安静的角落，用来记录长期投资、自由职业实践、哲学思考与学习笔记。慢慢来，但要一直向前。</p>
     <div class="snail-cafe-home-hero__actions">
       <a class="snail-cafe-button" href="{{ '/snail-cafe/blog/' | relative_url }}">翻阅咖啡馆日志 <span aria-hidden="true">→</span></a>
-      <a class="snail-cafe-text-link" href="{{ '/snail-cafe/lab/' | relative_url }}">走进量化实验室</a>
+      <a class="snail-cafe-text-link" href="{{ '/snail-cafe/about/' | relative_url }}">关于蜗牛咖啡馆</a>
     </div>
   </div>
   <figure class="snail-cafe-home-hero__illustration">
@@ -56,24 +56,4 @@ description: 一个极简、安静的角落，用来记录长期投资、自由�
       {% include snail-cafe-post-list-item.html post=post %}
     {% endfor %}
   </ol>
-</section>
-
-<section class="snail-cafe-lab" aria-labelledby="cafe-lab-title">
-  <div class="solarpunk-shell">
-    <header class="snail-cafe-section-heading">
-      <p class="snail-cafe-kicker">03 / QUANT LAB</p>
-      <h2 id="cafe-lab-title">量化实验室</h2>
-      <p>把观察写成指标，把指标交给数据检验。</p>
-    </header>
-    <div class="snail-cafe-lab-grid">
-      <a href="{{ '/snail-cafe/lab/momentum-rotation/' | relative_url }}">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26V6m0 20h24M7 22l6-7 5 3 8-10"></path><path d="M20 8h6v6"></path></svg>
-        <span><strong>动量轮动</strong><small>聚焦 21-24 个交易日的动量表现，快速定位强势标的。</small></span><b aria-hidden="true">↗</b>
-      </a>
-      <a href="{{ '/snail-cafe/lab/nav-chart/' | relative_url }}">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V5m0 22h24M7 23l5-5 4 2 5-9 5 3"></path><circle cx="7" cy="23" r="1"></circle><circle cx="12" cy="18" r="1"></circle><circle cx="16" cy="20" r="1"></circle><circle cx="21" cy="11" r="1"></circle><circle cx="26" cy="14" r="1"></circle></svg>
-        <span><strong>净值曲线</strong><small>策略净值与主要指数对比分析，支持自定义区间与对数坐标。</small></span><b aria-hidden="true">↗</b>
-      </a>
-    </div>
-  </div>
 </section>
