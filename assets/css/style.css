@@ -966,9 +966,20 @@ pre code {
 }
 
 .solarpunk-document__back {
-  display: inline-flex;
+  position: sticky;
+  top: 98px;
+  z-index: 20;
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
   gap: 10px;
   margin-bottom: 58px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: var(--bg-paper);
+  box-shadow: 0 4px 16px rgba(23, 59, 45, 0.08);
   color: var(--ink-muted);
   font-size: 13px;
 }
@@ -1008,7 +1019,7 @@ pre code {
 
 .solarpunk-document__aside {
   position: sticky;
-  top: 122px;
+  top: 160px;
 }
 
 .solarpunk-document__aside h2 {
@@ -1327,6 +1338,7 @@ pre code {
   }
 
   .solarpunk-document__back {
+    top: 16px;
     margin-bottom: 42px;
   }
 
