@@ -58,6 +58,9 @@ class ParsedPage(HTMLParser):
     def __init__(self, html: str) -> None:
         super().__init__()
         self.links: list[dict[str, str | None]] = []
+        self.nav_links: list[dict[str, str | None]] = []
+        self._header_nav_depth = 0
+        self.script_srcs: list[str] = []
         self.stylesheet_hrefs: list[str] = []
         self.canonical_hrefs: list[str] = []
         self.meta_descriptions: list[str] = []
@@ -68,8 +71,15 @@ class ParsedPage(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        if tag == "nav":
+            # Zone headers are the only <nav>s whose class ends in "-nav"; the
+            # document-level .solarpunk-document__adjacent nav is not 顶栏.
+            if (attributes.get("class") or "").endswith("-nav"):
+                self._header_nav_depth += 1
         if tag == "a":
             self.links.append(attributes)
+            if self._header_nav_depth:
+                self.nav_links.append(attributes)
         if tag == "link" and attributes.get("rel") == "stylesheet":
             if href := attributes.get("href"):
                 self.stylesheet_hrefs.append(href)
@@ -83,8 +93,15 @@ class ParsedPage(HTMLParser):
             self.meta_descriptions.append(attributes.get("content") or "")
         if element_id := attributes.get("id"):
             self.ids.add(element_id)
+        if tag == "script":
+            if src := attributes.get("src"):
+                self.script_srcs.append(src)
         if tag == "svg":
             self.svg_count += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "nav" and self._header_nav_depth:
+            self._header_nav_depth -= 1
 
     def handle_data(self, data: str) -> None:
         self._text.append(data)
@@ -102,16 +119,22 @@ def read_page(relative_path: str) -> tuple[str, ParsedPage]:
     return html, page
 
 
-def assert_quant_lab_absent(test: unittest.TestCase, page: ParsedPage) -> None:
-    for link in page.links:
-        href = link.get("href") or ""
-        test.assertFalse(
-            href.startswith(("/dashboard", "/snail-cafe/lab")),
-            f"Retained pages must not link to the retired Quant Lab: {href}",
-        )
+#: The site must ship its own assets; any absolute URL fetched at runtime is a
+#: third-party dependency, whatever host it names.
+SITE_ORIGIN = "https://snail-cafe.cn"
 
 
-class SolarPunkContractTest(unittest.TestCase):
+class SiteContractTest(unittest.TestCase):
+    """Assertions both zones share, so no test class re-implements them."""
+
+    def assert_quant_lab_absent(self, page: ParsedPage) -> None:
+        for link in page.links:
+            href = link.get("href") or ""
+            self.assertFalse(
+                href.startswith(("/dashboard", "/snail-cafe/lab")),
+                f"Retained pages must not link to the retired Quant Lab: {href}",
+            )
+
     def assert_shared_footer(self, page: ParsedPage) -> None:
         for href in (
             "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
@@ -122,6 +145,34 @@ class SolarPunkContractTest(unittest.TestCase):
                 f"The shared footer must link to {href}",
             )
 
+    def assert_nav_zone_isolation(
+        self, page: ParsedPage, foreign_hrefs: tuple[str, ...]
+    ) -> None:
+        nav_hrefs = [link.get("href") or "" for link in page.nav_links]
+        self.assertTrue(nav_hrefs, "Every zone must render its own header navigation")
+        for href in foreign_hrefs:
+            self.assertFalse(
+                href in nav_hrefs,
+                f"Header navigation must not cross into the other zone: {href}",
+            )
+
+    def assert_no_external_cdn(self, page: ParsedPage, route: str) -> None:
+        """Only fetched asset URLs count, so prose mentioning Bootstrap stays legal."""
+        for url in page.stylesheet_hrefs + page.script_srcs:
+            lowered = url.lower()
+            same_origin = url.startswith("/") and not url.startswith("//")
+            self.assertTrue(
+                same_origin or url.startswith(SITE_ORIGIN),
+                f"{route} must not fetch assets from another origin: {url}",
+            )
+            self.assertNotIn(
+                "bootstrap",
+                lowered,
+                f"{route} must not load the external Bootstrap bundle: {url}",
+            )
+
+
+class SolarPunkContractTest(SiteContractTest):
     def test_home_identity_and_primary_navigation(self) -> None:
         _, page = read_page("index.html")
 
@@ -137,7 +188,7 @@ class SolarPunkContractTest(unittest.TestCase):
             any(link.get("href") == "/snail-cafe/" for link in page.links),
             "SolarPunkAI navigation must expose the Snail Cafe entrance",
         )
-        assert_quant_lab_absent(self, page)
+        self.assert_quant_lab_absent(page)
 
     def test_home_presents_the_manifesto_open_workshop_and_first_solution(self) -> None:
         _, page = read_page("index.html")
@@ -245,7 +296,7 @@ class SolarPunkContractTest(unittest.TestCase):
                         )
 
 
-class SnailCafeContractTest(unittest.TestCase):
+class SnailCafeContractTest(SiteContractTest):
     POSTS = (
         (
             "2026/06/29/v2raya-geoip-geosite-dat-missing/",
@@ -272,7 +323,7 @@ class SnailCafeContractTest(unittest.TestCase):
                 any(link.get("href") == href for link in page.links),
                 f"Snail Cafe navigation must link to {href}",
             )
-        assert_quant_lab_absent(self, page)
+        self.assert_quant_lab_absent(page)
         for href in ("#manifesto", "#solutions", "#boundaries"):
             self.assertFalse(
                 any(link.get("href") == href for link in page.links),
@@ -374,7 +425,197 @@ class SnailCafeContractTest(unittest.TestCase):
                 )
 
 
-class StylesheetContractTest(unittest.TestCase):
+class RequiredRoutesContractTest(SiteContractTest):
+    ROUTES = (
+        "index.html",
+        *(f"solarpunk/{document[0]}/index.html" for document in SOLUTION_DOCS),
+        "snail-cafe/index.html",
+        "snail-cafe/blog/index.html",
+        "snail-cafe/about/index.html",
+        "2025/05/05/resetting-the-snail/index.html",
+        "2026/06/29/v2raya-geoip-geosite-dat-missing/index.html",
+        "404.html",
+        "blog/index.html",
+        "about/index.html",
+        "feed.xml",
+    )
+
+    #: Redirect stubs carry no prose and the feed is XML; both are verified for
+    #: existence only. Every other route must render enough text that a broken
+    #: layout cannot pass on a stray label alone.
+    NO_PROSE_ROUTES = ("blog/index.html", "about/index.html", "feed.xml")
+    MIN_ROUTE_TEXT = 200
+
+    def test_required_routes_exist_and_render_content(self) -> None:
+        for route in self.ROUTES:
+            with self.subTest(route=route):
+                path = SITE_ROOT / route
+                self.assertTrue(path.is_file(), f"The build must generate {route}")
+                if route in self.NO_PROSE_ROUTES:
+                    continue
+                _, page = read_page(route)
+                self.assertGreaterEqual(
+                    len(page.text), self.MIN_ROUTE_TEXT, f"{route} must render prose"
+                )
+
+    def test_required_routes_cover_every_solution_document(self) -> None:
+        for href in SOLUTION_HREFS:
+            with self.subTest(href=href):
+                self.assertIn(
+                    f"{href.strip('/')}/index.html",
+                    self.ROUTES,
+                    f"{href} is part of the public contract and must be verified",
+                )
+
+    def test_required_routes_carry_no_external_framework_or_font_cdn(self) -> None:
+        for route in self.ROUTES:
+            with self.subTest(route=route):
+                _, page = read_page(route)
+                self.assert_no_external_cdn(page, route)
+
+
+class HeaderNavigationContractTest(SiteContractTest):
+    MAIN_ZONE_ROUTES = (
+        "index.html",
+        "solarpunk/data-sovereignty/index.html",
+        "solarpunk/engineering-guardrails/index.html",
+        "404.html",
+    )
+    SUB_ZONE_ROUTES = (
+        "snail-cafe/index.html",
+        "snail-cafe/blog/index.html",
+        "snail-cafe/about/index.html",
+        "2025/05/05/resetting-the-snail/index.html",
+        "2026/06/29/v2raya-geoip-geosite-dat-missing/index.html",
+    )
+    _MAIN_ZONE_NAV_HREFS = (
+        "/#manifesto",
+        "/#solutions",
+        "/#boundaries",
+        "#manifesto",
+        "#solutions",
+        "#boundaries",
+    )
+
+    def test_main_zone_header_never_links_the_snail_cafe_sub_pages(self) -> None:
+        for route in self.MAIN_ZONE_ROUTES:
+            with self.subTest(route=route):
+                _, page = read_page(route)
+                self.assert_nav_zone_isolation(
+                    page,
+                    (
+                        "/snail-cafe/blog/",
+                        "/snail-cafe/about/",
+                        "/snail-cafe/lab/",
+                    ),
+                )
+
+    def test_sub_zone_header_never_links_the_main_zone_sections(self) -> None:
+        for route in self.SUB_ZONE_ROUTES:
+            with self.subTest(route=route):
+                _, page = read_page(route)
+                self.assert_nav_zone_isolation(
+                    page, self._MAIN_ZONE_NAV_HREFS + tuple(SOLUTION_HREFS)
+                )
+
+
+class RetiredPagesContractTest(SiteContractTest):
+    def test_repository_docs_are_not_published(self) -> None:
+        for unpublished_path in (
+            "AGENTS.md",
+            "GLOSSARY.md",
+            "CODING_STANDARDS.md",
+            "docs",
+        ):
+            with self.subTest(unpublished_path=unpublished_path):
+                self.assertFalse(
+                    (SITE_ROOT / unpublished_path).exists(),
+                    f"Repository documentation must not ship to {unpublished_path}",
+                )
+
+    def test_retired_app_pages_and_math_game_are_absent(self) -> None:
+        for retired_path in (
+            "apps",
+            "lab/eggy-math",
+        ):
+            with self.subTest(retired_path=retired_path):
+                self.assertFalse(
+                    (SITE_ROOT / retired_path).exists(),
+                    f"The build output must not contain {retired_path}",
+                )
+
+    def test_no_published_page_offers_a_quant_lab_entrance(self) -> None:
+        """The ticket retires every 量化实验室 *入口*, not the phrase itself.
+
+        Body prose is deliberately not scanned: a future retrospective log that
+        names the retired lab as history must stay publishable.
+        """
+        for html_path in SITE_ROOT.rglob("*.html"):
+            route = html_path.relative_to(SITE_ROOT).as_posix()
+            with self.subTest(route=route):
+                _, page = read_page(route)
+                self.assert_quant_lab_absent(page)
+
+
+class NotFoundContractTest(SiteContractTest):
+    def test_not_found_page_uses_the_solarpunk_shell(self) -> None:
+        html, page = read_page("404.html")
+
+        self.assertIn("SolarPunkAI", page.text)
+        self.assert_shared_footer(page)
+        for target in ("/", "/snail-cafe/"):
+            self.assertTrue(
+                any(link.get("href") == target for link in page.links),
+                f"The 404 page must offer a way back to {target}",
+            )
+        for section_id in ("manifesto", "solutions", "boundaries"):
+            self.assertTrue(
+                any(link.get("href") == f"/#{section_id}" for link in page.links),
+                f"The 404 page must keep the main-zone navigation to /#{section_id}",
+            )
+        self.assert_quant_lab_absent(page)
+
+    def test_not_found_page_is_chinese_and_free_of_external_frameworks(self) -> None:
+        _, page = read_page("404.html")
+
+        self.assertIn("404", page.text)
+        for phrase in ("这间工坊", "没有这一页"):
+            self.assertIn(phrase, page.text)
+        self.assert_no_external_cdn(page, "404.html")
+        self.assertNotIn("SolarPunkAI Box", page.text)
+        # GLOSSARY.md:20 confines the term to existing log bodies.
+        self.assertNotIn("量化实验室", page.text)
+
+
+class StylesheetContractTest(SiteContractTest):
+    #: Rules left behind by the deleted page.html/default.html layouts. Every
+    #: one rendered nothing after the 404 moved onto the SolarPunk shell.
+    RETIRED_LAYOUT_RULES = (
+        "callout",
+        "card",
+        "grid",
+        "hero",
+        "list",
+        "list__item",
+        "list__meta",
+        "list__summary",
+        "list__title",
+        "post",
+        "post__content",
+        "post__title",
+        "section-title",
+    )
+
+    def test_retired_layout_rules_are_gone(self) -> None:
+        source = (SITE_ROOT.parent / "assets/css/site.css").read_text(encoding="utf-8")
+        for rule in self.RETIRED_LAYOUT_RULES:
+            with self.subTest(rule=rule):
+                self.assertNotRegex(
+                    source,
+                    rf"\.{rule}(?![\w-])",
+                    f"Deleting the layouts must also delete .{rule} from site.css",
+                )
+
     def test_generated_stylesheet_matches_the_source(self) -> None:
         source = SITE_ROOT.parent / "assets/css/site.css"
         generated = SITE_ROOT / "assets/css/site.css"

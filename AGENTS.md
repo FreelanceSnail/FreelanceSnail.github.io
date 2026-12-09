@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 - Jekyll static site hosted on **GitHub Pages** (Chinese content). The **SolarPunkAI** home is `index.md`; its evergreen **方案文档** live in `_solarpunk/` (a Jekyll Collection, no date prefix). The **蜗牛咖啡馆** subzone is `snail-cafe/` (`index.md`, `blog.md`, `about.md`), and its dated **咖啡馆日志** live in `_posts/` using Jekyll's `YYYY-MM-DD-title.md` pattern (lowercase, hyphenated slugs) with `permalink: /:year/:month/:day/:title/`. `/blog/` and `/about/` are thin redirect pages to their `/snail-cafe/` counterparts.
-- Layout templates are in `_layouts/` (`solarpunk.html`, `solarpunk-document.html`, `snail-cafe.html`, `snail-cafe-page.html`, `post.html`, `redirect.html`; `page.html`/`default.html` remain for the 404 page). Navigation (`navigation` for the main zone, `snail_cafe_navigation` for the subzone) and site meta live in `_config.yml`.
+- Layout templates are in `_layouts/` (`solarpunk.html`, `solarpunk-document.html`, `snail-cafe.html`, `snail-cafe-page.html`, `post.html`, `redirect.html`; the 404 page also uses `solarpunk.html`). Navigation (`navigation` for the main zone, `snail_cafe_navigation` for the subzone) and site meta live in `_config.yml`.
 - Static assets (images, styles, downloadable files) go in `assets/` (global CSS in `assets/css/site.css` with no build step; images in `assets/images/`). Reuse `favicon.ico` unless replacing intentionally. Custom domain is set via `CNAME`.
 - The **量化实验室** pages and their data pipeline were retired in full; do not recreate `dashboard.md`, `lab/*`, or any `/lab/*.json` export path.
 - Local/derived artifacts (`_site/`, `vendor/`, `venv/`) should not be committed.

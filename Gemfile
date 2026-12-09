@@ -30,6 +30,10 @@ gem "tzinfo-data"
 # Performance-booster for watching directories on Windows
 gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
 
+# octokit (via github-pages) warns on stderr when this optional retry middleware is
+# missing under Faraday 2.x; keep the build output free of warnings.
+gem "faraday-retry", "~> 2.4"
+
 # Lock `http_parser.rb` gem to `v0.6.x` on JRuby builds since newer versions of the gem
 # do not have a Java counterpart.
 gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
