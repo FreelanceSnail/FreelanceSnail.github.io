@@ -370,10 +370,12 @@ class SnailCafeContractTest(SiteContractTest):
         self.assertIn("最新咖啡馆日志", page.text)
         for _, title, _ in self.POSTS:
             self.assertIn(title, page.text)
+        self.assertNotIn(", and ", page.text)
 
     def test_cafe_archive_and_about_are_complete_and_isolated(self) -> None:
         archive_html, archive = read_page("snail-cafe/blog/index.html")
         self.assert_cafe_context(archive_html, archive)
+        self.assertNotIn(", and ", archive.text)
         for permalink, title, _ in self.POSTS:
             self.assertIn(title, archive.text)
             self.assertTrue(any(link.get("href") == f"/{permalink}" for link in archive.links))
@@ -392,6 +394,7 @@ class SnailCafeContractTest(SiteContractTest):
                 self.assert_cafe_context(html, page)
                 self.assertIn(title, page.text)
                 self.assertIn(body_marker, page.text)
+                self.assertNotIn(", and ", page.text)
                 self.assertTrue(
                     page.meta_descriptions and all(page.meta_descriptions),
                     "Every post must retain a non-empty meta description",
@@ -545,6 +548,7 @@ class RetiredPagesContractTest(SiteContractTest):
             "GLOSSARY.md",
             "CODING_STANDARDS.md",
             "docs",
+            "scripts",
         ):
             with self.subTest(unpublished_path=unpublished_path):
                 self.assertFalse(

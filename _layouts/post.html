@@ -4,7 +4,7 @@ layout: snail-cafe
 <article class="snail-cafe-post solarpunk-shell">
   <a class="snail-cafe-post__back" href="{{ '/snail-cafe/blog/' | relative_url }}"><span aria-hidden="true">←</span> 返回咖啡馆日志</a>
   <header class="snail-cafe-post__header">
-    <p class="snail-cafe-kicker">{{ page.date | date: "%Y年%m月%d日" }}{% if page.tags.size > 0 %} · {{ page.tags | array_to_sentence_string }}{% endif %}</p>
+    <p class="snail-cafe-kicker">{{ page.date | date: "%Y年%m月%d日" }}{% if page.tags.size > 0 %} · {{ page.tags | join: " / " }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.summary %}<p>{{ page.summary }}</p>{% endif %}
   </header>

@@ -3,7 +3,7 @@
   <div>
     <h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
     {% if include.post.summary %}<p>{{ include.post.summary }}</p>{% endif %}
-    <p class="snail-cafe-post-list__tags">{{ include.post.tags | array_to_sentence_string }}</p>
+    {% if include.post.tags.size > 0 %}<p class="snail-cafe-post-list__tags">{{ include.post.tags | join: " / " }}</p>{% endif %}
   </div>
   <a class="snail-cafe-post-list__arrow" href="{{ include.post.url | relative_url }}" aria-label="阅读：{{ include.post.title }}">↗</a>
 </li>

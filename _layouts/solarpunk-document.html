@@ -24,10 +24,21 @@ layout: solarpunk
 
     <article class="solarpunk-document__content">
       {{ content }}
-      {% assign previous_order = page.order | minus: 1 %}
-      {% assign next_order = page.order | plus: 1 %}
-      {% assign previous_doc = site.solarpunk | where: "order", previous_order | first %}
-      {% assign next_doc = site.solarpunk | where: "order", next_order | first %}
+      {% assign sorted_docs = site.solarpunk | sort: "order" %}
+      {% assign previous_doc = nil %}
+      {% assign next_doc = nil %}
+      {% for doc in sorted_docs %}
+        {% if doc.url == page.url %}
+          {% assign prev_index = forloop.index0 | minus: 1 %}
+          {% assign next_index = forloop.index0 | plus: 1 %}
+          {% if forloop.index0 > 0 %}
+            {% assign previous_doc = sorted_docs[prev_index] %}
+          {% endif %}
+          {% if next_index < sorted_docs.size %}
+            {% assign next_doc = sorted_docs[next_index] %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
       <nav class="solarpunk-document__adjacent" aria-label="相邻方案">
         {% if previous_doc %}
           <a class="solarpunk-document__previous" rel="prev" href="{{ previous_doc.url | relative_url }}" aria-label="上一篇：{{ previous_doc.title }}">
