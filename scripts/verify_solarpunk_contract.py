@@ -53,6 +53,11 @@ SOLUTION_DOCS = (
 )
 SOLUTION_HREFS = [f"/solarpunk/{document[0]}/" for document in SOLUTION_DOCS]
 
+#: Elements whose src/poster/srcset make the browser request a URL.
+_FETCHING_TAGS = frozenset(
+    {"img", "script", "iframe", "source", "video", "audio", "embed", "track"}
+)
+
 
 class ParsedPage(HTMLParser):
     def __init__(self, html: str) -> None:
@@ -60,11 +65,12 @@ class ParsedPage(HTMLParser):
         self.links: list[dict[str, str | None]] = []
         self.nav_links: list[dict[str, str | None]] = []
         self._header_nav_depth = 0
-        self.script_srcs: list[str] = []
         self.stylesheet_hrefs: list[str] = []
+        self.fetched_urls: list[str] = []
         self.canonical_hrefs: list[str] = []
         self.meta_descriptions: list[str] = []
         self.meta_refresh: list[str] = []
+        self.body_classes: set[str] = set()
         self.ids: set[str] = set()
         self.svg_count = 0
         self._text: list[str] = []
@@ -83,6 +89,17 @@ class ParsedPage(HTMLParser):
         if tag == "link" and attributes.get("rel") == "stylesheet":
             if href := attributes.get("href"):
                 self.stylesheet_hrefs.append(href)
+        if tag == "link" and attributes.get("rel") != "canonical":
+            # preload/prefetch/modulepreload all fetch, so they count too.
+            if href := attributes.get("href"):
+                self.fetched_urls.append(href)
+        if tag in _FETCHING_TAGS:
+            for attribute in ("src", "poster"):
+                if url := attributes.get(attribute):
+                    self.fetched_urls.append(url)
+            for candidate in (attributes.get("srcset") or "").split(","):
+                if parts := candidate.split():
+                    self.fetched_urls.append(parts[0])
         if tag == "link" and attributes.get("rel") == "canonical":
             if href := attributes.get("href"):
                 self.canonical_hrefs.append(href)
@@ -91,11 +108,10 @@ class ParsedPage(HTMLParser):
                 self.meta_refresh.append(content)
         if tag == "meta" and attributes.get("name") == "description":
             self.meta_descriptions.append(attributes.get("content") or "")
+        if tag == "body":
+            self.body_classes.update((attributes.get("class") or "").split())
         if element_id := attributes.get("id"):
             self.ids.add(element_id)
-        if tag == "script":
-            if src := attributes.get("src"):
-                self.script_srcs.append(src)
         if tag == "svg":
             self.svg_count += 1
 
@@ -120,8 +136,11 @@ def read_page(relative_path: str) -> tuple[str, ParsedPage]:
 
 
 #: The site must ship its own assets; any absolute URL fetched at runtime is a
-#: third-party dependency, whatever host it names.
-SITE_ORIGIN = "https://snail-cafe.cn"
+#: third-party dependency, whatever host it names. Derived from CNAME so the
+#: allowed origin cannot drift from the domain the site is actually served on.
+SITE_ORIGIN = "https://" + (SITE_ROOT.parent / "CNAME").read_text(
+    encoding="utf-8"
+).strip()
 
 
 class SiteContractTest(unittest.TestCase):
@@ -157,8 +176,8 @@ class SiteContractTest(unittest.TestCase):
             )
 
     def assert_no_external_cdn(self, page: ParsedPage, route: str) -> None:
-        """Only fetched asset URLs count, so prose mentioning Bootstrap stays legal."""
-        for url in page.stylesheet_hrefs + page.script_srcs:
+        """Only URLs the browser actually fetches count, so prose stays legal."""
+        for url in page.fetched_urls:
             lowered = url.lower()
             same_origin = url.startswith("/") and not url.startswith("//")
             self.assertTrue(
@@ -561,7 +580,10 @@ class NotFoundContractTest(SiteContractTest):
     def test_not_found_page_uses_the_solarpunk_shell(self) -> None:
         html, page = read_page("404.html")
 
-        self.assertIn("SolarPunkAI", page.text)
+        # The brand text alone proves nothing: every layout prints it. The body
+        # class is what the solarpunk layout itself emits.
+        self.assertIn("solarpunk-body", page.body_classes)
+        self.assertNotIn("snail-cafe-body", page.body_classes)
         self.assert_shared_footer(page)
         for target in ("/", "/snail-cafe/"):
             self.assertTrue(
@@ -593,17 +615,26 @@ class StylesheetContractTest(SiteContractTest):
     RETIRED_LAYOUT_RULES = (
         "callout",
         "card",
+        "eyebrow",
+        "footer-inner",
+        "footer-meta",
         "grid",
         "hero",
+        "lead",
         "list",
         "list__item",
         "list__meta",
         "list__summary",
         "list__title",
+        "muted",
+        "page",
+        "page__header",
+        "page__title",
         "post",
         "post__content",
         "post__title",
         "section-title",
+        "site-footer",
     )
 
     def test_retired_layout_rules_are_gone(self) -> None:
