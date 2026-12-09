@@ -2,6 +2,7 @@
 
 ```yaml
 status: accepted
+note: 视觉风格统一性、主区顶栏入口与 `_solarpunk/` 文档形态已由 ADR-0002 更新
 ```
 
 我们将本站主身份从「蜗牛咖啡馆」切换为 **SolarPunkAI**，以 Jekyll 原生构建同时承载 SolarPunkAI 主区（`/` 与 `_solarpunk/` 方案文档）与 **蜗牛咖啡馆** 子区（`/snail-cafe/*` 与 `_posts/` 咖啡馆日志），全站统一采用“阳光工坊”暖米纸与森林绿视觉体系，但两区的导航上下文和内容目录物理隔离。当前 `CNAME` 暂维持 `snail-cafe.cn` 直到其到期并申请新的 `solarpunk` 域名，届时蜗牛咖啡馆将独立迁出至子域名，因此现在提前按 `/snail-cafe/` 命名空间和 `_posts/` 目录划清拆分边界。
