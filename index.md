@@ -111,13 +111,13 @@ description: SolarPunkAI 的五大开源实践与核心宣言。
   <ol class="solarpunk-principles__list">
     <li>
       <span class="solarpunk-principles__index">01</span>
-      <div class="solarpunk-principles__reading" role="img" aria-label="状态：以人为本"><i></i> HUMAN FIRST</div>
+      <div class="solarpunk-principles__reading" role="img" aria-label="状态：以人为本"><i></i> AI FOR HUMAN</div>
       <h3>AI 以人为本</h3>
       <p>AI 应当扩展人的能力、尊严与创造空间，而不是用自动化替代人的主体性。</p>
     </li>
     <li>
       <span class="solarpunk-principles__index">02</span>
-      <div class="solarpunk-principles__reading" role="img" aria-label="状态：数字自决"><i></i> SELF-DETERMINATION</div>
+      <div class="solarpunk-principles__reading" role="img" aria-label="状态：数字自决"><i></i> DIGITAL SELF-DETERMINATION</div>
       <h3>数字自决权</h3>
       <p>个人能够掌握数据、选择工具、理解系统，并随时迁移或退出，而不被平台锁定。</p>
     </li>
