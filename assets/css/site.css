@@ -1,10 +1,31 @@
 :root {
-  --bg: #f8f9fb;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #6b7280;
-  --accent: #1c64f2;
-  --accent-soft: rgba(28, 100, 242, 0.08);
+  --sp-paper: #F6F1E3;
+  --sp-surface: #FDFBF4;
+  --sp-surface-alt: #EBE3CE;
+  --sp-ink: #14221B;
+  --sp-muted: #4A5B52;
+  --sp-forest: #165B40;
+  --sp-solar: #D97706;
+  --sp-solar-ink: #A85200; /* 小字号琥珀文字在暖纸底上满足 AA 对比度 */
+  --sp-signal: #10B981;
+  --sp-border: #14221B;
+  --sp-console-bg: #13211A;
+  --sp-console-ink: #E5F5EC;
+  --bg-paper: var(--sp-paper);
+  --bg-surface: var(--sp-surface-alt);
+  --bg-card: var(--sp-surface);
+  --ink-primary: var(--sp-ink);
+  --ink-muted: var(--sp-muted);
+  --brand-forest: var(--sp-forest);
+  --brand-sage: #3F6B55;
+  --accent-sun: var(--sp-solar);
+  --border-hairline: #C8C0AA;
+  --bg: var(--sp-paper);
+  --card: var(--sp-surface);
+  --text: var(--sp-ink);
+  --muted: var(--sp-muted);
+  --accent: var(--sp-forest);
+  --accent-soft: rgba(22, 91, 64, 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -13,7 +34,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   line-height: 1.7;
 }
 
@@ -21,8 +42,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 pre {
-  background: #f1f5f9;
-  border-radius: 12px;
+  background: var(--sp-surface-alt);
+  border-radius: 4px;
   padding: 1rem;
   overflow-x: auto;
   white-space: pre;
@@ -37,9 +58,9 @@ code {
 }
 
 p code, li code {
-  background: #f1f5f9;
+  background: var(--sp-surface-alt);
   padding: 0.15rem 0.35rem;
-  border-radius: 6px;
+  border-radius: 2px;
   word-break: break-word;
 }
 
@@ -50,18 +71,7 @@ pre code {
   word-break: normal;
 }
 
-/* SolarPunkAI: a sunlit workshop, built with the site's original static CSS. */
-:root {
-  --bg-paper: #F7F5EE;
-  --bg-surface: #EFECE2;
-  --bg-card: #FCFBF7;
-  --ink-primary: #1A231E;
-  --ink-muted: #526158;
-  --brand-forest: #1C4B38;
-  --brand-sage: #3B6E56;
-  --accent-sun: #B77A1E;
-  --border-hairline: #DDD7C7;
-}
+/* SolarPunkAI: hardware instruments on sunlit, screen-printed paper. */
 
 .solarpunk-body {
   --bg: var(--bg-paper);
@@ -70,9 +80,9 @@ pre code {
   --muted: var(--ink-muted);
   --accent: var(--brand-forest);
   margin: 0;
-  background:
-    radial-gradient(circle at 84% 7%, rgba(183, 122, 30, 0.09), transparent 26rem),
-    var(--bg-paper);
+  background-color: var(--sp-paper);
+  background-image: radial-gradient(rgba(20, 34, 27, 0.17) 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
   color: var(--ink-primary);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -85,9 +95,9 @@ pre code {
 .solarpunk-body h3,
 .solarpunk-body h4 {
   color: var(--ink-primary);
-  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
-    STSong, Georgia, serif;
-  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-weight: 800;
 }
 
 .solarpunk-body a {
@@ -105,7 +115,7 @@ pre code {
 }
 
 .solarpunk-body ::selection {
-  background: rgba(183, 122, 30, 0.22);
+  background: rgba(217, 119, 6, 0.22);
   color: var(--ink-primary);
 }
 
@@ -135,14 +145,13 @@ pre code {
   position: sticky;
   top: 0;
   z-index: 30;
-  border-bottom: 1px solid rgba(221, 215, 199, 0.8);
-  background: rgba(247, 245, 238, 0.94);
-  backdrop-filter: blur(14px);
+  border-bottom: 2px solid var(--sp-border);
+  background: rgba(246, 241, 227, 0.97);
 }
 
 .solarpunk-header__inner {
   display: flex;
-  min-height: 82px;
+  min-height: 76px;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
@@ -153,74 +162,63 @@ pre code {
   flex: 0 0 auto;
   align-items: center;
   gap: 11px;
-  color: var(--brand-forest);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  color: var(--sp-ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.055em;
 }
 
 .solarpunk-brand__sun {
   width: 29px;
   height: 29px;
   overflow: visible;
-  fill: var(--accent-sun);
-  stroke: var(--accent-sun);
-  stroke-linecap: round;
+  fill: var(--sp-solar);
+  stroke: var(--sp-border);
+  stroke-linecap: square;
   stroke-width: 1.8;
 }
 
 .solarpunk-nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.5vw, 36px);
-  font-size: 14px;
-  font-weight: 500;
+  gap: clamp(8px, 1.5vw, 20px);
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 13px;
+  font-weight: 650;
 }
 
-.solarpunk-nav > a:not(.solarpunk-nav__cafe) {
+.solarpunk-nav > a {
   position: relative;
-  padding-block: 10px;
-  color: var(--ink-muted);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 2px solid transparent;
+  color: var(--sp-muted);
   white-space: nowrap;
 }
 
-.solarpunk-nav > a:not(.solarpunk-nav__cafe)::after {
+.solarpunk-nav > a::after {
   position: absolute;
-  right: 0;
-  bottom: 4px;
-  left: 0;
-  height: 1px;
-  background: var(--brand-forest);
+  right: 10px;
+  bottom: 5px;
+  left: 10px;
+  height: 2px;
+  background: var(--sp-solar);
   content: "";
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 180ms ease;
+  transition: transform 160ms ease;
 }
 
-.solarpunk-nav > a:not(.solarpunk-nav__cafe):hover {
-  color: var(--brand-forest);
+.solarpunk-nav > a:hover {
+  color: var(--sp-forest);
 }
 
-.solarpunk-nav > a:not(.solarpunk-nav__cafe):hover::after {
+.solarpunk-nav > a:hover::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-
-.solarpunk-nav__cafe {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 16px;
-  border: 1px solid var(--brand-forest);
-  border-radius: 999px;
-  white-space: nowrap;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.solarpunk-nav__cafe:hover {
-  background: var(--brand-forest);
-  color: var(--bg-paper);
 }
 
 .solarpunk-hero {
@@ -232,12 +230,13 @@ pre code {
   padding-block: 70px 76px;
 }
 
-.solarpunk-kicker,
-.solarpunk-section__index {
+.solarpunk-eyebrow,
+.solarpunk-kicker {
   margin: 0 0 22px;
-  color: var(--brand-sage);
-  font-size: 12px;
-  font-weight: 650;
+  color: var(--sp-forest);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 750;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -250,11 +249,10 @@ pre code {
 }
 
 .solarpunk-kicker > span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-sun);
-  box-shadow: 0 0 0 5px rgba(183, 122, 30, 0.1);
+  width: 8px;
+  height: 8px;
+  background: var(--sp-signal);
+  box-shadow: 2px 2px 0 var(--sp-border);
 }
 
 .solarpunk-hero h1 {
@@ -268,6 +266,37 @@ pre code {
 .solarpunk-hero h1 em {
   color: var(--brand-forest);
   font-style: normal;
+}
+
+.solarpunk-hero__definitions {
+  display: grid;
+  gap: 18px;
+  max-width: 610px;
+  margin-top: 32px;
+}
+
+.solarpunk-hero__definitions section {
+  padding-left: 18px;
+  border-left: 3px solid var(--sp-solar);
+}
+
+.solarpunk-hero__definitions section + section {
+  border-left-color: var(--sp-forest);
+}
+
+.solarpunk-hero__definitions h2 {
+  margin: 0 0 5px;
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.solarpunk-hero__definitions p {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: 16px;
+  line-height: 1.85;
 }
 
 .solarpunk-hero__lead {
@@ -288,193 +317,212 @@ pre code {
 
 .solarpunk-button {
   display: inline-flex;
-  min-height: 50px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 28px;
-  padding: 12px 22px;
-  border: 1px solid var(--brand-forest);
-  border-radius: 4px;
-  background: var(--brand-forest);
-  color: var(--bg-paper) !important;
-  font-size: 14px;
-  transition: background-color 180ms ease, transform 180ms ease;
+  padding: 11px 20px;
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-forest);
+  box-shadow: 4px 4px 0 var(--sp-border);
+  color: var(--sp-surface) !important;
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .solarpunk-button:hover {
-  background: var(--brand-sage);
-  transform: translateY(-2px);
+  background: var(--sp-ink);
+  transform: translate(-1px, -1px);
+}
+
+.solarpunk-button:active {
+  box-shadow: 1px 1px 0 var(--sp-border);
+  transform: translate(3px, 3px);
 }
 
 .solarpunk-text-link {
-  padding-block: 10px;
-  border-bottom: 1px solid var(--border-hairline);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-block: 9px;
+  border-bottom: 2px solid var(--sp-border);
   font-size: 14px;
+  font-weight: 650;
 }
 
 .solarpunk-text-link:hover {
-  border-color: var(--brand-forest);
+  border-color: var(--sp-solar);
+  color: var(--sp-solar-ink);
 }
 
-.solarpunk-hero__notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 26px;
-  margin: 42px 0 0;
-  padding: 0;
-  color: var(--ink-muted);
-  font-size: 12px;
-  list-style: none;
-}
-
-.solarpunk-hero__notes li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.solarpunk-hero__notes li::before {
-  color: var(--accent-sun);
-  content: "✦";
-  font-size: 9px;
-}
-
-.solarpunk-architecture {
+.solarpunk-greenhouse {
   position: relative;
+  min-width: 0;
   margin: 0;
-  padding: 26px 26px 20px;
-  border: 1px solid var(--border-hairline);
-  border-radius: 240px 240px 12px 12px;
-  background: rgba(252, 251, 247, 0.66);
-  box-shadow: 0 22px 70px rgba(28, 75, 56, 0.07);
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 6px 6px 0 var(--sp-border);
 }
 
-.solarpunk-architecture__caption,
-.solarpunk-architecture__footnote {
+.solarpunk-greenhouse__plate {
   display: flex;
+  min-height: 44px;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  color: var(--ink-muted);
-  font-size: 10px;
-  letter-spacing: 0.09em;
-}
-
-.solarpunk-architecture__caption {
-  padding-inline: 8px;
-}
-
-.solarpunk-architecture__caption span:first-child {
-  color: var(--brand-sage);
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 2px solid var(--sp-border);
+  background: var(--sp-console-bg);
+  color: var(--sp-console-ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9px;
   font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
-.solarpunk-architecture__footnote {
-  display: block;
-  margin-top: -4px;
-  text-align: center;
-  letter-spacing: 0.03em;
+.solarpunk-greenhouse__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--sp-signal);
+  white-space: nowrap;
 }
 
-.solarpunk-architecture svg {
+.solarpunk-greenhouse__status i,
+.solarpunk-principles__reading i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  background: var(--sp-signal);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+}
+
+.solarpunk-greenhouse svg {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.architecture-halo {
-  fill: var(--bg-surface);
-  opacity: 0.58;
+.solarpunk-greenhouse figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 2px solid var(--sp-border);
+  color: var(--sp-muted);
+  font-size: 10px;
+  letter-spacing: 0.06em;
 }
 
-.architecture-sun {
-  fill: var(--accent-sun);
-  stroke: var(--accent-sun);
-  stroke-linecap: round;
+.solarpunk-greenhouse figcaption span {
+  color: var(--sp-forest);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.greenhouse__sun {
+  fill: none;
+  stroke: var(--sp-solar);
+  stroke-linecap: square;
   stroke-width: 2;
 }
 
-.architecture-house,
-.architecture-ground {
+.greenhouse__frame {
   fill: none;
-  stroke: var(--brand-sage);
+  stroke: var(--sp-forest);
   stroke-linecap: round;
-  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-width: 2.1;
 }
 
-.architecture-ground {
-  stroke: var(--border-hairline);
+.greenhouse__glass {
+  fill: var(--sp-solar);
+  opacity: 0.09;
 }
 
-.architecture-layer rect {
-  stroke: var(--border-hairline);
-  stroke-width: 1;
-}
-
-.architecture-layer--experience rect {
-  fill: #F1E4C9;
-}
-
-.architecture-layer--intelligence rect {
-  fill: #DCE6DD;
-}
-
-.architecture-layer--protocol rect {
-  fill: var(--bg-card);
-}
-
-.architecture-layer--data rect {
-  fill: var(--brand-forest);
-  stroke: var(--brand-forest);
-}
-
-.architecture-layer__number {
-  fill: var(--brand-sage);
-  font-family: Georgia, serif;
-  font-size: 13px;
-  font-style: italic;
-}
-
-.architecture-layer__title {
-  fill: var(--ink-primary);
-  font-family: "Songti SC", STSong, serif;
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.architecture-layer__meta {
-  fill: var(--ink-muted);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-
-.architecture-layer--data .architecture-layer__number,
-.architecture-layer--data .architecture-layer__meta {
-  fill: #C7D5C9;
-}
-
-.architecture-layer--data .architecture-layer__title {
-  fill: var(--bg-paper);
-}
-
-.architecture-leaf {
-  fill: var(--brand-sage);
-  opacity: 0.8;
-}
-
-.architecture-node {
-  fill: var(--brand-sage);
-}
-
-.architecture-tool,
-.architecture-book {
+.greenhouse__circuit {
   fill: none;
-  stroke: var(--brand-sage);
-  stroke-width: 1.4;
+  stroke: var(--sp-solar);
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
-.architecture-book {
-  stroke: #C7D5C9;
+.greenhouse__circuit circle,
+.greenhouse__vine circle {
+  fill: var(--sp-solar);
+  stroke: var(--sp-surface);
+  stroke-width: 1.5;
+}
+
+.greenhouse__plant,
+.greenhouse__vine {
+  fill: none;
+  stroke: var(--sp-forest);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.greenhouse__plant path:not(:first-child):not(:last-child) {
+  fill: rgba(22, 91, 64, 0.16);
+}
+
+.greenhouse__plant path:last-child {
+  fill: var(--sp-surface-alt);
+  stroke: var(--sp-border);
+}
+
+.greenhouse__computer > path,
+.greenhouse__computer rect {
+  stroke: var(--sp-border);
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.greenhouse__computer-case,
+.greenhouse__computer-top,
+.greenhouse__keyboard {
+  fill: var(--sp-surface-alt);
+}
+
+.greenhouse__computer-case {
+  fill: var(--sp-surface) !important;
+}
+
+.greenhouse__computer .greenhouse__screen {
+  fill: var(--sp-console-bg);
+  stroke: var(--sp-border);
+  stroke-width: 3;
+}
+
+.greenhouse__screen-sprout {
+  fill: none;
+  stroke: var(--sp-signal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.greenhouse__screen-sprout circle {
+  fill: var(--sp-signal);
+}
+
+.greenhouse__controls {
+  fill: var(--sp-solar);
+  stroke: var(--sp-border);
+  stroke-width: 2;
+}
+
+.greenhouse__ground {
+  fill: none;
+  stroke: var(--sp-border);
+  stroke-width: 2;
 }
 
 .solarpunk-section {
@@ -502,73 +550,66 @@ pre code {
   line-height: 1.9;
 }
 
-.solarpunk-section__index {
-  color: var(--brand-sage);
-}
-
-.solarpunk-principles {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.5fr);
-  gap: clamp(60px, 10vw, 144px);
-  align-items: start;
-}
-
-.solarpunk-principles__intro {
-  position: sticky;
-  top: 126px;
-}
-
-.solarpunk-principles__intro h3 {
-  margin: 0;
-  font-size: 28px;
-  line-height: 1.5;
-}
-
-.solarpunk-principles__intro > p:last-child {
-  margin: 20px 0 0;
-  color: var(--ink-muted);
-  font-size: 14px;
-}
-
 .solarpunk-principles__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border-hairline);
   list-style: none;
 }
 
 .solarpunk-principles__list li {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 20px;
-  padding-block: 30px;
-  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+  min-width: 0;
+  min-height: 285px;
+  padding: 28px 26px 30px;
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 5px 5px 0 var(--sp-border);
 }
 
-.solarpunk-principles__number {
-  padding-top: 5px;
-  color: var(--brand-sage);
-  font-family: Georgia, serif;
-  font-size: 14px;
-  font-style: italic;
+.solarpunk-principles__index {
+  display: block;
+  margin-bottom: 42px;
+  color: var(--sp-solar-ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.solarpunk-principles__list h4 {
+.solarpunk-principles__reading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  color: var(--sp-forest);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.solarpunk-principles__list h3 {
   margin: 0;
-  font-size: 24px;
+  font-size: 25px;
   line-height: 1.4;
 }
 
 .solarpunk-principles__list p {
-  margin: 12px 0 0;
-  color: var(--ink-muted);
-  font-size: 15px;
-  line-height: 1.9;
+  margin: 14px 0 0;
+  color: var(--sp-muted);
+  font-size: 14px;
+  line-height: 1.85;
 }
 
-.solarpunk-solutions {
-  border-block: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
+.solarpunk-section--tinted {
+  border-block: 2px solid var(--sp-border);
+  background-color: var(--sp-surface-alt);
+  background-image: radial-gradient(rgba(20, 34, 27, 0.15) 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
 }
 
 .solarpunk-section__header--row {
@@ -597,30 +638,35 @@ pre code {
   min-width: 0;
   min-height: 330px;
   overflow: hidden;
-  border: 1px solid var(--border-hairline);
-  border-radius: 8px;
-  background: var(--bg-card);
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 4px 4px 0 var(--sp-border);
   counter-increment: solution;
-  transition: border-color 180ms ease, transform 180ms ease,
-    box-shadow 180ms ease;
+  transition: box-shadow 160ms ease, transform 160ms ease;
 }
 
 .solarpunk-solution-card::after {
   position: absolute;
   right: 18px;
-  bottom: -45px;
-  color: rgba(28, 75, 56, 0.045);
+  bottom: -28px;
+  color: rgba(217, 119, 6, 0.09);
   content: counter(solution, decimal-leading-zero);
-  font-family: Georgia, serif;
-  font-size: 160px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 138px;
+  font-weight: 800;
   line-height: 1;
   pointer-events: none;
 }
 
 .solarpunk-solution-card:hover {
-  border-color: var(--brand-sage);
-  box-shadow: 0 18px 40px rgba(28, 75, 56, 0.08);
-  transform: translateY(-4px);
+  box-shadow: 7px 7px 0 var(--sp-border);
+  transform: translate(-2px, -2px);
+}
+
+.solarpunk-solution-card:active {
+  box-shadow: 2px 2px 0 var(--sp-border);
+  transform: translate(2px, 2px);
 }
 
 .solarpunk-solution-card > a {
@@ -630,37 +676,36 @@ pre code {
   height: 100%;
   min-height: 330px;
   flex-direction: column;
-  padding: 28px;
+  padding: 26px;
+  color: var(--sp-ink);
 }
 
-.solarpunk-solution-card__meta {
+.solarpunk-solution-card__topline {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: var(--brand-sage);
-  font-size: 10px;
-  font-weight: 650;
+  color: var(--sp-forest);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
 
-.solarpunk-solution-card__meta span:last-child {
-  color: var(--ink-muted);
+.solarpunk-solution-card__topline span:last-child {
+  color: var(--sp-solar);
+  font-size: 16px;
 }
 
 .solarpunk-solution-card h3 {
-  margin: 48px 0 16px;
-  font-size: 28px;
+  margin: 42px 0 16px;
+  font-size: 25px;
 }
 
 .solarpunk-solution-card p {
-  display: -webkit-box;
   margin: 0;
-  overflow: hidden;
-  color: var(--ink-muted);
+  color: var(--sp-muted);
   font-size: 14px;
   line-height: 1.85;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
 }
 
 .solarpunk-solution-card__link {
@@ -668,57 +713,17 @@ pre code {
   justify-content: space-between;
   margin-top: auto;
   padding-top: 26px;
-  font-size: 13px;
-}
-
-.solarpunk-boundaries {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block: 1px solid var(--border-hairline);
-}
-
-.solarpunk-boundaries article {
-  padding: 34px 38px 38px 0;
-}
-
-.solarpunk-boundaries article + article {
-  padding-left: 38px;
-  border-left: 1px solid var(--border-hairline);
-}
-
-.solarpunk-boundaries article > span {
-  color: var(--brand-sage);
-  font-family: Georgia, serif;
-  font-size: 13px;
-  font-style: italic;
-}
-
-.solarpunk-boundaries h3 {
-  margin: 36px 0 16px;
-  font-size: 24px;
-}
-
-.solarpunk-boundaries p {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.solarpunk-boundaries__closing {
-  max-width: 620px;
-  margin: 48px 0 0 auto;
-  color: var(--brand-forest);
-  font-family: "Songti SC", STSong, serif;
-  font-size: 22px;
-  line-height: 1.7;
-  text-align: right;
+  color: var(--sp-forest);
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .solarpunk-footer {
-  padding-block: 38px;
-  border-top: 1px solid var(--border-hairline);
-  background: var(--bg-paper);
+  padding-block: 30px;
+  border-top: 2px solid var(--sp-border);
+  background: var(--sp-console-bg);
+  color: var(--sp-console-ink);
 }
 
 .solarpunk-footer__inner {
@@ -728,27 +733,45 @@ pre code {
   gap: 32px;
 }
 
+.solarpunk-footer__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
 .solarpunk-footer p {
   margin: 0;
-  color: var(--ink-muted);
-  font-size: 12px;
+  color: #B7C9BD;
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 11px;
 }
 
 .solarpunk-footer strong {
-  color: var(--brand-forest);
-  font-family: Georgia, serif;
-  font-size: 14px;
+  color: var(--sp-console-ink);
+  font-size: 13px;
 }
 
 .solarpunk-footer a {
-  border-bottom: 1px solid var(--border-hairline);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-bottom: 1px solid #5D7465;
+  color: var(--sp-console-ink);
 }
 
-.solarpunk-footer p:last-child a {
-  margin-left: 18px;
+.solarpunk-footer a:hover {
+  border-bottom-color: var(--sp-signal);
+  color: var(--sp-signal);
 }
 
-/* Evergreen solution documents share the same quiet reading room. */
+.solarpunk-footer__cafe {
+  flex: 0 0 auto;
+  color: #B7C9BD !important;
+  font-size: 12px;
+}
+
+/* Evergreen engineering documents use the same instrument-panel language. */
 .solarpunk-document {
   padding-block: 72px 110px;
 }
@@ -764,11 +787,11 @@ pre code {
   gap: 10px;
   margin-bottom: 58px;
   padding: 10px 14px;
-  border: 1px solid var(--border-hairline);
-  border-radius: 999px;
-  background: var(--bg-paper);
-  box-shadow: 0 4px 16px rgba(23, 59, 45, 0.08);
-  color: var(--ink-muted);
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 3px 3px 0 var(--sp-border);
+  color: var(--sp-muted);
   font-size: 13px;
 }
 
@@ -777,9 +800,12 @@ pre code {
 }
 
 .solarpunk-document__header {
-  max-width: 850px;
-  padding-bottom: 56px;
-  border-bottom: 1px solid var(--border-hairline);
+  max-width: 950px;
+  padding: 34px 36px 38px;
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 5px 5px 0 var(--sp-border);
 }
 
 .solarpunk-document__header h1 {
@@ -808,35 +834,42 @@ pre code {
 .solarpunk-document__aside {
   position: sticky;
   top: 160px;
+  padding: 22px;
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-console-bg);
+  box-shadow: 4px 4px 0 var(--sp-border);
 }
 
 .solarpunk-document__aside h2 {
   margin: 0 0 20px;
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  color: var(--sp-console-ink);
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
 }
 
 .solarpunk-document__highlights {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border-hairline);
+  border-top: 1px solid #4A5B52;
   list-style: none;
 }
 
 .solarpunk-document__highlights li {
   padding-block: 16px;
-  border-bottom: 1px solid var(--border-hairline);
-  color: var(--ink-muted);
+  border-bottom: 1px solid #4A5B52;
+  color: var(--sp-console-ink);
   font-size: 13px;
   line-height: 1.75;
 }
 
 .solarpunk-document__highlights li::before {
   margin-right: 8px;
-  color: var(--accent-sun);
-  content: "✦";
-  font-size: 8px;
+  color: var(--sp-signal);
+  content: "+";
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
 }
 
 .solarpunk-document__content {
@@ -898,9 +931,11 @@ pre code {
 .solarpunk-document__content pre {
   margin-block: 28px;
   padding: 26px;
-  border-radius: 6px;
-  background: #173B2D;
-  color: #E8EDDF;
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-console-bg);
+  box-shadow: 4px 4px 0 var(--sp-border);
+  color: var(--sp-console-ink);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -936,7 +971,13 @@ pre code {
 }
 
 .solarpunk-document__content .solarpunk-document__adjacent a {
-  border-bottom: 0;
+  display: block;
+  min-height: 100%;
+  padding: 18px;
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 3px 3px 0 var(--sp-border);
 }
 
 .solarpunk-document__adjacent span {
@@ -980,14 +1021,6 @@ pre code {
     font-size: clamp(44px, 5.6vw, 60px);
   }
 
-  .solarpunk-architecture {
-    padding-inline: 18px;
-  }
-
-  .solarpunk-principles {
-    gap: 60px;
-  }
-
   .solarpunk-document__layout {
     grid-template-columns: 190px minmax(0, 1fr);
     gap: 50px;
@@ -1021,11 +1054,6 @@ pre code {
     font-size: 12px;
   }
 
-  .solarpunk-nav__cafe {
-    gap: 6px;
-    padding: 7px 11px;
-  }
-
   .solarpunk-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 54px;
@@ -1041,7 +1069,7 @@ pre code {
     font-size: 16px;
   }
 
-  .solarpunk-architecture {
+  .solarpunk-greenhouse {
     width: min(100%, 520px);
     margin-inline: auto;
   }
@@ -1063,19 +1091,14 @@ pre code {
     margin-top: 22px;
   }
 
-  .solarpunk-principles,
+  .solarpunk-principles__list,
   .solarpunk-document__layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 42px;
+    gap: 26px;
   }
 
-  .solarpunk-principles__intro,
   .solarpunk-document__aside {
     position: static;
-  }
-
-  .solarpunk-principles__intro {
-    max-width: 460px;
   }
 
   .solarpunk-solution-grid {
@@ -1087,39 +1110,20 @@ pre code {
     min-height: 300px;
   }
 
-  .solarpunk-boundaries {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .solarpunk-boundaries article,
-  .solarpunk-boundaries article + article {
-    padding: 28px 0;
-    border-left: 0;
-  }
-
-  .solarpunk-boundaries article + article {
-    border-top: 1px solid var(--border-hairline);
-  }
-
-  .solarpunk-boundaries h3 {
-    margin-top: 20px;
-  }
-
-  .solarpunk-boundaries__closing {
-    margin-top: 36px;
-    font-size: 19px;
-    text-align: left;
-  }
-
   .solarpunk-footer__inner {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
   }
 
-  .solarpunk-footer p:last-child a {
-    display: inline-block;
-    margin: 8px 0 0;
+  .solarpunk-footer__identity {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .solarpunk-footer__cafe {
+    align-self: flex-end;
   }
 
   .solarpunk-document {
@@ -1170,12 +1174,12 @@ pre code {
   }
 
   .solarpunk-nav {
-    gap: 8px;
-    font-size: 12px;
+    gap: 4px;
+    font-size: 11px;
   }
 
-  .solarpunk-nav__cafe {
-    padding-inline: 9px;
+  .solarpunk-nav > a {
+    padding-inline: 7px;
   }
 
   .solarpunk-hero h1 {
@@ -1187,21 +1191,20 @@ pre code {
     flex-direction: column;
   }
 
-  .solarpunk-architecture {
-    padding: 20px 10px 16px;
-    border-radius: 180px 180px 10px 10px;
-  }
-
-  .solarpunk-architecture__caption {
-    font-size: 8px;
+  .solarpunk-greenhouse__plate,
+  .solarpunk-greenhouse figcaption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    padding-inline: 12px;
   }
 
   .solarpunk-principles__list li {
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 12px;
+    min-height: 0;
+    padding: 24px 22px 26px;
   }
 
-  .solarpunk-principles__list h4 {
+  .solarpunk-principles__list h3 {
     font-size: 22px;
   }
 
@@ -1240,11 +1243,10 @@ pre code {
 
 .solarpunk-not-found__code {
   margin: 8px 0 0;
-  color: var(--accent-sun);
-  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
-    STSong, Georgia, serif;
+  color: var(--sp-solar-ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: clamp(64px, 8vw, 104px);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: -0.05em;
 }
@@ -1252,9 +1254,10 @@ pre code {
 .solarpunk-not-found__panel {
   margin: 0;
   padding: 30px 32px 28px;
-  border: 1px solid var(--border-hairline);
-  border-radius: 8px;
-  background: var(--bg-card);
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 5px 5px 0 var(--sp-border);
 }
 
 .solarpunk-not-found__panel-title {
@@ -1327,8 +1330,17 @@ pre code {
 /* Snail Cafe: the same sunlit palette, paced like a quiet reading room. */
 .snail-cafe-body {
   background:
-    radial-gradient(circle at 10% 4%, rgba(183, 122, 30, 0.07), transparent 25rem),
-    var(--bg-paper);
+    radial-gradient(circle at 10% 4%, rgba(217, 119, 6, 0.07), transparent 25rem),
+    var(--sp-paper);
+}
+
+.snail-cafe-body h1,
+.snail-cafe-body h2,
+.snail-cafe-body h3,
+.snail-cafe-body h4 {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    STSong, Georgia, serif;
+  font-weight: 600;
 }
 
 .snail-cafe-main {

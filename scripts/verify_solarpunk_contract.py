@@ -64,7 +64,11 @@ class ParsedPage(HTMLParser):
         super().__init__()
         self.links: list[dict[str, str | None]] = []
         self.nav_links: list[dict[str, str | None]] = []
+        self.footer_links: list[dict[str, str | None]] = []
         self._header_nav_depth = 0
+        self._footer_depth = 0
+        self._nav_text: list[str] = []
+        self._footer_text: list[str] = []
         self.stylesheet_hrefs: list[str] = []
         self.fetched_urls: list[str] = []
         self.canonical_hrefs: list[str] = []
@@ -86,6 +90,10 @@ class ParsedPage(HTMLParser):
             self.links.append(attributes)
             if self._header_nav_depth:
                 self.nav_links.append(attributes)
+            if self._footer_depth:
+                self.footer_links.append(attributes)
+        if tag == "footer":
+            self._footer_depth += 1
         if tag == "link" and attributes.get("rel") == "stylesheet":
             if href := attributes.get("href"):
                 self.stylesheet_hrefs.append(href)
@@ -118,13 +126,27 @@ class ParsedPage(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "nav" and self._header_nav_depth:
             self._header_nav_depth -= 1
+        if tag == "footer" and self._footer_depth:
+            self._footer_depth -= 1
 
     def handle_data(self, data: str) -> None:
         self._text.append(data)
+        if self._header_nav_depth:
+            self._nav_text.append(data)
+        if self._footer_depth:
+            self._footer_text.append(data)
 
     @property
     def text(self) -> str:
         return " ".join(" ".join(self._text).split())
+
+    @property
+    def nav_text(self) -> str:
+        return " ".join(" ".join(self._nav_text).split())
+
+    @property
+    def footer_text(self) -> str:
+        return " ".join(" ".join(self._footer_text).split())
 
 
 def read_page(relative_path: str) -> tuple[str, ParsedPage]:
@@ -197,40 +219,60 @@ class SolarPunkContractTest(SiteContractTest):
 
         self.assertIn("SolarPunkAI", page.text)
         self.assert_shared_footer(page)
-        for section_id in ("manifesto", "solutions", "boundaries"):
-            self.assertIn(section_id, page.ids)
-            self.assertTrue(
-                any(link.get("href") == f"#{section_id}" for link in page.links),
-                f"Home navigation must link to #{section_id}",
-            )
-        self.assertTrue(
-            any(link.get("href") == "/snail-cafe/" for link in page.links),
-            "SolarPunkAI navigation must expose the Snail Cafe entrance",
+        self.assertEqual(
+            ["#manifesto", "/benchmarks/", "#practices"],
+            [link.get("href") for link in page.nav_links],
         )
+        for label in ("核心主张", "开源模型榜单", "工程与实践"):
+            self.assertIn(label, page.nav_text)
+        self.assertNotIn("蜗牛咖啡馆", page.nav_text)
+        self.assertTrue(
+            any(link.get("href") == "/snail-cafe/" for link in page.footer_links),
+            "The Snail Cafe entrance belongs in the footer, not the header",
+        )
+        self.assertIn("GitHub (@FreelanceSnail)", page.footer_text)
         self.assert_quant_lab_absent(page)
 
-    def test_home_presents_the_manifesto_open_workshop_and_first_solution(self) -> None:
+    def test_home_defines_solarpunk_ai_with_a_greenhouse_computer_illustration(self) -> None:
         _, page = read_page("index.html")
 
-        for principle in (
+        for phrase in ("太阳朋克 AI", "什么是太阳朋克", "什么是太阳朋克 AI"):
+            self.assertIn(phrase, page.text)
+        self.assertIn("greenhouse-computer", page.ids)
+        self.assertNotIn("open-architecture", page.ids)
+        self.assertGreaterEqual(page.svg_count, 2)
+        self.assertNotIn("最新文章", page.text)
+        self.assertNotIn("咖啡馆日志", page.text)
+        self.assertNotIn("SolarPunkAI Box", page.text)
+
+    def test_home_manifesto_has_exactly_three_pillars_and_no_boundaries(self) -> None:
+        _, page = read_page("index.html")
+
+        for pillar in ("AI 以人为本", "数字自决权", "分层智能"):
+            self.assertIn(pillar, page.text)
+        for retired_principle in (
             "低门槛普惠",
             "数字退出权",
             "尊重自主选择",
             "任务成功优先于口号",
             "公开实证与复用优先",
         ):
-            self.assertIn(principle, page.text)
-        for boundary in ("不反商业闭源", "不是中心化托管云", "不承诺绝对安全"):
-            self.assertIn(boundary, page.text)
+            self.assertNotIn(retired_principle, page.text)
+        self.assertNotIn("boundaries", page.ids)
+        for retired_boundary in (
+            "边界说明",
+            "我们不是什么",
+            "不反商业闭源",
+            "不是中心化托管云",
+            "不承诺绝对安全",
+        ):
+            self.assertNotIn(retired_boundary, page.text)
 
-        self.assertIn("open-architecture", page.ids)
         self.assertIn("数据主权层", page.text)
         self.assertTrue(
             any(link.get("href") == "/solarpunk/data-sovereignty/" for link in page.links),
-            "The first solution card must link to its generated document",
+            "The first engineering card must link to its generated document",
         )
-        self.assertNotIn("最新文章", page.text)
-        self.assertNotIn("SolarPunkAI Box", page.text)
 
     def test_solution_document_preserves_its_editorial_contract(self) -> None:
         html, page = read_page("solarpunk/data-sovereignty/index.html")
@@ -255,14 +297,13 @@ class SolarPunkContractTest(SiteContractTest):
         self.assertIn("<aside", html)
         self.assertNotIn("highlights:", page.text)
 
-        for section_id in ("manifesto", "solutions", "boundaries"):
-            self.assertTrue(
-                any(link.get("href") == f"/#{section_id}" for link in page.links),
-                f"Document navigation must return to /#{section_id}",
-            )
+        self.assertEqual(
+            ["/#manifesto", "/benchmarks/", "/#practices"],
+            [link.get("href") for link in page.nav_links],
+        )
         self.assertTrue(
-            any(link.get("href") == "/#solutions" for link in page.links),
-            "The document must offer a route back to the solution shelf",
+            any(link.get("href") == "/#practices" for link in page.links),
+            "The document must offer a route back to the engineering shelf",
         )
 
     def test_home_lists_all_five_solution_cards_in_order(self) -> None:
@@ -296,7 +337,7 @@ class SolarPunkContractTest(SiteContractTest):
                 self.assertNotIn("SolarPunkAI Box", page.text)
                 self.assert_shared_footer(page)
                 self.assertTrue(
-                    any(link.get("href") == "/#solutions" for link in page.links),
+                    any(link.get("href") == "/#practices" for link in page.links),
                     "Every document must offer a route back to the solution shelf",
                 )
 
@@ -343,7 +384,7 @@ class SnailCafeContractTest(SiteContractTest):
                 f"Snail Cafe navigation must link to {href}",
             )
         self.assert_quant_lab_absent(page)
-        for href in ("#manifesto", "#solutions", "#boundaries"):
+        for href in ("#manifesto", "#practices", "/benchmarks/"):
             self.assertFalse(
                 any(link.get("href") == href for link in page.links),
                 f"Snail Cafe navigation must not reuse the SolarPunkAI anchor {href}",
@@ -510,14 +551,41 @@ class HeaderNavigationContractTest(SiteContractTest):
         "2025/05/05/resetting-the-snail/index.html",
         "2026/06/29/v2raya-geoip-geosite-dat-missing/index.html",
     )
-    _MAIN_ZONE_NAV_HREFS = (
+    _MAIN_ZONE_CONTEXT_HREFS = (
         "/#manifesto",
-        "/#solutions",
-        "/#boundaries",
+        "/#practices",
         "#manifesto",
-        "#solutions",
-        "#boundaries",
+        "#practices",
+        "/benchmarks/",
     )
+
+    def test_main_zone_header_has_only_three_internal_destinations(self) -> None:
+        for route in self.MAIN_ZONE_ROUTES:
+            with self.subTest(route=route):
+                _, page = read_page(route)
+                prefix = "" if route == "index.html" else "/"
+                self.assertEqual(
+                    [
+                        f"{prefix}#manifesto",
+                        "/benchmarks/",
+                        f"{prefix}#practices",
+                    ],
+                    [link.get("href") for link in page.nav_links],
+                )
+                self.assertEqual(
+                    "核心主张 开源模型榜单 工程与实践",
+                    page.nav_text,
+                )
+                self.assertNotIn("蜗牛咖啡馆", page.nav_text)
+                self.assertTrue(
+                    any(
+                        link.get("href") == "https://github.com/FreelanceSnail"
+                        for link in page.footer_links
+                    )
+                )
+                self.assertTrue(
+                    any(link.get("href") == "/snail-cafe/" for link in page.footer_links)
+                )
 
     def test_main_zone_header_never_links_the_snail_cafe_sub_pages(self) -> None:
         for route in self.MAIN_ZONE_ROUTES:
@@ -526,6 +594,7 @@ class HeaderNavigationContractTest(SiteContractTest):
                 self.assert_nav_zone_isolation(
                     page,
                     (
+                        "/snail-cafe/",
                         "/snail-cafe/blog/",
                         "/snail-cafe/about/",
                         "/snail-cafe/lab/",
@@ -537,7 +606,7 @@ class HeaderNavigationContractTest(SiteContractTest):
             with self.subTest(route=route):
                 _, page = read_page(route)
                 self.assert_nav_zone_isolation(
-                    page, self._MAIN_ZONE_NAV_HREFS + tuple(SOLUTION_HREFS)
+                    page, self._MAIN_ZONE_CONTEXT_HREFS + tuple(SOLUTION_HREFS)
                 )
 
 
@@ -594,10 +663,10 @@ class NotFoundContractTest(SiteContractTest):
                 any(link.get("href") == target for link in page.links),
                 f"The 404 page must offer a way back to {target}",
             )
-        for section_id in ("manifesto", "solutions", "boundaries"):
+        for href in ("/#manifesto", "/benchmarks/", "/#practices"):
             self.assertTrue(
-                any(link.get("href") == f"/#{section_id}" for link in page.links),
-                f"The 404 page must keep the main-zone navigation to /#{section_id}",
+                any(link.get("href") == href for link in page.nav_links),
+                f"The 404 navigation must expose {href}",
             )
         self.assert_quant_lab_absent(page)
 
@@ -640,6 +709,27 @@ class StylesheetContractTest(SiteContractTest):
         "section-title",
         "site-footer",
     )
+
+    def test_solarpunk_tokens_replace_the_retired_cold_baseline(self) -> None:
+        source = (SITE_ROOT.parent / "assets/css/site.css").read_text(encoding="utf-8")
+        expected_tokens = {
+            "--sp-paper": "#F6F1E3",
+            "--sp-surface": "#FDFBF4",
+            "--sp-surface-alt": "#EBE3CE",
+            "--sp-ink": "#14221B",
+            "--sp-muted": "#4A5B52",
+            "--sp-forest": "#165B40",
+            "--sp-solar": "#D97706",
+            "--sp-signal": "#10B981",
+            "--sp-border": "#14221B",
+            "--sp-console-bg": "#13211A",
+            "--sp-console-ink": "#E5F5EC",
+        }
+        for name, value in expected_tokens.items():
+            with self.subTest(token=name):
+                self.assertIn(f"{name}: {value};", source)
+        for retired_value in ("#f8f9fb", "#0f172a", "#1c64f2"):
+            self.assertNotIn(retired_value, source)
 
     def test_retired_layout_rules_are_gone(self) -> None:
         source = (SITE_ROOT.parent / "assets/css/site.css").read_text(encoding="utf-8")

@@ -2,8 +2,8 @@
 layout: solarpunk
 ---
 <div class="solarpunk-document solarpunk-shell">
-  <a class="solarpunk-document__back" href="{{ '/#solutions' | relative_url }}">
-    <span aria-hidden="true">←</span> 返回工程方案
+  <a class="solarpunk-document__back" href="{{ '/#practices' | relative_url }}">
+    <span aria-hidden="true">←</span> 返回工程与实践
   </a>
 
   <header class="solarpunk-document__header">
@@ -23,7 +23,7 @@ layout: solarpunk
     </aside>
 
     <article class="solarpunk-document__content">
-      {{ content }}
+      {{ content | replace: '<pre', '<pre tabindex="0"' }}
       {% assign sorted_docs = site.solarpunk | sort: "order" %}
       {% assign previous_doc = nil %}
       {% assign next_doc = nil %}

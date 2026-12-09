@@ -20,15 +20,14 @@
       </a>
       <nav class="solarpunk-nav" aria-label="SolarPunkAI 主导航">
         {% if page.url == '/' %}
-          <a href="#manifesto">理念宣言</a>
-          <a href="#solutions">工程方案</a>
-          <a href="#boundaries">边界说明</a>
+          <a href="#manifesto">核心主张</a>
+          <a href="/benchmarks/">开源模型榜单</a>
+          <a href="#practices">工程与实践</a>
         {% else %}
-          <a href="{{ '/#manifesto' | relative_url }}">理念宣言</a>
-          <a href="{{ '/#solutions' | relative_url }}">工程方案</a>
-          <a href="{{ '/#boundaries' | relative_url }}">边界说明</a>
+          <a href="{{ '/#manifesto' | relative_url }}">核心主张</a>
+          <a href="{{ '/benchmarks/' | relative_url }}">开源模型榜单</a>
+          <a href="{{ '/#practices' | relative_url }}">工程与实践</a>
         {% endif %}
-        <a class="solarpunk-nav__cafe" href="{{ '/snail-cafe/' | relative_url }}">蜗牛咖啡馆 <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -39,8 +38,11 @@
 
   <footer class="solarpunk-footer">
     <div class="solarpunk-shell solarpunk-footer__inner">
-      <p><strong>SolarPunkAI</strong> · 宣言与文档采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a></p>
-      <p>在开放中建造，也保留离开的自由。<a href="https://github.com/FreelanceSnail">GitHub (@FreelanceSnail) <span aria-hidden="true">↗</span></a></p>
+      <div class="solarpunk-footer__identity">
+        <p><strong>SolarPunkAI</strong> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a></p>
+        <p><a href="https://github.com/FreelanceSnail">GitHub (@FreelanceSnail) <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <a class="solarpunk-footer__cafe" href="{{ '/snail-cafe/' | relative_url }}">蜗牛咖啡馆 <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 </body>
