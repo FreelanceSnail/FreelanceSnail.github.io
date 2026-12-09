@@ -130,6 +130,8 @@ description: SolarPunkAI 的五大开源实践与核心宣言。
   </ol>
 </section>
 
+{% include benchmark-preview.html %}
+
 <section class="solarpunk-section solarpunk-section--tinted" id="practices">
   <div class="solarpunk-shell">
     <div class="solarpunk-section__header solarpunk-section__header--row">

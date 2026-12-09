@@ -3,6 +3,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -356,6 +357,158 @@ class SolarPunkContractTest(SiteContractTest):
                         )
 
 
+class BenchmarkContractTest(SiteContractTest):
+    DIMENSIONS = (
+        "long_agentic",
+        "reasoning",
+        "coding",
+        "browser",
+        "data_analysis",
+        "research",
+        "design",
+    )
+
+    def read_dataset(self) -> dict:
+        html, _ = read_page("benchmarks/index.html")
+        match = re.search(
+            r'<script type="application/json" id="benchmark-data">(.*?)</script>',
+            html,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(match, "The page must expose its single source dataset")
+        return json.loads(match.group(1))
+
+    def test_benchmark_route_and_static_fallback_exist(self) -> None:
+        html, page = read_page("benchmarks/index.html")
+
+        self.assertIn("开源模型榜单", page.text)
+        self.assertIn("DeepSeek V4.1 Flash", page.text)
+        self.assertIn("Qwen3.8-Flash-Next", page.text)
+        self.assertIn("Gemma 4 26B A4B", page.text)
+        self.assertIn("Gemma 3 4B", page.text)
+        self.assertIn("solarpunk-benchmarks", page.body_classes)
+        self.assertEqual(html.count("<tr data-model-id="), 17)
+        for control_id in (
+            "benchmark-mode-composite",
+            "benchmark-mode-local",
+            "benchmark-mode-arena",
+            "dimension-sort",
+            "arena-sort",
+            "memory-filter",
+            "show-closed",
+            "formula-info-button",
+            "formula-popover",
+            "benchmark-config",
+        ):
+            self.assertIn(control_id, page.ids)
+        self.assertIn("参数（总 / 激活）", page.text)
+        self.assertIn("官方权重", page.text)
+        self.assertNotIn("Q4 权重 GB", page.text)
+        self.assertNotIn('type="range"', html)
+        self.assertEqual(html.count('class="benchmark-badge benchmark-badge--closed"'), 3)
+        self.assertTrue(any(
+            href == "/assets/js/benchmark-core.js" for href in page.fetched_urls
+        ))
+        self.assertTrue(any(
+            href == "/assets/js/benchmarks.js" for href in page.fetched_urls
+        ))
+        self.assert_no_external_cdn(page, "benchmarks/index.html")
+
+    def test_dataset_has_traceable_decoupled_scores_and_reserved_tracks(self) -> None:
+        dataset = self.read_dataset()
+        self.assertEqual({"llm", "embedding", "ocr"}, set(dataset["tracks"]))
+        self.assertEqual([], dataset["tracks"]["embedding"]["models"])
+        self.assertEqual([], dataset["tracks"]["ocr"]["models"])
+
+        models = dataset["tracks"]["llm"]["models"]
+        sources = dataset["tracks"]["llm"]["sources"]
+        open_models = [model for model in models if model["license"] == "open"]
+        local_models = [model for model in open_models if model["deploy_tier"] == "local"]
+        closed_models = [model for model in models if model["license"] == "closed"]
+
+        self.assertEqual(len(open_models), 14)
+        self.assertEqual(len(local_models), 9)
+        self.assertEqual(len(closed_models), 3)
+        self.assertTrue(any(m["total_params_b"] <= 8 for m in local_models))
+        self.assertTrue(any(8 < m["total_params_b"] <= 16 for m in local_models))
+        self.assertTrue(any(16 < m["total_params_b"] <= 32 for m in local_models))
+
+        self.assertRegex(dataset["updated_at"], r"^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+        self.assertRegex(dataset["source_release"], r"^20\d\d-\d\d-\d\d$")
+        self.assertRegex(dataset["arena_release"], r"^20\d\d-\d\d-\d\d$")
+        self.assertRegex(dataset["arena_webdev_release"], r"^20\d\d-\d\d-\d\d$")
+
+        for source_id, source in sources.items():
+            with self.subTest(source=source_id):
+                self.assertTrue(source["name"])
+                self.assertRegex(source["url"], r"^https://")
+                self.assertTrue(source["scale"])
+                self.assertRegex(source["sampled_at"], r"^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+
+        for model in models:
+            with self.subTest(model=model["id"]):
+                self.assertEqual(set(self.DIMENSIONS), set(model["scores"]))
+                self.assertTrue(model["source_refs"])
+                for score in model["scores"].values():
+                    self.assertTrue(score is None or 0 <= score <= 100)
+                for arena_key in ("text", "coding", "webdev"):
+                    entry = model["arena"][arena_key]
+                    if entry is not None:
+                        self.assertGreater(entry["elo"], 0)
+                        self.assertGreaterEqual(entry["rank"], 1)
+                        self.assertGreaterEqual(entry["total"], entry["rank"])
+                self.assertNotIn("min_ram_gb", model)
+                if model["deploy_tier"] == "local":
+                    self.assertGreater(model["total_params_b"], 0)
+                    self.assertGreater(model["active_params_b"], 0)
+                    self.assertRegex(model["official_weights"]["url"], r"^https://huggingface\.co/")
+
+    def test_backend_weights_and_scheduled_refresh_are_configured(self) -> None:
+        config = json.loads((SITE_ROOT.parent / "_data/benchmark_config.json").read_text())
+        self.assertEqual(set(self.DIMENSIONS), set(config["default_weights"]))
+        self.assertAlmostEqual(sum(config["default_weights"].values()), 1.0)
+        self.assertAlmostEqual(
+            config["local_score"]["capability"] + config["local_score"]["lightweight"], 1.0
+        )
+        workflow = (SITE_ROOT.parent / ".github/workflows/refresh-benchmarks.yml").read_text()
+        self.assertIn('cron: "0 4 * * 1"', workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("scripts/update_benchmark_models.py", workflow)
+
+    def test_home_preview_is_driven_by_the_same_dataset(self) -> None:
+        dataset = self.read_dataset()
+        html, page = read_page("index.html")
+
+        self.assertIn("benchmarks-preview", page.ids)
+        self.assertLess(
+            html.index('id="manifesto"'),
+            html.index('id="benchmarks-preview"'),
+        )
+        self.assertLess(
+            html.index('id="benchmarks-preview"'),
+            html.index('id="practices"'),
+        )
+        self.assertIn('class="sp-console__meter"', html)
+        self.assertTrue(any(link.get("href") == "/benchmarks/" for link in page.links))
+
+        weights = json.loads((SITE_ROOT.parent / "_data/benchmark_config.json").read_text())["default_weights"]
+
+        def composite(model: dict) -> float:
+            available = [d for d in self.DIMENSIONS if model["scores"][d] is not None]
+            return sum(model["scores"][d] * weights[d] for d in available) / sum(weights[d] for d in available)
+
+        open_top = max(
+            (m for m in dataset["tracks"]["llm"]["models"] if m["license"] == "open" and any(v is not None for v in m["scores"].values())),
+            key=composite,
+        )
+        closed_top = max(
+            (m for m in dataset["tracks"]["llm"]["models"] if m.get("benchmark_reference")),
+            key=composite,
+        )
+        self.assertIn(open_top["name"], page.text)
+        self.assertIn(closed_top["name"], page.text)
+
+
 class SnailCafeContractTest(SiteContractTest):
     POSTS = (
         (
@@ -491,6 +644,7 @@ class SnailCafeContractTest(SiteContractTest):
 class RequiredRoutesContractTest(SiteContractTest):
     ROUTES = (
         "index.html",
+        "benchmarks/index.html",
         *(f"solarpunk/{document[0]}/index.html" for document in SOLUTION_DOCS),
         "snail-cafe/index.html",
         "snail-cafe/blog/index.html",
@@ -540,6 +694,7 @@ class RequiredRoutesContractTest(SiteContractTest):
 class HeaderNavigationContractTest(SiteContractTest):
     MAIN_ZONE_ROUTES = (
         "index.html",
+        "benchmarks/index.html",
         "solarpunk/data-sovereignty/index.html",
         "solarpunk/engineering-guardrails/index.html",
         "404.html",

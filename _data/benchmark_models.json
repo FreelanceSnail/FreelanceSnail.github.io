@@ -1,0 +1,848 @@
+{
+  "schema_version": 3,
+  "updated_at": "2026-12-09T15:40:24Z",
+  "source_release": "2026-11-06",
+  "arena_release": "2026-11-22",
+  "arena_webdev_release": "2026-12-08",
+  "refresh_schedule": "每周一 04:00 UTC 自动同步，支持手动触发",
+  "tracks": {
+    "llm": {
+      "dimension_order": [
+        "long_agentic",
+        "reasoning",
+        "coding",
+        "browser",
+        "data_analysis",
+        "research",
+        "design"
+      ],
+      "dimension_labels": {
+        "long_agentic": "长程任务",
+        "reasoning": "推理",
+        "coding": "编程",
+        "browser": "浏览器",
+        "data_analysis": "数据分析",
+        "research": "研究写作",
+        "design": "设计"
+      },
+      "arena_labels": {
+        "text": "Arena 文本",
+        "coding": "Arena 编程",
+        "webdev": "Arena WebDev"
+      },
+      "sources": {
+        "livebench": {
+          "name": "LiveBench 2.0 · 2026-11-06",
+          "url": "https://livebench.ai/#/release/2026-11-06",
+          "scale": "官方同版本 0–100 客观得分，缺测留空",
+          "sampled_at": "2026-12-09T15:40:24Z"
+        },
+        "arena": {
+          "name": "LMArena · text 2026-11-22 / webdev 2026-12-08",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "scale": "text_style_control 与 webdev/latest 原生 Bradley–Terry Elo 与名次，不与客观分混算",
+          "sampled_at": "2026-12-09T15:40:24Z"
+        }
+      },
+      "models": [
+        {
+          "id": "deepseek-v4-1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "org": "DeepSeek",
+          "license": "open",
+          "deploy_tier": "cluster",
+          "total_params_b": null,
+          "active_params_b": null,
+          "parameter_display": "552B+196B / 16B",
+          "parameter_note": "552B backbone + 196B Engram；prefill 8B / decode 16B 激活。",
+          "official_weights": {
+            "label": "FP8 · 510.3 GB",
+            "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+          },
+          "checkpoint": "deepseek-v4.1-flash-1017",
+          "scores": {
+            "long_agentic": 38.8,
+            "reasoning": 89.1,
+            "coding": 80.4,
+            "browser": 67.2,
+            "data_analysis": 79.5,
+            "research": 78.6,
+            "design": 79.8
+          },
+          "arena": {
+            "text": null,
+            "coding": null,
+            "webdev": {
+              "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+              "elo": 1658.7,
+              "rank": 24,
+              "total": 166,
+              "license": "MIT"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "kimi-k3-1-pro",
+          "name": "Kimi K3.1 Pro",
+          "org": "Moonshot AI",
+          "license": "open",
+          "deploy_tier": "cluster",
+          "total_params_b": 2800,
+          "active_params_b": 104,
+          "official_weights": {
+            "label": "MXFP4 · 1,561 GB",
+            "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+          },
+          "checkpoint": "kimi-k3.1-pro",
+          "scores": {
+            "long_agentic": 38.7,
+            "reasoning": 91.1,
+            "coding": 67.8,
+            "browser": 75.9,
+            "data_analysis": 79.1,
+            "research": 82.1,
+            "design": 73.7
+          },
+          "arena": {
+            "text": {
+              "model": "Kimi K3.1 Pro (Max)",
+              "elo": 1483.1,
+              "rank": 27,
+              "total": 427,
+              "license": "Kimi K3.1 Pro License"
+            },
+            "coding": {
+              "model": "Kimi K3.1 Pro (Max)",
+              "elo": 1534.9,
+              "rank": 17,
+              "total": 422,
+              "license": "Kimi K3.1 Pro License"
+            },
+            "webdev": {
+              "model": "Kimi K3.1 Pro (Max)",
+              "elo": 1680.1,
+              "rank": 19,
+              "total": 166,
+              "license": "Kimi K3.1 Pro License"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "mimo-v2-6-pro",
+          "name": "MiMo V2.6 Pro",
+          "org": "Xiaomi",
+          "license": "open",
+          "deploy_tier": "cluster",
+          "total_params_b": 1020,
+          "active_params_b": 42,
+          "official_weights": {
+            "label": "MXFP4 · 566.1 GB",
+            "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+          },
+          "checkpoint": "mimo-v2.6-pro",
+          "scores": {
+            "long_agentic": 36.4,
+            "reasoning": 79.6,
+            "coding": 64.5,
+            "browser": 77.3,
+            "data_analysis": 72.3,
+            "research": 84.8,
+            "design": 74.3
+          },
+          "arena": {
+            "text": {
+              "model": "MiMo-V2.6-Pro",
+              "elo": 1481.3,
+              "rank": 31,
+              "total": 427,
+              "license": "MIT"
+            },
+            "coding": {
+              "model": "MiMo-V2.6-Pro",
+              "elo": 1539.4,
+              "rank": 15,
+              "total": 422,
+              "license": "MIT"
+            },
+            "webdev": {
+              "model": "MiMo-V2.6-Pro",
+              "elo": 1625.4,
+              "rank": 34,
+              "total": 166,
+              "license": "MIT"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "qwen3-8-flash-next",
+          "name": "Qwen3.8-Flash-Next",
+          "org": "Alibaba",
+          "license": "open",
+          "deploy_tier": "cluster",
+          "total_params_b": 125,
+          "active_params_b": 6,
+          "parameter_display": "125B+51B / 6B",
+          "parameter_note": "125B MoE（每 token 激活 6B）+ 51B n-gram embedding；HF 完整 BF16 权重 360.0 GB。",
+          "official_weights": {
+            "label": "BF16 · 360.0 GB",
+            "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+          },
+          "checkpoint": "Qwen3.8-Flash-Next",
+          "scores": {
+            "long_agentic": null,
+            "reasoning": null,
+            "coding": null,
+            "browser": null,
+            "data_analysis": null,
+            "research": null,
+            "design": null
+          },
+          "arena": {
+            "text": null,
+            "coding": null,
+            "webdev": {
+              "model": "Qwen3.8-Flash-Next",
+              "elo": 1625.0,
+              "rank": 36,
+              "total": 166,
+              "license": "qwen-community-1.0"
+            }
+          },
+          "source_refs": [
+            "arena"
+          ]
+        },
+        {
+          "id": "glm-5-3-flash",
+          "name": "GLM 5.3 Flash",
+          "org": "Z.AI",
+          "license": "open",
+          "deploy_tier": "cluster",
+          "total_params_b": 320,
+          "active_params_b": 18,
+          "official_weights": {
+            "label": "FP8 · 328.3 GB",
+            "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+          },
+          "checkpoint": "glm-5.3-flash",
+          "scores": {
+            "long_agentic": 20.7,
+            "reasoning": 77.6,
+            "coding": 70.9,
+            "browser": 59.8,
+            "data_analysis": 76.4,
+            "research": 73.9,
+            "design": 73.7
+          },
+          "arena": {
+            "text": {
+              "model": "GLM-5.3-Flash",
+              "elo": 1475.8,
+              "rank": 37,
+              "total": 427,
+              "license": "MIT"
+            },
+            "coding": {
+              "model": "GLM-5.3-Flash",
+              "elo": 1527.0,
+              "rank": 30,
+              "total": 422,
+              "license": "MIT"
+            },
+            "webdev": {
+              "model": "GLM-5.3-Flash",
+              "elo": 1612.4,
+              "rank": 43,
+              "total": 166,
+              "license": "MIT"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "org": "Alibaba",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 35,
+          "active_params_b": 3,
+          "parameter_note": "核心参数 35B / 3B 激活，另有 20B n-gram embedding 与 2B MTP。",
+          "official_weights": {
+            "label": "BF16 · 113.6 GB",
+            "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+          },
+          "checkpoint": "qwen4-35b-a3b",
+          "scores": {
+            "long_agentic": 24.7,
+            "reasoning": 75.8,
+            "coding": 77.8,
+            "browser": 49.9,
+            "data_analysis": 74.2,
+            "research": 77.5,
+            "design": 71.1
+          },
+          "arena": {
+            "text": null,
+            "coding": null,
+            "webdev": {
+              "model": "Qwen4-35B-A3B",
+              "elo": 1563.5,
+              "rank": 57,
+              "total": 166,
+              "license": "Apache 2.0"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "inkling-2-mini",
+          "name": "Inkling 2 Mini",
+          "org": "Thinking Machines",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 26.4,
+          "active_params_b": 5.4,
+          "parameter_display": "26.4B / 3.4B",
+          "parameter_note": "官方口径 26.4B / 3.4B 激活；中层循环 3 次，等效每 token 激活 5.4B。",
+          "official_weights": {
+            "label": "NVFP4 · 20.2 GB",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+          },
+          "checkpoint": "inkling-2-mini",
+          "scores": {
+            "long_agentic": 18.9,
+            "reasoning": 78.9,
+            "coding": 59.0,
+            "browser": 35.7,
+            "data_analysis": 71.6,
+            "research": 71.8,
+            "design": 73.4
+          },
+          "arena": {
+            "text": {
+              "model": "Inkling 2 Mini",
+              "elo": 1366.9,
+              "rank": 210,
+              "total": 427,
+              "license": "Apache 2.0"
+            },
+            "coding": {
+              "model": "Inkling 2 Mini",
+              "elo": 1471.2,
+              "rank": 136,
+              "total": 422,
+              "license": "Apache 2.0"
+            },
+            "webdev": {
+              "model": "Inkling 2 Mini",
+              "elo": 1559.5,
+              "rank": 58,
+              "total": 166,
+              "license": "Apache 2.0"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "qwen3-8-27b",
+          "name": "Qwen3.8 27B",
+          "org": "Alibaba",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 27,
+          "active_params_b": 27,
+          "parameter_display": "27B · Dense",
+          "official_weights": {
+            "label": "BF16 · 55.6 GB",
+            "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+          },
+          "checkpoint": "qwen3.8-27b",
+          "scores": {
+            "long_agentic": 15.9,
+            "reasoning": 80.0,
+            "coding": 69.3,
+            "browser": 24.2,
+            "data_analysis": 76.6,
+            "research": 61.3,
+            "design": 72.4
+          },
+          "arena": {
+            "text": {
+              "model": "Qwen3.8-27B",
+              "elo": 1435.0,
+              "rank": 112,
+              "total": 427,
+              "license": "Apache 2.0"
+            },
+            "coding": {
+              "model": "Qwen3.8-27B",
+              "elo": 1497.7,
+              "rank": 92,
+              "total": 422,
+              "license": "Apache 2.0"
+            },
+            "webdev": {
+              "model": "Qwen3.8-27B",
+              "elo": 1590.4,
+              "rank": 47,
+              "total": 166,
+              "license": "Apache 2.0"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "gemma-4-31b",
+          "name": "Gemma 4 31B",
+          "org": "Google",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 30.7,
+          "active_params_b": 30.7,
+          "parameter_display": "30.7B · Dense",
+          "parameter_note": "官方 Q4_0 GGUF 主文件 17.65 GB，多模态另需 mmproj 1.20 GB。",
+          "official_weights": {
+            "label": "Q4_0 GGUF · 17.7 GB",
+            "url": "https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-gguf"
+          },
+          "checkpoint": "gemma-4-31b",
+          "scores": {
+            "long_agentic": 8.5,
+            "reasoning": 68.3,
+            "coding": 20.3,
+            "browser": 0.0,
+            "data_analysis": 53.3,
+            "research": 38.1,
+            "design": 56.5
+          },
+          "arena": {
+            "text": {
+              "model": "Gemma 4 31B",
+              "elo": 1452.2,
+              "rank": 84,
+              "total": 427,
+              "license": "Apache 2.0"
+            },
+            "coding": {
+              "model": "Gemma 4 31B",
+              "elo": 1502.4,
+              "rank": 83,
+              "total": 422,
+              "license": "Apache 2.0"
+            },
+            "webdev": {
+              "model": "Gemma 4 31B",
+              "elo": 1371.0,
+              "rank": 126,
+              "total": 166,
+              "license": "Apache 2.0"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "gemma-4-26b-a4b",
+          "name": "Gemma 4 26B A4B",
+          "org": "Google",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 25.8,
+          "active_params_b": 4,
+          "parameter_note": "官方 Q4_0 GGUF 主文件 14.44 GB，多模态另需 mmproj 1.19 GB。",
+          "official_weights": {
+            "label": "Q4_0 GGUF · 14.4 GB",
+            "url": "https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf"
+          },
+          "checkpoint": "Gemma 4 26B A4B",
+          "scores": {
+            "long_agentic": null,
+            "reasoning": null,
+            "coding": null,
+            "browser": null,
+            "data_analysis": null,
+            "research": null,
+            "design": null
+          },
+          "arena": {
+            "text": {
+              "model": "Gemma 4 26B A4B",
+              "elo": 1437.6,
+              "rank": 107,
+              "total": 427,
+              "license": "Apache 2.0"
+            },
+            "coding": {
+              "model": "Gemma 4 26B A4B",
+              "elo": 1482.8,
+              "rank": 116,
+              "total": 422,
+              "license": "Apache 2.0"
+            },
+            "webdev": {
+              "model": "Gemma 4 26B A4B",
+              "elo": 1358.5,
+              "rank": 132,
+              "total": 166,
+              "license": "Apache 2.0"
+            }
+          },
+          "source_refs": [
+            "arena"
+          ]
+        },
+        {
+          "id": "gpt-oss-20b",
+          "name": "gpt-oss-20b",
+          "org": "OpenAI",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 20.9,
+          "active_params_b": 3.6,
+          "official_weights": {
+            "label": "MXFP4 · 13.8 GB",
+            "url": "https://huggingface.co/openai/gpt-oss-20b"
+          },
+          "checkpoint": "gpt-oss-20b",
+          "scores": {
+            "long_agentic": null,
+            "reasoning": null,
+            "coding": null,
+            "browser": null,
+            "data_analysis": null,
+            "research": null,
+            "design": null
+          },
+          "arena": {
+            "text": {
+              "model": "gpt-oss-20b",
+              "elo": 1317.5,
+              "rank": 278,
+              "total": 427,
+              "license": "Apache 2.0"
+            },
+            "coding": {
+              "model": "gpt-oss-20b",
+              "elo": 1368.1,
+              "rank": 259,
+              "total": 422,
+              "license": "Apache 2.0"
+            },
+            "webdev": null
+          },
+          "source_refs": [
+            "arena"
+          ]
+        },
+        {
+          "id": "gemma-3-12b-it",
+          "name": "Gemma 3 12B",
+          "org": "Google",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 12.2,
+          "active_params_b": 12.2,
+          "parameter_display": "12.2B · Dense",
+          "parameter_note": "官方 Q4_0 GGUF 主文件 8.07 GB，多模态另需 mmproj 0.85 GB。",
+          "official_weights": {
+            "label": "Q4_0 GGUF · 8.1 GB",
+            "url": "https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-gguf"
+          },
+          "checkpoint": "Gemma 3 12B IT",
+          "scores": {
+            "long_agentic": null,
+            "reasoning": null,
+            "coding": null,
+            "browser": null,
+            "data_analysis": null,
+            "research": null,
+            "design": null
+          },
+          "arena": {
+            "text": {
+              "model": "Gemma 3 12B IT",
+              "elo": 1341.8,
+              "rank": 244,
+              "total": 427,
+              "license": "Gemma"
+            },
+            "coding": {
+              "model": "Gemma 3 12B IT",
+              "elo": 1315.8,
+              "rank": 306,
+              "total": 422,
+              "license": "Gemma"
+            },
+            "webdev": null
+          },
+          "source_refs": [
+            "arena"
+          ]
+        },
+        {
+          "id": "granite-4-2-8b",
+          "name": "Granite 4.2 8B",
+          "org": "IBM",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 8,
+          "active_params_b": 8,
+          "parameter_display": "8B · Dense",
+          "official_weights": {
+            "label": "Q4 MLX · 5.0 GB",
+            "url": "https://huggingface.co/ibm-granite/granite-4.2-8b-q4-mlx"
+          },
+          "checkpoint": "Granite 4.2 8B",
+          "scores": {
+            "long_agentic": null,
+            "reasoning": null,
+            "coding": null,
+            "browser": null,
+            "data_analysis": null,
+            "research": null,
+            "design": null
+          },
+          "arena": {
+            "text": {
+              "model": "Granite 4.2 8B",
+              "elo": 1289.4,
+              "rank": 304,
+              "total": 427,
+              "license": "Apache 2.0"
+            },
+            "coding": {
+              "model": "Granite 4.2 8B",
+              "elo": 1367.7,
+              "rank": 260,
+              "total": 422,
+              "license": "Apache 2.0"
+            },
+            "webdev": null
+          },
+          "source_refs": [
+            "arena"
+          ]
+        },
+        {
+          "id": "gemma-3-4b-it",
+          "name": "Gemma 3 4B",
+          "org": "Google",
+          "license": "open",
+          "deploy_tier": "local",
+          "total_params_b": 4.3,
+          "active_params_b": 4.3,
+          "parameter_display": "4.3B · Dense",
+          "parameter_note": "官方 Q4_0 GGUF 主文件 3.16 GB，多模态另需 mmproj 0.85 GB。",
+          "official_weights": {
+            "label": "Q4_0 GGUF · 3.2 GB",
+            "url": "https://huggingface.co/google/gemma-3-4b-it-qat-q4_0-gguf"
+          },
+          "checkpoint": "Gemma 3 4B IT",
+          "scores": {
+            "long_agentic": null,
+            "reasoning": null,
+            "coding": null,
+            "browser": null,
+            "data_analysis": null,
+            "research": null,
+            "design": null
+          },
+          "arena": {
+            "text": {
+              "model": "Gemma 3 4B IT",
+              "elo": 1303.2,
+              "rank": 295,
+              "total": 427,
+              "license": "Gemma"
+            },
+            "coding": {
+              "model": "Gemma 3 4B IT",
+              "elo": 1273.4,
+              "rank": 338,
+              "total": 422,
+              "license": "Gemma"
+            },
+            "webdev": null
+          },
+          "source_refs": [
+            "arena"
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "org": "Google",
+          "license": "closed",
+          "deploy_tier": "cloud",
+          "benchmark_reference": true,
+          "total_params_b": null,
+          "active_params_b": null,
+          "checkpoint": "gemini-4-neon",
+          "scores": {
+            "long_agentic": 82.6,
+            "reasoning": 89.6,
+            "coding": 89.7,
+            "browser": 95.6,
+            "data_analysis": 85.3,
+            "research": 94.5,
+            "design": 81.5
+          },
+          "arena": {
+            "text": {
+              "model": "Gemini 4 Neon (High)",
+              "elo": 1512.2,
+              "rank": 3,
+              "total": 427,
+              "license": "Proprietary"
+            },
+            "coding": {
+              "model": "Gemini 4 Neon (High)",
+              "elo": 1558.3,
+              "rank": 2,
+              "total": 422,
+              "license": "Proprietary"
+            },
+            "webdev": {
+              "model": "Gemini 4 Neon (xHigh)",
+              "elo": 1758.9,
+              "rank": 6,
+              "total": 166,
+              "license": "Proprietary"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "org": "Anthropic",
+          "license": "closed",
+          "deploy_tier": "cloud",
+          "benchmark_reference": true,
+          "total_params_b": null,
+          "active_params_b": null,
+          "checkpoint": "claude-fable-5.2",
+          "scores": {
+            "long_agentic": 82.9,
+            "reasoning": 88.8,
+            "coding": 79.2,
+            "browser": 86.9,
+            "data_analysis": 81.5,
+            "research": 94.5,
+            "design": 85.1
+          },
+          "arena": {
+            "text": {
+              "model": "Claude Fable 5.2 (Max)",
+              "elo": 1502.2,
+              "rank": 8,
+              "total": 427,
+              "license": "Proprietary"
+            },
+            "coding": {
+              "model": "Claude Fable 5.2 (Max)",
+              "elo": 1525.4,
+              "rank": 31,
+              "total": 422,
+              "license": "Proprietary"
+            },
+            "webdev": {
+              "model": "Claude Fable 5.2 (xHigh)",
+              "elo": 1817.2,
+              "rank": 1,
+              "total": 166,
+              "license": "Proprietary"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        },
+        {
+          "id": "gpt-6-2-sol",
+          "name": "GPT-6.2 Sol",
+          "org": "OpenAI",
+          "license": "closed",
+          "deploy_tier": "cloud",
+          "benchmark_reference": true,
+          "total_params_b": null,
+          "active_params_b": null,
+          "checkpoint": "gpt-6.2-sol",
+          "scores": {
+            "long_agentic": 63.6,
+            "reasoning": 90.6,
+            "coding": 83.7,
+            "browser": 88.2,
+            "data_analysis": 81.1,
+            "research": 90.1,
+            "design": 80.0
+          },
+          "arena": {
+            "text": {
+              "model": "GPT-6.2 Sol (Max)",
+              "elo": 1463.7,
+              "rank": 64,
+              "total": 427,
+              "license": "Proprietary"
+            },
+            "coding": {
+              "model": "GPT-6.2 Sol (Max)",
+              "elo": 1513.9,
+              "rank": 56,
+              "total": 422,
+              "license": "Proprietary"
+            },
+            "webdev": {
+              "model": "GPT-6.2 Sol (Max)",
+              "elo": 1752.9,
+              "rank": 8,
+              "total": 166,
+              "license": "Proprietary"
+            }
+          },
+          "source_refs": [
+            "livebench",
+            "arena"
+          ]
+        }
+      ]
+    },
+    "embedding": {
+      "models": []
+    },
+    "ocr": {
+      "models": []
+    }
+  }
+}
