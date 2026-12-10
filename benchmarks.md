@@ -35,7 +35,7 @@ body_class: solarpunk-benchmarks
   <a id="benchmark-tab-ocr" href="#ocr" role="tab" aria-controls="benchmark-panel-ocr" aria-selected="false" data-track-tab="ocr">文档解析与 OCR</a>
 </nav>
 
-<section class="benchmark-section solarpunk-shell" id="benchmark-panel-llm" data-track-panel="llm" data-track-label="通用与端侧大模型" role="tabpanel" aria-labelledby="ranking-title">
+<section class="benchmark-section solarpunk-shell" id="benchmark-panel-llm" data-track-panel="llm" data-track-label="通用与端侧大模型" role="tabpanel" aria-labelledby="benchmark-tab-llm">
   <span id="llm" aria-hidden="true"></span>
   <div class="benchmark-toolbar" aria-label="排行榜控制">
     <div class="benchmark-views" role="group" aria-label="榜单视图">

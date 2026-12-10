@@ -13,13 +13,15 @@
   const weights = config.default_weights;
   const references = core.computeFrontierReferences(models, weights);
 
+  const llmPanel = document.getElementById('benchmark-panel-llm');
   const tbody = document.getElementById('benchmark-rows');
   const emptyRow = document.getElementById('benchmark-empty-row');
+  if (!llmPanel || !tbody || !emptyRow) return;
   const rowMap = new Map(
     Array.from(tbody.querySelectorAll('tr[data-model-id]')).map((row) => [row.dataset.modelId, row]),
   );
 
-  const viewButtons = Array.from(document.querySelectorAll('[data-view]'));
+  const viewButtons = Array.from(llmPanel.querySelectorAll('[data-view]'));
   const dimensionSortWrap = document.getElementById('dimension-sort-wrap');
   const dimensionSort = document.getElementById('dimension-sort');
   const arenaSortWrap = document.getElementById('arena-sort-wrap');
@@ -91,25 +93,25 @@
     const isObjective = currentView === 'composite';
     const isLocal = currentView === 'local';
     const isArena = currentView === 'arena';
-    document.querySelectorAll('[data-col-group="objective"]').forEach((cell) => {
+    llmPanel.querySelectorAll('[data-col-group="objective"]').forEach((cell) => {
       cell.hidden = !isObjective;
     });
-    document.querySelectorAll('[data-col-group="local-only"]').forEach((cell) => {
+    llmPanel.querySelectorAll('[data-col-group="local-only"]').forEach((cell) => {
       cell.hidden = !isLocal;
     });
-    document.querySelectorAll('[data-col-group="arena-only"]').forEach((cell) => {
+    llmPanel.querySelectorAll('[data-col-group="arena-only"]').forEach((cell) => {
       cell.hidden = !isArena;
     });
-    document.querySelectorAll('[data-col-group="summary-lb"]').forEach((cell) => {
+    llmPanel.querySelectorAll('[data-col-group="summary-lb"]').forEach((cell) => {
       cell.hidden = isObjective;
     });
-    document.querySelectorAll('.col-primary').forEach((cell) => {
+    llmPanel.querySelectorAll('.col-primary').forEach((cell) => {
       cell.hidden = isArena;
     });
   }
 
   function highlightActiveColumn(mode) {
-    document.querySelectorAll('[data-dim-col]').forEach((cell) => {
+    llmPanel.querySelectorAll('[data-dim-col]').forEach((cell) => {
       cell.classList.toggle('is-active-col', cell.dataset.dimCol === mode);
     });
   }
@@ -300,14 +302,18 @@
       const ranked = core.rankModels(track.models, track.default_weights, mode);
       const memoryLimit = memoryControl.value === "0" ? null : Number(memoryControl.value);
       const filtered = core.filterByMemoryBudget(ranked, memoryLimit, closedControl.checked);
-      const visibleIds = new Set(filtered.map((model) => model.id));
+      const visibleRankById = new Map(filtered.map((model, index) => [model.id, index]));
 
       ranked.forEach((model) => {
         const row = rows.get(model.id);
-        const visible = visibleIds.has(model.id);
+        const visibleIndex = visibleRankById.get(model.id);
+        const visible = visibleIndex !== undefined;
         row.hidden = !visible;
+        row.classList.toggle("is-leader", visibleIndex === 0);
         tbody.appendChild(row);
-        if (visible) row.querySelector("[data-rank]").textContent = String(filtered.indexOf(model) + 1);
+        if (visible) {
+          row.querySelector("[data-rank]").textContent = String(visibleIndex + 1).padStart(2, "0");
+        }
       });
       tbody.appendChild(emptyRow);
       emptyRow.hidden = filtered.length > 0;

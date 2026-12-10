@@ -215,7 +215,13 @@ assert.deepStrictEqual(
 );
 assert.deepStrictEqual(
   core.filterByMemoryBudget(specialistModels, null, false).map((model) => model.id),
+  ['embed-strong', 'embed-light'],
+  'Disabling closed references must hide closed models even when RAM limit is unrestricted',
+);
+assert.deepStrictEqual(
+  core.filterByMemoryBudget(specialistModels, null, true).map((model) => model.id),
   ['embed-strong', 'embed-light', 'embed-cloud'],
+  'Enabling closed references keeps all models when RAM limit is unrestricted',
 );
 
 // 8. Direct links resolve only the three public track ids, with query taking precedence over hash.

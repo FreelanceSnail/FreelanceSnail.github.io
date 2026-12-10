@@ -2531,42 +2531,44 @@ pre code {
 }
 
 .benchmark-track-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
   margin-top: 24px;
   border: 2px solid var(--sp-border);
-  background: var(--sp-surface-alt);
+  border-radius: 2px;
+  background: var(--sp-border);
   box-shadow: 5px 5px 0 var(--sp-border);
 }
 
 .benchmark-track-tabs a {
-  flex: 1 1 180px;
   padding: 16px 20px;
-  border-right: 2px solid var(--sp-border);
+  background: var(--sp-surface-alt);
   color: var(--sp-ink);
   font-weight: 800;
   text-align: center;
   text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-.benchmark-track-tabs a:last-child {
-  border-right: 0;
+.benchmark-track-tabs a:hover {
+  background: var(--sp-paper);
 }
 
-.benchmark-track-tabs a[aria-selected="true"] {
+.benchmark-track-tabs a[aria-selected="true"],
+.benchmark-track-tabs a[aria-selected="true"]:hover {
   background: var(--sp-ink);
   color: var(--sp-surface);
 }
 
 .benchmark-track-tabs a:focus-visible {
-  outline: 3px solid var(--sp-accent);
+  outline: 3px solid var(--sp-solar);
   outline-offset: -5px;
 }
 
 .benchmark-track-links__label {
   margin: 1rem 0 0.45rem;
-  color: var(--ink);
+  color: var(--sp-ink);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -2854,7 +2856,8 @@ pre code {
 }
 
 .benchmark-table thead th.col-model,
-.benchmark-table thead th.col-spec {
+.benchmark-table thead th.col-spec,
+.benchmark-table thead th.col-note {
   text-align: left;
 }
 
@@ -2907,6 +2910,16 @@ pre code {
 .benchmark-model {
   color: var(--sp-ink);
   font-weight: 750;
+}
+
+.benchmark-model__org {
+  display: block;
+  margin-top: 2px;
+  color: var(--sp-muted);
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .benchmark-badge {
@@ -2975,12 +2988,13 @@ pre code {
   font-size: 12px;
 }
 
-.benchmark-table .col-note {
-  min-width: 220px;
-  max-width: 320px;
+.benchmark-table tbody td.col-note {
+  min-width: 240px;
+  max-width: 340px;
   color: var(--sp-muted);
   font-size: 12px;
   line-height: 1.55;
+  white-space: normal;
 }
 
 .benchmark-table--specialist {
@@ -3098,5 +3112,9 @@ pre code {
   .benchmark-views button {
     flex: 1 1 0;
     padding-inline: 10px;
+  }
+
+  .benchmark-track-tabs {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -157,7 +157,9 @@
 
   function filterByMemoryBudget(models, memoryLimit, includeClosed = false) {
     if (memoryLimit === null || memoryLimit === undefined) {
-      return models.slice();
+      return includeClosed
+        ? models.slice()
+        : models.filter((model) => model.license === 'open');
     }
     if (!Number.isFinite(memoryLimit) || memoryLimit <= 0) {
       throw new RangeError('Memory limit must be a positive number or null');

@@ -67,12 +67,12 @@
           <td class="col-rank" data-rank>{{ forloop.index }}</td>
           <th scope="row" class="col-model">
             <span class="benchmark-model">{{ model.name }}</span>
-            <span class="benchmark-model__org">{{ model.org }}</span>
             {% if model.license == 'closed' %}
             <span class="benchmark-badge benchmark-badge--closed">闭源</span>
             {% else %}
             <span class="benchmark-badge benchmark-badge--local">开放权重</span>
             {% endif %}
+            <span class="benchmark-model__org">{{ model.org }}</span>
           </th>
           <td class="col-primary" data-primary-score><strong>{{ model.composite }}</strong></td>
           {% for dimension in specialist.dimension_order %}
