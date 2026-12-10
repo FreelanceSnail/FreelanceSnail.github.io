@@ -1,7 +1,7 @@
 ---
 layout: solarpunk
 title: SolarPunkAI
-description: SolarPunkAI 的五大开源实践与核心宣言。
+description: SolarPunkAI 的三项本地工程实践、开源模型榜单与核心宣言。
 ---
 
 <section class="solarpunk-hero solarpunk-shell">
@@ -141,19 +141,34 @@ description: SolarPunkAI 的五大开源实践与核心宣言。
       </div>
       <p>围绕个人本地 AI、开源组件与可复用工程，把抽象主张变成可以检查、运行和接续的实践。</p>
     </div>
-    <div class="solarpunk-solution-grid">
+    <div class="solarpunk-practice-grid">
       {% assign sorted_documents = site.solarpunk | sort: "order" %}
       {% for document in sorted_documents %}
-      <article class="solarpunk-solution-card">
-        <a href="{{ document.url }}">
-          <div class="solarpunk-solution-card__topline">
-            <span>{{ document.category }}</span>
+      <article class="solarpunk-practice-card">
+        <div class="solarpunk-practice-card__topline">
+          <span>{{ document.category }}</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+        <span class="solarpunk-practice-card__status">{{ document.status }}</span>
+        <p class="solarpunk-practice-card__pillar">CORE PILLAR / {{ document.pillar }}</p>
+        <h3><a href="{{ document.url | relative_url }}">{{ document.title }} <span aria-hidden="true">→</span></a></h3>
+        <p>{{ document.summary }}</p>
+        <ul class="solarpunk-practice-card__highlights" aria-label="实践要点">
+          {% for highlight in document.highlights %}
+          <li>{{ highlight }}</li>
+          {% endfor %}
+        </ul>
+        <div class="solarpunk-practice-card__actions">
+          <a class="solarpunk-practice-card__benchmark" href="{{ '/benchmarks/' | relative_url }}#{{ document.benchmark_tab }}">
+            <span>对应子榜</span>
+            {% case document.benchmark_tab %}
+            {% when "llm" %}通用与端侧大模型
+            {% when "embedding" %}向量嵌入
+            {% when "ocr" %}文档解析与 OCR
+            {% endcase %}
             <span aria-hidden="true">↗</span>
-          </div>
-          <h3>{{ document.title }}</h3>
-          <p>{{ document.summary }}</p>
-          <span class="solarpunk-solution-card__link">阅读方案 <span aria-hidden="true">→</span></span>
-        </a>
+          </a>
+        </div>
       </article>
       {% endfor %}
     </div>

@@ -10,49 +10,52 @@ import unittest
 
 SITE_ROOT = Path(__file__).resolve().parents[1] / "_site"
 
-SOLUTION_DOCS = (
+PRACTICE_DOCS = (
     (
-        "data-sovereignty",
-        "数据主权层",
-        "数据层 / DATA",
-        "把对话、知识与配置保存在用户可读取、可备份的本地开放格式中。",
-        "导出与恢复纳入常规验收，而非事后补救",
-        "personal-ai-data/",
+        "local-vs-cloud-translation",
+        "本地 vs 云端翻译实践与对比",
+        "分层智能",
+        "翻译实践",
+        "对比本地模型与云端 API 在术语一致性、隐私和重复任务成本上的真实边界。提供可复现命令与核对流程，个人实测数据留待补充。",
+        "按隐私、术语和成本选择运行档位",
+        "先决定哪些内容可以出本机",
+        "llm",
     ),
     (
-        "protocol-and-extension",
-        "协议与扩展层",
-        "协议层 / PROTOCOL",
-        "用开放协议连接模型、工具与数据，让扩展能力可以独立替换。",
-        "开放协议连接模型、工具与数据",
-        "能力目录",
+        "local-knowledge-base",
+        "本地知识库 + 本地嵌入向量模型搭建与选型",
+        "数字自决权",
+        "本地知识库",
+        "以 Markdown 为原始资料，用本地嵌入模型建立可删除、可重建的私有检索索引。给出中文模型选型、离线路径与迁移验收，个人实测数据留待补充。",
+        "Markdown 原始资料与向量索引分层保存",
+        "原始资料与索引分开保存",
+        "embedding",
     ),
     (
-        "lightweight-runtime",
-        "轻量无头运行时",
-        "运行时 / RUNTIME",
-        "让同一套任务能力同时服务 Web UI 与 CLI，而不是把逻辑锁在界面里。",
-        "Web UI 与 CLI 共用同一任务边界",
-        "personal-ai-app/",
-    ),
-    (
-        "tiered-model-access",
-        "分级模型接入",
-        "模型层 / MODEL",
-        "把模型选择变成显式档位，在断网降级、本地推理与云端 API 之间自由切换。",
-        "档位 0 至档位 3 可显式切换",
-        "档位 1",
-    ),
-    (
-        "engineering-guardrails",
-        "工程护栏与实证",
-        "验证层 / PROOF",
-        "用任务成功率、校验门禁与状态落盘，把个人 AI 从演示推进到可复现的工程实践。",
-        "以任务成功率评价真实完成能力",
-        "任务集版本",
+        "local-ocr",
+        "本地 OCR 模型部署与使用",
+        "数字自决权",
+        "本地 OCR",
+        "比较传统 OCR 与视觉模型在扫描 PDF、公式和表格上的分工，提供本地部署命令。保留逐页核对与数据退出路径，个人实测数据留待补充。",
+        "传统 OCR 与视觉模型按页面结构分工",
+        "传统 OCR 与视觉模型的分工",
+        "ocr",
     ),
 )
-SOLUTION_HREFS = [f"/solarpunk/{document[0]}/" for document in SOLUTION_DOCS]
+OLD_SOLUTION_SLUGS = (
+    "data-sovereignty",
+    "protocol-and-extension",
+    "lightweight-runtime",
+    "tiered-model-access",
+    "engineering-guardrails",
+)
+PRACTICE_HREFS = [f"/solarpunk/{document[0]}/" for document in PRACTICE_DOCS]
+PRACTICE_STATUS = "可复现指南 · 待本机实测"
+BENCHMARK_LABELS = {
+    "llm": "通用与端侧大模型",
+    "embedding": "向量嵌入",
+    "ocr": "文档解析与 OCR",
+}
 
 #: Elements whose src/poster/srcset make the browser request a URL.
 _FETCHING_TAGS = frozenset(
@@ -269,81 +272,104 @@ class SolarPunkContractTest(SiteContractTest):
         ):
             self.assertNotIn(retired_boundary, page.text)
 
-        self.assertIn("数据主权层", page.text)
+        self.assertIn("本地 vs 云端翻译实践与对比", page.text)
         self.assertTrue(
-            any(link.get("href") == "/solarpunk/data-sovereignty/" for link in page.links),
-            "The first engineering card must link to its generated document",
+            any(link.get("href") == PRACTICE_HREFS[0] for link in page.links),
+            "The first practice card must link to its generated document",
         )
 
-    def test_solution_document_preserves_its_editorial_contract(self) -> None:
-        html, page = read_page("solarpunk/data-sovereignty/index.html")
-
-        self.assertIn("数据主权层", page.text)
-        self.assertIn("数据层 / DATA", page.text)
-        self.assert_shared_footer(page)
-        self.assertNotIn("SolarPunkAI Box", page.text)
-        self.assertIn(
-            "把对话、知识与配置保存在用户可读取、可备份的本地开放格式中。",
-            page.text,
-        )
-        for highlight in (
-            "Markdown、JSON 与 SQLite 等可审计格式优先",
-            "原始数据、派生索引与缓存分层保存",
-            "导出与恢复纳入常规验收，而非事后补救",
-        ):
-            self.assertIn(highlight, page.text)
-        for rendered_markdown in ("原始资料", "派生索引", "运行缓存", "personal-ai-data/"):
-            self.assertIn(rendered_markdown, page.text)
-        self.assertIn("<article", html)
-        self.assertIn("<aside", html)
-        self.assertNotIn("highlights:", page.text)
-
-        self.assertEqual(
-            ["/#manifesto", "/benchmarks/", "/#practices"],
-            [link.get("href") for link in page.nav_links],
-        )
-        self.assertTrue(
-            any(link.get("href") == "/#practices" for link in page.links),
-            "The document must offer a route back to the engineering shelf",
-        )
-
-    def test_home_lists_all_five_solution_cards_in_order(self) -> None:
+    def test_home_lists_all_three_practice_cards_with_metadata(self) -> None:
         _, page = read_page("index.html")
 
-        solution_links = [
+        practice_links = [
             link.get("href")
             for link in page.links
             if (link.get("href") or "").startswith("/solarpunk/")
         ]
-        self.assertEqual(SOLUTION_HREFS, solution_links)
-        for _, title, category, summary, _, _ in SOLUTION_DOCS:
-            self.assertIn(title, page.text)
-            self.assertIn(category, page.text)
-            self.assertIn(summary, page.text)
+        self.assertEqual(PRACTICE_HREFS, practice_links)
+        cards = re.findall(
+            r'<article\b[^>]*class="[^"]*\bsolarpunk-practice-card\b[^"]*"[^>]*>.*?</article>',
+            read_page("index.html")[0],
+            flags=re.DOTALL,
+        )
+        self.assertEqual(3, len(cards))
+        for card, (slug, title, pillar, category, summary, highlight, _, tab) in zip(
+            cards, PRACTICE_DOCS
+        ):
+            with self.subTest(slug=slug):
+                card_page = ParsedPage(card)
+                card_page.feed(card)
+                text = card_page.text
+                self.assertIn(f'href="/solarpunk/{slug}/"', card)
+                self.assertIn("solarpunk-practice-card__status", card)
+                for value in (title, pillar, category, PRACTICE_STATUS, summary, highlight):
+                    self.assertIn(value, text)
+                self.assertIn(f'href="/benchmarks/#{tab}"', card)
+                self.assertIn(BENCHMARK_LABELS[tab], text)
 
-    def test_all_solution_documents_render_content_and_adjacent_navigation(self) -> None:
-        for index, (slug, title, category, summary, highlight, body_marker) in enumerate(SOLUTION_DOCS):
+    def test_all_practice_documents_render_metadata_and_adjacent_navigation(self) -> None:
+        for index, (
+            slug,
+            title,
+            pillar,
+            category,
+            summary,
+            highlight,
+            body_marker,
+            tab,
+        ) in enumerate(PRACTICE_DOCS):
             with self.subTest(slug=slug):
                 html, page = read_page(f"solarpunk/{slug}/index.html")
+                source = (SITE_ROOT.parent / "_solarpunk" / f"{slug}.md").read_text()
 
                 self.assertGreater(len(page.text), 300)
-                self.assertIn(title, page.text)
-                self.assertIn(category, page.text)
-                self.assertIn(summary, page.text)
-                self.assertIn(highlight, page.text)
-                self.assertIn(body_marker, page.text)
+                for value in (title, pillar, category, PRACTICE_STATUS, summary, highlight, body_marker):
+                    self.assertIn(value, page.text)
+                for field, value in (
+                    ("pillar", pillar),
+                    ("category", category),
+                    ("status", PRACTICE_STATUS),
+                    ("order", str(index + 1)),
+                    ("benchmark_tab", tab),
+                ):
+                    self.assertIn(f"{field}:", source)
+                    self.assertIn(value, source)
+                self.assertIn("待本机实测补充", page.text)
                 self.assertIn("<article", html)
                 self.assertIn("<aside", html)
+                tables = re.findall(r"<table\b[^>]*>", html)
+                self.assertTrue(tables)
+                for table in tables:
+                    self.assertIn('tabindex="0"', table)
+                    self.assertRegex(table, r'aria-label="[^"]+"')
+                for selector in (
+                    "solarpunk-document__pillar",
+                    "solarpunk-document__status",
+                    "solarpunk-document__benchmark",
+                ):
+                    self.assertIn(selector, html)
                 self.assertNotIn("highlights:", page.text)
                 self.assertNotIn("SolarPunkAI Box", page.text)
                 self.assert_shared_footer(page)
                 self.assertTrue(
                     any(link.get("href") == "/#practices" for link in page.links),
-                    "Every document must offer a route back to the solution shelf",
+                    "Every document must offer a route back to the practice shelf",
                 )
+                benchmark_links = [
+                    link
+                    for link in page.links
+                    if "solarpunk-document__benchmark" in (link.get("class") or "")
+                ]
+                self.assertEqual(1, len(benchmark_links))
+                self.assertEqual(f"/benchmarks/#{tab}", benchmark_links[0].get("href"))
+                self.assertIn(BENCHMARK_LABELS[tab], page.text)
 
-                previous_href = SOLUTION_HREFS[index - 1] if index > 0 else None
-                next_href = SOLUTION_HREFS[index + 1] if index + 1 < len(SOLUTION_HREFS) else None
+                previous_href = PRACTICE_HREFS[index - 1] if index > 0 else None
+                next_href = (
+                    PRACTICE_HREFS[index + 1]
+                    if index + 1 < len(PRACTICE_HREFS)
+                    else None
+                )
                 for relation, expected_href in (("prev", previous_href), ("next", next_href)):
                     matching_links = [
                         link for link in page.links if link.get("rel") == relation
@@ -355,6 +381,17 @@ class SolarPunkContractTest(SiteContractTest):
                             any(link.get("href") == expected_href for link in matching_links),
                             f"The {relation} link must target {expected_href}",
                         )
+
+    def test_old_solution_documents_and_routes_are_removed(self) -> None:
+        _, home = read_page("index.html")
+        for slug in OLD_SOLUTION_SLUGS:
+            with self.subTest(slug=slug):
+                self.assertFalse((SITE_ROOT.parent / "_solarpunk" / f"{slug}.md").exists())
+                self.assertFalse((SITE_ROOT / "solarpunk" / slug / "index.html").exists())
+                self.assertNotIn(
+                    f"/solarpunk/{slug}/",
+                    [link.get("href") for link in home.links],
+                )
 
 
 class BenchmarkContractTest(SiteContractTest):
@@ -697,7 +734,7 @@ class RequiredRoutesContractTest(SiteContractTest):
     ROUTES = (
         "index.html",
         "benchmarks/index.html",
-        *(f"solarpunk/{document[0]}/index.html" for document in SOLUTION_DOCS),
+        *(f"solarpunk/{document[0]}/index.html" for document in PRACTICE_DOCS),
         "snail-cafe/index.html",
         "snail-cafe/blog/index.html",
         "snail-cafe/about/index.html",
@@ -727,8 +764,8 @@ class RequiredRoutesContractTest(SiteContractTest):
                     len(page.text), self.MIN_ROUTE_TEXT, f"{route} must render prose"
                 )
 
-    def test_required_routes_cover_every_solution_document(self) -> None:
-        for href in SOLUTION_HREFS:
+    def test_required_routes_cover_every_practice_document(self) -> None:
+        for href in PRACTICE_HREFS:
             with self.subTest(href=href):
                 self.assertIn(
                     f"{href.strip('/')}/index.html",
@@ -747,8 +784,7 @@ class HeaderNavigationContractTest(SiteContractTest):
     MAIN_ZONE_ROUTES = (
         "index.html",
         "benchmarks/index.html",
-        "solarpunk/data-sovereignty/index.html",
-        "solarpunk/engineering-guardrails/index.html",
+        *(f"solarpunk/{document[0]}/index.html" for document in PRACTICE_DOCS),
         "404.html",
     )
     SUB_ZONE_ROUTES = (
@@ -813,7 +849,7 @@ class HeaderNavigationContractTest(SiteContractTest):
             with self.subTest(route=route):
                 _, page = read_page(route)
                 self.assert_nav_zone_isolation(
-                    page, self._MAIN_ZONE_CONTEXT_HREFS + tuple(SOLUTION_HREFS)
+                    page, self._MAIN_ZONE_CONTEXT_HREFS + tuple(PRACTICE_HREFS)
                 )
 
 

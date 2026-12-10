@@ -7,9 +7,13 @@ layout: solarpunk
   </a>
 
   <header class="solarpunk-document__header">
-    <p class="solarpunk-kicker">ENGINEERING NOTE · {{ page.category }}</p>
+    <p class="solarpunk-kicker">ENGINEERING PRACTICE · {{ page.category }}</p>
     <h1>{{ page.title }}</h1>
     <p class="solarpunk-document__summary">{{ page.summary }}</p>
+    <div class="solarpunk-document__meta">
+      <span class="solarpunk-document__pillar">CORE PILLAR / {{ page.pillar }}</span>
+      <span class="solarpunk-document__status">{{ page.status }}</span>
+    </div>
   </header>
 
   <div class="solarpunk-document__layout">
@@ -20,6 +24,17 @@ layout: solarpunk
           <li>{{ highlight }}</li>
         {% endfor %}
       </ul>
+      <a class="solarpunk-document__benchmark" href="{{ '/benchmarks/' | relative_url }}#{{ page.benchmark_tab }}">
+        <span>对应子榜 / EVIDENCE</span>
+        <strong>
+          {% case page.benchmark_tab %}
+          {% when "llm" %}通用与端侧大模型
+          {% when "embedding" %}向量嵌入
+          {% when "ocr" %}文档解析与 OCR
+          {% endcase %}
+          <span aria-hidden="true">↗</span>
+        </strong>
+      </a>
     </aside>
 
     <article class="solarpunk-document__content">
@@ -39,7 +54,7 @@ layout: solarpunk
           {% endif %}
         {% endif %}
       {% endfor %}
-      <nav class="solarpunk-document__adjacent" aria-label="相邻方案">
+      <nav class="solarpunk-document__adjacent" aria-label="相邻实践">
         {% if previous_doc %}
           <a class="solarpunk-document__previous" rel="prev" href="{{ previous_doc.url | relative_url }}" aria-label="上一篇：{{ previous_doc.title }}">
             <span>← 上一篇</span>
@@ -55,7 +70,7 @@ layout: solarpunk
       </nav>
 
       <footer class="solarpunk-document__footer">
-        <p>SolarPunkAI 工程方案 · {{ page.category }}</p>
+        <p>SolarPunkAI 工程实践 · {{ page.category }}</p>
         <a href="{{ '/#manifesto' | relative_url }}">重读理念宣言 <span aria-hidden="true">↗</span></a>
       </footer>
     </article>
