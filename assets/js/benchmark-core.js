@@ -146,6 +146,28 @@
     ));
   }
 
+  function resolveTrackRequest(search, hash) {
+    const trackIds = ['llm', 'embedding', 'ocr'];
+    const requested = new URLSearchParams(search).get('track');
+    const fromHash = hash.replace(/^#(?:benchmarks-)?/, '');
+    return trackIds.includes(requested)
+      ? requested
+      : (trackIds.includes(fromHash) ? fromHash : 'llm');
+  }
+
+  function filterByMemoryBudget(models, memoryLimit, includeClosed = false) {
+    if (memoryLimit === null || memoryLimit === undefined) {
+      return models.slice();
+    }
+    if (!Number.isFinite(memoryLimit) || memoryLimit <= 0) {
+      throw new RangeError('Memory limit must be a positive number or null');
+    }
+    return models.filter((model) => (
+      (includeClosed && model.license === 'closed') ||
+      (model.license === 'open' && Number.isFinite(model.min_ram_gb) && model.min_ram_gb <= memoryLimit)
+    ));
+  }
+
   function rankModels(models, weights, mode = 'composite', localWeights = DEFAULT_LOCAL_WEIGHTS, references = null) {
     const refs = references || computeFrontierReferences(models, weights);
     return models.map((model) => {
@@ -190,7 +212,9 @@
     computeFrontierReferences,
     eloFrontierIndex,
     localDeploymentScore,
+    resolveTrackRequest,
     filterByParameterBudget,
+    filterByMemoryBudget,
     rankModels,
   };
 }));

@@ -1,0 +1,115 @@
+{% assign track_id = include.track_id %}
+{% assign specialist = site.data.benchmark_models.tracks[track_id] %}
+<section class="benchmark-section solarpunk-shell" id="benchmark-panel-{{ track_id }}" data-track-panel="{{ track_id }}" data-track-label="{{ include.label }}" role="tabpanel" aria-labelledby="benchmark-tab-{{ track_id }}">
+  <span id="{{ track_id }}" aria-hidden="true"></span>
+  <div class="benchmark-toolbar" aria-label="{{ include.label }}排行榜控制">
+    <div class="benchmark-filters">
+      <label for="{{ track_id }}-sort">
+        <span>排序维度</span>
+        <select id="{{ track_id }}-sort" data-specialist-sort>
+          <option value="composite">综合分（缺测归一化）</option>
+          {% for dimension in specialist.dimension_order %}
+          <option value="{{ dimension }}">{{ specialist.dimension_labels[dimension] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label for="{{ track_id }}-memory-filter">
+        <span>本地内存上限</span>
+        <select id="{{ track_id }}-memory-filter" data-specialist-memory>
+          <option value="0">全部</option>
+          <option value="2">≤ 2GB</option>
+          <option value="4">≤ 4GB</option>
+          <option value="8">≤ 8GB</option>
+          <option value="16">≤ 16GB</option>
+          <option value="32">≤ 32GB</option>
+          <option value="64">≤ 64GB</option>
+        </select>
+      </label>
+      <label class="benchmark-toggle" for="{{ track_id }}-show-closed">
+        <input id="{{ track_id }}-show-closed" type="checkbox" role="switch" data-specialist-closed checked>
+        <span>闭源对照</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="benchmark-status-bar">
+    <div class="benchmark-status-bar__main">
+      <h2 class="visually-hidden">{{ include.label }}模型排行榜</h2>
+      <p id="{{ track_id }}-status" class="benchmark-kicker" role="status" aria-live="polite">{{ include.label }} · 公开检索与解析基准（含闭源对照）</p>
+    </div>
+    <p class="benchmark-mobile-hint">窄屏可左右滑动表格 →</p>
+  </div>
+
+  <div class="benchmark-table-wrap" tabindex="0" role="region" aria-label="{{ include.label }}模型成绩表，可横向滚动">
+    <table class="benchmark-table benchmark-table--specialist">
+      <caption class="visually-hidden">{{ include.label }}公开基准、部署门槛与来源；“—”表示缺测。</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="col-rank">#</th>
+          <th scope="col" class="col-model">模型</th>
+          <th scope="col" class="col-primary" data-primary-label>综合分</th>
+          {% for dimension in specialist.dimension_order %}
+          <th scope="col" class="col-num" data-dim-col="{{ dimension }}">{{ specialist.dimension_labels[dimension] }}</th>
+          {% endfor %}
+          <th scope="col" class="col-spec">参数量</th>
+          <th scope="col" class="col-spec">本地内存</th>
+          {% if track_id == 'embedding' %}
+          <th scope="col" class="col-spec">向量维度</th>
+          <th scope="col" class="col-spec">上下文</th>
+          {% endif %}
+          <th scope="col" class="col-source">来源</th>
+          <th scope="col" class="col-note">选型说明</th>
+        </tr>
+      </thead>
+      <tbody data-specialist-rows>
+        {% for model in specialist.models %}
+        <tr data-model-id="{{ model.id }}" data-license="{{ model.license }}">
+          <td class="col-rank" data-rank>{{ forloop.index }}</td>
+          <th scope="row" class="col-model">
+            <span class="benchmark-model">{{ model.name }}</span>
+            <span class="benchmark-model__org">{{ model.org }}</span>
+            {% if model.license == 'closed' %}
+            <span class="benchmark-badge benchmark-badge--closed">闭源</span>
+            {% else %}
+            <span class="benchmark-badge benchmark-badge--local">开放权重</span>
+            {% endif %}
+          </th>
+          <td class="col-primary" data-primary-score><strong>{{ model.composite }}</strong></td>
+          {% for dimension in specialist.dimension_order %}
+          <td class="col-num" data-dim-col="{{ dimension }}">
+            {% if model.scores[dimension] == nil %}<span class="benchmark-missing">—</span>{% else %}{{ model.scores[dimension] }}{% endif %}
+          </td>
+          {% endfor %}
+          <td class="col-spec">{% if model.total_params_b %}{{ model.total_params_b }}B{% else %}<span class="benchmark-missing">—</span>{% endif %}</td>
+          <td class="col-spec">{% if model.min_ram_gb %}≤ {{ model.min_ram_gb }}GB{% else %}<span class="benchmark-missing">云端</span>{% endif %}</td>
+          {% if track_id == 'embedding' %}
+          <td class="col-spec">{{ model.dimensions }}</td>
+          <td class="col-spec">{{ model.max_tokens }} tokens</td>
+          {% endif %}
+          <td class="col-source benchmark-source-links">
+            {% for source_id in model.source_refs %}
+            {% assign source = specialist.sources[source_id] %}
+            <a href="{{ source.url }}" rel="noopener noreferrer" target="_blank" aria-label="{{ model.name }} 来源：{{ source.name }}（新窗口）">{{ source.short_name | default: source_id }} ↗</a>
+            {% endfor %}
+          </td>
+          <td class="col-note">{{ model.note }}</td>
+        </tr>
+        {% endfor %}
+        <tr data-specialist-empty hidden>
+          <td colspan="{% if track_id == 'embedding' %}11{% else %}9{% endif %}" class="benchmark-empty">当前筛选条件下暂无匹配模型。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="benchmark-notes">
+    <summary>评分口径、内存估算与采样日期</summary>
+    <p>综合分对可用指标按默认权重归一化，缺测不按零分计；只有单项分数的模型与双项齐全模型不应视为完全等价。本地内存为 <code>ceil(总参数量 × 4GB)</code> 的保守估算，不是官方最低配置，也不保证满上下文或生成速度；闭源 API 不参与本地部署筛选。</p>
+    <ul>
+      {% for source_entry in specialist.sources %}
+      {% assign source = source_entry[1] %}
+      <li><a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.name }} ↗</a>：{{ source.methodology }} 采样 {{ source.sampled_at }}{% if source.snapshot_at %}，榜单快照 {{ source.snapshot_at }}{% endif %}。</li>
+      {% endfor %}
+    </ul>
+  </details>
+  <noscript><p class="benchmark-notes">当前为无 JavaScript 静态兜底表，完整展示全部模型；切换排序与内存筛选需启用 JavaScript。</p></noscript>
+</section>

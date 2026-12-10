@@ -57,15 +57,24 @@ class BenchmarkSyncTest(unittest.TestCase):
         script = 'const Yt=["20261025","20261106","20261014"];'
         self.assertEqual(MODULE.latest_release(script), "20261106")
 
-    def test_builds_decoupled_payload_with_reserved_tracks(self):
+    def test_builds_decoupled_payload_and_preserves_specialist_tracks(self):
+        specialist_tracks = {
+            "embedding": {"models": [{"id": "keep-embedding"}]},
+            "ocr": {"models": [{"id": "keep-ocr"}]},
+        }
         payload = MODULE.build_payload(
-            "\n".join(self.rows), self.config, "20261106", "2026-12-09T00:00:00Z", self.arena
+            "\n".join(self.rows), self.config, "20261106", "2026-12-09T00:00:00Z", self.arena,
+            specialist_tracks,
         )
         self.assertEqual(payload["source_release"], "2026-11-06")
         self.assertEqual(payload["arena_release"], "2026-11-22")
         self.assertEqual(payload["arena_webdev_release"], "2026-12-08")
-        self.assertEqual(payload["tracks"]["embedding"], {"models": []})
-        self.assertEqual(payload["tracks"]["ocr"], {"models": []})
+        self.assertEqual(payload["tracks"]["embedding"], specialist_tracks["embedding"])
+        self.assertEqual(payload["tracks"]["ocr"], specialist_tracks["ocr"])
+        with self.assertRaises(KeyError):
+            MODULE.build_payload(
+                "\n".join(self.rows), self.config, "20261106", "2026-12-09T00:00:00Z", self.arena, {},
+            )
 
         track = payload["tracks"]["llm"]
         self.assertEqual(len(track["models"]), 17)

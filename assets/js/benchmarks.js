@@ -234,3 +234,97 @@
 
   render();
 }());
+
+(function initSpecialistTracks() {
+  const dataElement = document.getElementById("benchmark-data");
+  const core = globalThis.SolarPunkBenchmarks;
+  if (!dataElement || !core) return;
+
+  const dataset = JSON.parse(dataElement.textContent);
+  const tabs = Array.from(document.querySelectorAll("[data-track-tab]"));
+  const panels = Array.from(document.querySelectorAll("[data-track-panel]"));
+
+  function activateTrack(active) {
+    tabs.forEach((tab) => {
+      const selected = tab.dataset.trackTab === active;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.trackPanel !== active;
+    });
+  }
+
+  function activateFromLocation() {
+    activateTrack(core.resolveTrackRequest(window.location.search, window.location.hash));
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      const trackId = tab.dataset.trackTab;
+      const url = new URL(window.location.href);
+      url.searchParams.set("track", trackId);
+      url.hash = trackId;
+      window.history.pushState({ track: trackId }, "", url);
+      activateTrack(trackId);
+    });
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const offset = event.key === "ArrowRight" ? 1 : -1;
+      const next = tabs[(index + offset + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+  window.addEventListener("popstate", activateFromLocation);
+  window.addEventListener("hashchange", activateFromLocation);
+
+  panels.filter((panel) => panel.querySelector("[data-specialist-rows]")).forEach((panel) => {
+    const trackId = panel.dataset.trackPanel;
+    const track = dataset.tracks[trackId];
+
+    const sortControl = panel.querySelector("[data-specialist-sort]");
+    const memoryControl = panel.querySelector("[data-specialist-memory]");
+    const closedControl = panel.querySelector("[data-specialist-closed]");
+    const tbody = panel.querySelector("[data-specialist-rows]");
+    const emptyRow = panel.querySelector("[data-specialist-empty]");
+    const status = panel.querySelector(`#${trackId}-status`);
+    const rows = new Map(
+      Array.from(tbody.querySelectorAll("tr[data-model-id]")).map((row) => [row.dataset.modelId, row]),
+    );
+
+    function render() {
+      const mode = sortControl.value;
+      const ranked = core.rankModels(track.models, track.default_weights, mode);
+      const memoryLimit = memoryControl.value === "0" ? null : Number(memoryControl.value);
+      const filtered = core.filterByMemoryBudget(ranked, memoryLimit, closedControl.checked);
+      const visibleIds = new Set(filtered.map((model) => model.id));
+
+      ranked.forEach((model) => {
+        const row = rows.get(model.id);
+        const visible = visibleIds.has(model.id);
+        row.hidden = !visible;
+        tbody.appendChild(row);
+        if (visible) row.querySelector("[data-rank]").textContent = String(filtered.indexOf(model) + 1);
+      });
+      tbody.appendChild(emptyRow);
+      emptyRow.hidden = filtered.length > 0;
+
+      panel.querySelectorAll("[data-dim-col]").forEach((cell) => {
+        cell.classList.toggle("is-active-col", cell.dataset.dimCol === mode);
+      });
+      panel.querySelectorAll("[data-primary-label], [data-primary-score]").forEach((cell) => {
+        cell.classList.toggle("is-active-col", mode === "composite");
+      });
+      const dimensionLabel = mode === "composite" ? "综合分（缺测归一化）" : track.dimension_labels[mode];
+      status.textContent = `${panel.dataset.trackLabel} · ${dimensionLabel} · 显示 ${filtered.length}/${track.models.length} 款`;
+    }
+
+    [sortControl, memoryControl, closedControl].forEach((control) => control.addEventListener("change", render));
+    render();
+  });
+
+  activateFromLocation();
+}());

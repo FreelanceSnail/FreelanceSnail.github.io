@@ -164,4 +164,64 @@ assert.equal(
   'reasoner',
 );
 
-console.log('benchmark-core: 6 assertion groups passed');
+// 7. Specialist tracks rank by their own metrics and filter by local RAM without hiding closed references by default.
+const specialistModels = [
+  {
+    id: 'embed-strong', license: 'open', min_ram_gb: 16,
+    scores: { cmteb_retrieval: 80, mteb_multilingual: null },
+  },
+  {
+    id: 'embed-light', license: 'open', min_ram_gb: 4,
+    scores: { cmteb_retrieval: 60, mteb_multilingual: 80 },
+  },
+  {
+    id: 'embed-cloud', license: 'closed', min_ram_gb: null,
+    scores: { cmteb_retrieval: 90, mteb_multilingual: 90 },
+  },
+];
+const specialistWeights = { cmteb_retrieval: 0.6, mteb_multilingual: 0.4 };
+assert.equal(
+  core.rankModels(specialistModels, specialistWeights, 'composite')[0].id,
+  'embed-cloud',
+);
+assert.equal(
+  core.rankModels([specialistModels[0]], specialistWeights, 'composite')[0].rankScore,
+  80,
+  'A missing specialist metric must not dilute the available metric',
+);
+assert.deepStrictEqual(
+  core.rankModels(specialistModels, specialistWeights, 'cmteb_retrieval').map((model) => model.id),
+  ['embed-cloud', 'embed-strong', 'embed-light'],
+  'A single specialist metric sorts by that metric',
+);
+assert.deepStrictEqual(
+  core.rankModels(specialistModels, specialistWeights, 'mteb_multilingual').map((model) => model.id),
+  ['embed-cloud', 'embed-light', 'embed-strong'],
+  'Missing values remain last in single-metric sorting',
+);
+assert.deepStrictEqual(
+  core.filterByMemoryBudget(specialistModels, 8, true).map((model) => model.id),
+  ['embed-light', 'embed-cloud'],
+  'RAM filtering keeps deployable open models and optional closed references',
+);
+assert.deepStrictEqual(
+  core.filterByMemoryBudget(specialistModels, 8, false).map((model) => model.id),
+  ['embed-light'],
+);
+assert.deepStrictEqual(
+  core.filterByMemoryBudget(specialistModels, 4, false).map((model) => model.id),
+  ['embed-light'],
+  'A model exactly at the RAM limit remains visible',
+);
+assert.deepStrictEqual(
+  core.filterByMemoryBudget(specialistModels, null, false).map((model) => model.id),
+  ['embed-strong', 'embed-light', 'embed-cloud'],
+);
+
+// 8. Direct links resolve only the three public track ids, with query taking precedence over hash.
+assert.equal(core.resolveTrackRequest('?track=embedding', '#ocr'), 'embedding');
+assert.equal(core.resolveTrackRequest('', '#ocr'), 'ocr');
+assert.equal(core.resolveTrackRequest('', '#benchmarks-embedding'), 'embedding');
+assert.equal(core.resolveTrackRequest('?track=unknown', '#unknown'), 'llm');
+
+console.log('benchmark-core: 8 assertion groups passed');

@@ -1,7 +1,7 @@
 ---
 layout: solarpunk
 title: 开源模型榜单
-description: 可溯源的开源 LLM 客观能力对照、人类偏好与消费级本地部署排行榜。
+description: 可溯源的通用大模型、向量嵌入与文档 OCR 公开基准及本地部署选型榜单。
 body_class: solarpunk-benchmarks
 ---
 {% assign track = site.data.benchmark_models.tracks.llm %}
@@ -11,7 +11,7 @@ body_class: solarpunk-benchmarks
   <div class="benchmark-hero__copy">
     <p class="solarpunk-eyebrow">OPEN MODEL FIELD GUIDE / 01</p>
     <h1>开源模型榜单</h1>
-    <p>LiveBench 2.0 客观测试与 LMArena 人类偏好分轨对照，区分云端旗舰与个人电脑可部署的端侧模型。</p>
+    <p>通用与端侧大模型、向量嵌入、文档解析与 OCR 分轨对照，用公开基准与个人电脑部署门槛完成边缘智能选型。</p>
   </div>
   <dl class="benchmark-meta-strip" aria-label="榜单数据版本">
     <div>
@@ -29,7 +29,14 @@ body_class: solarpunk-benchmarks
   </dl>
 </section>
 
-<section class="benchmark-section solarpunk-shell" aria-labelledby="ranking-title">
+<nav class="benchmark-track-tabs solarpunk-shell" aria-label="模型专项子榜" role="tablist">
+  <a id="benchmark-tab-llm" href="#llm" role="tab" aria-controls="benchmark-panel-llm" aria-selected="true" data-track-tab="llm">通用与端侧大模型</a>
+  <a id="benchmark-tab-embedding" href="#embedding" role="tab" aria-controls="benchmark-panel-embedding" aria-selected="false" data-track-tab="embedding">向量嵌入</a>
+  <a id="benchmark-tab-ocr" href="#ocr" role="tab" aria-controls="benchmark-panel-ocr" aria-selected="false" data-track-tab="ocr">文档解析与 OCR</a>
+</nav>
+
+<section class="benchmark-section solarpunk-shell" id="benchmark-panel-llm" data-track-panel="llm" data-track-label="通用与端侧大模型" role="tabpanel" aria-labelledby="ranking-title">
+  <span id="llm" aria-hidden="true"></span>
   <div class="benchmark-toolbar" aria-label="排行榜控制">
     <div class="benchmark-views" role="group" aria-label="榜单视图">
       <button type="button" id="benchmark-mode-composite" data-view="composite" aria-pressed="true">客观综合</button>
@@ -212,6 +219,9 @@ body_class: solarpunk-benchmarks
   </div>
   <noscript><p class="benchmark-notes">当前为无 JavaScript 静态兜底表，按数据文件顺序展示全部模型客观综合分与原生 Arena Elo；切换视图与筛选需启用 JavaScript。</p></noscript>
 </section>
+
+{% include benchmark-specialist.html track_id="embedding" label="向量嵌入" %}
+{% include benchmark-specialist.html track_id="ocr" label="文档解析与 OCR" %}
 
 <script type="application/json" id="benchmark-data">{{ site.data.benchmark_models | jsonify }}</script>
 <script type="application/json" id="benchmark-config">{{ site.data.benchmark_config | jsonify }}</script>

@@ -123,6 +123,7 @@ def build_payload(
     release: str,
     synced_at: str,
     arena_data: dict,
+    specialist_tracks: dict | None = None,
 ) -> dict:
     livebench_rows = {row["model"]: row for row in csv.DictReader(io.StringIO(table_text))}
     arena_index = {
@@ -225,12 +226,12 @@ def build_payload(
                 },
                 "models": models,
             },
-            "embedding": {
-                "models": [],
-            },
-            "ocr": {
-                "models": [],
-            },
+            "embedding": copy.deepcopy(
+                specialist_tracks["embedding"] if specialist_tracks is not None else {"models": []},
+            ),
+            "ocr": copy.deepcopy(
+                specialist_tracks["ocr"] if specialist_tracks is not None else {"models": []},
+            ),
         },
     }
 
@@ -275,11 +276,18 @@ def main() -> None:
         }
 
     config = json.loads((ROOT / "_data/benchmark_config.json").read_text(encoding="utf-8"))
+    previous = json.loads(args.output.read_text(encoding="utf-8")) if args.output.exists() else None
     synced_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    payload = build_payload(table_text, config, release, synced_at, arena_data)
+    payload = build_payload(
+        table_text,
+        config,
+        release,
+        synced_at,
+        arena_data,
+        previous["tracks"] if previous is not None else None,
+    )
 
-    if args.output.exists():
-        previous = json.loads(args.output.read_text(encoding="utf-8"))
+    if previous:
         if strip_timestamps(payload) == strip_timestamps(previous):
             payload["updated_at"] = previous["updated_at"]
             for source_id, source in payload["tracks"]["llm"]["sources"].items():
@@ -287,7 +295,8 @@ def main() -> None:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Synced {len(payload['tracks']['llm']['models'])} models (LiveBench {release}, LMArena {payload['arena_release']})")
+    track_counts = ", ".join(f"{track_id}={len(track['models'])}" for track_id, track in payload["tracks"].items())
+    print(f"Synced {track_counts} (LiveBench {release}, LMArena {payload['arena_release']})")
 
 
 if __name__ == "__main__":

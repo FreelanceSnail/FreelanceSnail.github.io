@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "updated_at": "2026-12-09T15:40:24Z",
+  "updated_at": "2026-12-10T02:35:00Z",
   "source_release": "2026-11-06",
   "arena_release": "2026-11-22",
   "arena_webdev_release": "2026-12-08",
@@ -839,10 +839,374 @@
       ]
     },
     "embedding": {
-      "models": []
+      "dimension_order": [
+        "cmteb_retrieval",
+        "mteb_multilingual"
+      ],
+      "dimension_labels": {
+        "cmteb_retrieval": "C-MTEB 检索",
+        "mteb_multilingual": "MTEB 多语种 v1 检索"
+      },
+      "default_weights": {
+        "cmteb_retrieval": 0.5,
+        "mteb_multilingual": 0.5
+      },
+      "sources": {
+        "qwen3_embedding_card": {
+          "name": "Qwen3-Embedding 官方模型卡（Retrieval 列）",
+          "short_name": "Qwen 卡",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
+          "sampled_at": "2026-12-10T02:35:00Z",
+          "snapshot_at": "2025-05-24",
+          "methodology": "C-MTEB 与 MTEB Multilingual v1 均取 Retrieval/Retri./Retr. 列；对照模型分数由模型卡注明取自 2025-05-24 MTEB 在线榜单。"
+        },
+        "mteb_models": {
+          "name": "MTEB 官方模型元数据",
+          "short_name": "MTEB",
+          "url": "https://leaderboard.mteb.org/benchmark/MTEB-Multilingual-v1",
+          "sampled_at": "2026-12-10T02:35:00Z",
+          "methodology": "参数量、向量维度与最大 tokens 取自各模型的 MTEB 官方元数据页；多语种 v1 已被 v2 接替，此处固定 v1 口径。"
+        },
+        "bge_zh_card": {
+          "name": "BGE 中文模型官方模型卡",
+          "short_name": "BGE 卡",
+          "url": "https://huggingface.co/BAAI/bge-large-zh-v1.5",
+          "sampled_at": "2026-12-10T02:35:00Z",
+          "methodology": "C-MTEB 原始 31 数据集表的 Retrieval 列，非 Avg。"
+        },
+        "openai_embedding_docs": {
+          "name": "OpenAI text-embedding-3-large 官方文档",
+          "short_name": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/models/text-embedding-3-large",
+          "sampled_at": "2026-12-10T02:35:00Z",
+          "methodology": "闭源 API 对照，官方未公开参数量与本地内存需求。"
+        }
+      },
+      "models": [
+        {
+          "id": "qwen3-embedding-8b",
+          "name": "Qwen3-Embedding-8B",
+          "org": "Qwen / Alibaba",
+          "license": "open",
+          "total_params_b": 7.6,
+          "min_ram_gb": 31,
+          "dimensions": 4096,
+          "max_tokens": 32768,
+          "scores": {
+            "cmteb_retrieval": 78.21,
+            "mteb_multilingual": 70.88
+          },
+          "composite": 74.5,
+          "source_refs": [
+            "qwen3_embedding_card",
+            "mteb_models"
+          ],
+          "note": "本组开放模型双检索分最高；31GB 是按参数量估算的保守内存门槛，适合内存充足的本地知识库。"
+        },
+        {
+          "id": "qwen3-embedding-4b",
+          "name": "Qwen3-Embedding-4B",
+          "org": "Qwen / Alibaba",
+          "license": "open",
+          "total_params_b": 4.0,
+          "min_ram_gb": 16,
+          "dimensions": 2560,
+          "max_tokens": 32768,
+          "scores": {
+            "cmteb_retrieval": 77.03,
+            "mteb_multilingual": 69.6
+          },
+          "composite": 73.3,
+          "source_refs": [
+            "qwen3_embedding_card",
+            "mteb_models"
+          ],
+          "note": "16GB 估算档位兼顾长上下文与中英检索，是本地 RAG 的均衡选择。"
+        },
+        {
+          "id": "bge-large-zh-v1-5",
+          "name": "bge-large-zh-v1.5",
+          "org": "BAAI",
+          "license": "open",
+          "total_params_b": 0.335,
+          "min_ram_gb": 2,
+          "dimensions": 1024,
+          "max_tokens": 512,
+          "scores": {
+            "cmteb_retrieval": 70.46,
+            "mteb_multilingual": null
+          },
+          "composite": 70.5,
+          "source_refs": [
+            "bge_zh_card",
+            "mteb_models"
+          ],
+          "note": "2GB 估算门槛的中文短文本选择；70.46 来自原始 C-MTEB 31 数据集表，多语种值未核得。"
+        },
+        {
+          "id": "gte-qwen2-7b-instruct",
+          "name": "gte-Qwen2-7B-instruct",
+          "org": "Alibaba-NLP",
+          "license": "open",
+          "total_params_b": 7.1,
+          "min_ram_gb": 29,
+          "dimensions": 3584,
+          "max_tokens": 32768,
+          "scores": {
+            "cmteb_retrieval": 75.7,
+            "mteb_multilingual": 60.08
+          },
+          "composite": 67.9,
+          "source_refs": [
+            "qwen3_embedding_card",
+            "mteb_models"
+          ],
+          "note": "中文检索较强、多语种分数较低；29GB 为保守估算，不是官方最低配置。"
+        },
+        {
+          "id": "qwen3-embedding-0-6b",
+          "name": "Qwen3-Embedding-0.6B",
+          "org": "Qwen / Alibaba",
+          "license": "open",
+          "total_params_b": 0.596,
+          "min_ram_gb": 3,
+          "dimensions": 1024,
+          "max_tokens": 32768,
+          "scores": {
+            "cmteb_retrieval": 71.03,
+            "mteb_multilingual": 64.64
+          },
+          "composite": 67.8,
+          "source_refs": [
+            "qwen3_embedding_card",
+            "mteb_models"
+          ],
+          "note": "3GB 估算门槛即可部署，保留 32K 上下文，适合端侧小批量知识库。"
+        },
+        {
+          "id": "multilingual-e5-large-instruct",
+          "name": "multilingual-e5-large-instruct",
+          "org": "intfloat",
+          "license": "open",
+          "total_params_b": 0.56,
+          "min_ram_gb": 3,
+          "dimensions": 1024,
+          "max_tokens": 512,
+          "scores": {
+            "cmteb_retrieval": 63.65,
+            "mteb_multilingual": 57.12
+          },
+          "composite": 60.4,
+          "source_refs": [
+            "qwen3_embedding_card",
+            "mteb_models"
+          ],
+          "note": "轻量多语种对照；模型卡说明长文本最多按 512 tokens 截断，MTEB 元数据的 514 为配置口径。"
+        },
+        {
+          "id": "openai-text-embedding-3-large",
+          "name": "text-embedding-3-large",
+          "org": "OpenAI",
+          "license": "closed",
+          "total_params_b": null,
+          "min_ram_gb": null,
+          "dimensions": 3072,
+          "max_tokens": 8191,
+          "scores": {
+            "cmteb_retrieval": null,
+            "mteb_multilingual": 59.27
+          },
+          "composite": 59.3,
+          "source_refs": [
+            "qwen3_embedding_card",
+            "mteb_models",
+            "openai_embedding_docs"
+          ],
+          "note": "闭源 API 对照；参数与本地门槛未公开，同口径 C-MTEB Retrieval 未核得。"
+        },
+        {
+          "id": "bge-m3",
+          "name": "BGE-M3",
+          "org": "BAAI",
+          "license": "open",
+          "total_params_b": 0.568,
+          "min_ram_gb": 3,
+          "dimensions": 1024,
+          "max_tokens": 8192,
+          "scores": {
+            "cmteb_retrieval": null,
+            "mteb_multilingual": 54.6
+          },
+          "composite": 54.6,
+          "source_refs": [
+            "qwen3_embedding_card",
+            "mteb_models"
+          ],
+          "note": "3GB 估算档位的多语种模型；本次同口径官方表未列 C-MTEB Retrieval，故留空。"
+        }
+      ]
     },
     "ocr": {
-      "models": []
+      "dimension_order": [
+        "omnidocbench",
+        "ocrbench_v2"
+      ],
+      "dimension_labels": {
+        "omnidocbench": "OmniDocBench v1.6 Overall",
+        "ocrbench_v2": "OCRBench v2 英文 Average"
+      },
+      "default_weights": {
+        "omnidocbench": 0.5,
+        "ocrbench_v2": 0.5
+      },
+      "sources": {
+        "omnidocbench": {
+          "name": "OmniDocBench 官方 v1.6_full 榜单",
+          "short_name": "OmniDoc",
+          "url": "https://github.com/opendatalab/OmniDocBench#%E7%AB%AF%E5%88%B0%E7%AB%AF%E8%AF%84%E6%B5%8B",
+          "sampled_at": "2026-12-10T02:35:00Z",
+          "methodology": "Overall = ((1 - Text Edit Distance) × 100 + Table TEDS + Formula CDM) / 3；参数量采用榜单 Size。"
+        },
+        "ocrbench_v2": {
+          "name": "OCRBench v2 官方 2026.09 私有集榜单",
+          "short_name": "OCRBench",
+          "url": "https://99franklin.github.io/ocrbench_v2/",
+          "sampled_at": "2026-12-10T02:35:00Z",
+          "snapshot_at": "2026-09",
+          "methodology": "取 Performance of LMMs on English tasks 的 Average，不与中文 Average 或 OCRBench v1 混用；未列出的模型保持 null。"
+        },
+        "ocrbench_v2_2026_03": {
+          "name": "OCRBench v2 官方 2026.03 私有集榜单",
+          "short_name": "OCRBench 2026.03",
+          "url": "https://99franklin.github.io/ocrbench_v2/",
+          "sampled_at": "2026-12-10T02:35:00Z",
+          "snapshot_at": "2026-03",
+          "methodology": "取 2026.03 Performance of LMMs on English tasks 的 Average，用于该期 GPT-5.2 对照，不与后续榜单混写。"
+        }
+      },
+      "models": [
+        {
+          "id": "paddleocr-vl-1-8",
+          "name": "PaddleOCR-VL-1.8",
+          "org": "PaddlePaddle",
+          "license": "open",
+          "total_params_b": 0.9,
+          "min_ram_gb": 4,
+          "scores": {
+            "omnidocbench": 97.43,
+            "ocrbench_v2": null
+          },
+          "composite": 97.4,
+          "source_refs": [
+            "omnidocbench"
+          ],
+          "note": "0.9B 专用文档解析模型，当前 OmniDocBench 领先；4GB 为保守估算，OCRBench v2 未核得。"
+        },
+        {
+          "id": "mineru2-5-pro",
+          "name": "MinerU2.5-Pro",
+          "org": "OpenDataLab",
+          "license": "open",
+          "total_params_b": 1.2,
+          "min_ram_gb": 5,
+          "scores": {
+            "omnidocbench": 95.75,
+            "ocrbench_v2": null
+          },
+          "composite": 95.8,
+          "source_refs": [
+            "omnidocbench"
+          ],
+          "note": "1.2B 文档解析模型，兼顾表格与公式；5GB 为保守估算，OCRBench v2 未核得。"
+        },
+        {
+          "id": "dots-ocr",
+          "name": "dots.ocr",
+          "org": "rednote-hilab",
+          "license": "open",
+          "total_params_b": 3.0,
+          "min_ram_gb": 12,
+          "scores": {
+            "omnidocbench": 90.77,
+            "ocrbench_v2": null
+          },
+          "composite": 90.8,
+          "source_refs": [
+            "omnidocbench"
+          ],
+          "note": "3B 统一文档解析模型；不把榜单中的 dots.mocr 分数冒充 dots.ocr，OCRBench v2 留空。"
+        },
+        {
+          "id": "deepseek-ocr-2",
+          "name": "DeepSeek-OCR 2",
+          "org": "DeepSeek",
+          "license": "open",
+          "total_params_b": 3.0,
+          "min_ram_gb": 12,
+          "scores": {
+            "omnidocbench": 90.25,
+            "ocrbench_v2": null
+          },
+          "composite": 90.2,
+          "source_refs": [
+            "omnidocbench"
+          ],
+          "note": "3B 视觉文档模型，12GB 为保守内存估算；未核得官方 OCRBench v2 同口径值。"
+        },
+        {
+          "id": "qwen3-vl-235b-a22b",
+          "name": "Qwen3-VL-235B-A22B",
+          "org": "Qwen / Alibaba",
+          "license": "open",
+          "total_params_b": 235.0,
+          "min_ram_gb": 940,
+          "scores": {
+            "omnidocbench": 89.78,
+            "ocrbench_v2": null
+          },
+          "composite": 89.8,
+          "source_refs": [
+            "omnidocbench"
+          ],
+          "note": "通用开放 VLM 上限对照，并非消费级端侧模型；940GB 按总参数保守估算，OCRBench v2 未核得。"
+        },
+        {
+          "id": "gemini-3-pro",
+          "name": "Gemini 3 Pro",
+          "org": "Google",
+          "license": "closed",
+          "total_params_b": null,
+          "min_ram_gb": null,
+          "scores": {
+            "omnidocbench": 92.91,
+            "ocrbench_v2": 63.4
+          },
+          "composite": 78.2,
+          "source_refs": [
+            "omnidocbench",
+            "ocrbench_v2"
+          ],
+          "note": "闭源双基准对照；OCRBench v2 为 2026.09 英文 Average，参数与本地门槛未公开。"
+        },
+        {
+          "id": "gpt-5-2",
+          "name": "GPT-5.2",
+          "org": "OpenAI",
+          "license": "closed",
+          "total_params_b": null,
+          "min_ram_gb": null,
+          "scores": {
+            "omnidocbench": 86.59,
+            "ocrbench_v2": 50.5
+          },
+          "composite": 68.5,
+          "source_refs": [
+            "omnidocbench",
+            "ocrbench_v2_2026_03"
+          ],
+          "note": "闭源通用模型对照；OCRBench v2 为 2026.03 榜单英文 Average，未混入 2026.09 新榜排名。"
+        }
+      ]
     }
   }
 }

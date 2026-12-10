@@ -387,7 +387,7 @@ class BenchmarkContractTest(SiteContractTest):
         self.assertIn("Gemma 4 26B A4B", page.text)
         self.assertIn("Gemma 3 4B", page.text)
         self.assertIn("solarpunk-benchmarks", page.body_classes)
-        self.assertEqual(html.count("<tr data-model-id="), 17)
+        self.assertEqual(html.count("<tr data-model-id="), 32)
         for control_id in (
             "benchmark-mode-composite",
             "benchmark-mode-local",
@@ -405,7 +405,13 @@ class BenchmarkContractTest(SiteContractTest):
         self.assertIn("官方权重", page.text)
         self.assertNotIn("Q4 权重 GB", page.text)
         self.assertNotIn('type="range"', html)
-        self.assertEqual(html.count('class="benchmark-badge benchmark-badge--closed"'), 3)
+        self.assertEqual(html.count('class="benchmark-badge benchmark-badge--closed"'), 6)
+        for track_id in ("llm", "embedding", "ocr"):
+            self.assertIn(f"benchmark-tab-{track_id}", page.ids)
+            self.assertIn(f"benchmark-panel-{track_id}", page.ids)
+        self.assertIn("C-MTEB 检索", page.text)
+        self.assertIn("OmniDocBench", page.text)
+        self.assertIn("OCRBench v2", page.text)
         self.assertTrue(any(
             href == "/assets/js/benchmark-core.js" for href in page.fetched_urls
         ))
@@ -417,8 +423,52 @@ class BenchmarkContractTest(SiteContractTest):
     def test_dataset_has_traceable_decoupled_scores_and_reserved_tracks(self) -> None:
         dataset = self.read_dataset()
         self.assertEqual({"llm", "embedding", "ocr"}, set(dataset["tracks"]))
-        self.assertEqual([], dataset["tracks"]["embedding"]["models"])
-        self.assertEqual([], dataset["tracks"]["ocr"]["models"])
+        for track_id, dimensions in (
+            ("embedding", {"cmteb_retrieval", "mteb_multilingual"}),
+            ("ocr", {"omnidocbench", "ocrbench_v2"}),
+        ):
+            track = dataset["tracks"][track_id]
+            models = track["models"]
+            self.assertTrue(5 <= len(models) <= 8)
+            self.assertTrue(any(model["license"] == "closed" for model in models))
+            self.assertEqual(dimensions, set(track["default_weights"]))
+            self.assertAlmostEqual(sum(track["default_weights"].values()), 1.0)
+            composites = [model["composite"] for model in models]
+            self.assertEqual(composites, sorted(composites, reverse=True))
+            for source in track["sources"].values():
+                self.assertRegex(source["url"], r"^https://")
+                self.assertRegex(source["sampled_at"], r"^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+            for model in models:
+                with self.subTest(track=track_id, model=model["id"]):
+                    self.assertEqual(dimensions, set(model["scores"]))
+                    self.assertTrue(model["source_refs"])
+                    self.assertTrue(model["note"])
+                    for score in model["scores"].values():
+                        self.assertTrue(score is None or 0 <= score <= 100)
+                    available_weight = sum(
+                        track["default_weights"][dimension]
+                        for dimension in dimensions
+                        if model["scores"][dimension] is not None
+                    )
+                    expected_composite = round(
+                        sum(
+                            model["scores"][dimension] * track["default_weights"][dimension]
+                            for dimension in dimensions
+                            if model["scores"][dimension] is not None
+                        ) / available_weight,
+                        1,
+                    )
+                    self.assertEqual(model["composite"], expected_composite)
+                    for source_id in model["source_refs"]:
+                        self.assertIn(source_id, track["sources"])
+                    if model["license"] == "open":
+                        self.assertGreater(model["total_params_b"], 0)
+                        self.assertGreater(model["min_ram_gb"], 0)
+                    else:
+                        self.assertIsNone(model["min_ram_gb"])
+                    if track_id == "embedding":
+                        self.assertGreater(model["dimensions"], 0)
+                        self.assertGreater(model["max_tokens"], 0)
 
         models = dataset["tracks"]["llm"]["models"]
         sources = dataset["tracks"]["llm"]["sources"]
@@ -490,6 +540,8 @@ class BenchmarkContractTest(SiteContractTest):
         )
         self.assertIn('class="sp-console__meter"', html)
         self.assertTrue(any(link.get("href") == "/benchmarks/" for link in page.links))
+        for href in ("/benchmarks/#llm", "/benchmarks/#embedding", "/benchmarks/#ocr"):
+            self.assertTrue(any(link.get("href") == href for link in page.links), href)
 
         weights = json.loads((SITE_ROOT.parent / "_data/benchmark_config.json").read_text())["default_weights"]
 
