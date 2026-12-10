@@ -2595,6 +2595,12 @@ pre code {
   padding-block: 36px 84px;
 }
 
+/* Hash anchors inside track panels must clear the sticky header and tab bar. */
+.benchmark-section > span[id] {
+  display: block;
+  scroll-margin-top: 184px;
+}
+
 .benchmark-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -3054,6 +3060,48 @@ pre code {
   font-size: 13px;
 }
 
+.benchmark-practice-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 2px solid var(--sp-border);
+  border-radius: 2px;
+  background: var(--sp-surface);
+  box-shadow: 4px 4px 0 var(--sp-border);
+}
+
+.benchmark-practice-links__label {
+  color: var(--sp-muted);
+  font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.benchmark-practice-links__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.benchmark-practice-links__list a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
+  color: var(--sp-forest);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.benchmark-practice-links__list a:hover {
+  color: var(--sp-solar-ink);
+}
+
 @media (max-width: 960px) {
   .sp-console__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3120,5 +3168,9 @@ pre code {
 
   .benchmark-track-tabs {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .benchmark-section > span[id] {
+    scroll-margin-top: 24px;
   }
 }

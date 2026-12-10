@@ -3,6 +3,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 import json
 import re
 import unittest
@@ -159,6 +160,13 @@ def read_page(relative_path: str) -> tuple[str, ParsedPage]:
     page.feed(html)
     page.close()
     return html, page
+
+
+def iter_html_routes() -> list[str]:
+    return [
+        path.relative_to(SITE_ROOT).as_posix()
+        for path in sorted(SITE_ROOT.rglob("*.html"))
+    ]
 
 
 #: The site must ship its own assets; any absolute URL fetched at runtime is a
@@ -773,11 +781,83 @@ class RequiredRoutesContractTest(SiteContractTest):
                     f"{href} is part of the public contract and must be verified",
                 )
 
+    def test_required_routes_cover_every_generated_html_page(self) -> None:
+        self.assertEqual(
+            set(self.ROUTES),
+            set(iter_html_routes()) | {"feed.xml"},
+            "Every generated HTML page must be explicitly covered by RequiredRoutesContractTest.ROUTES",
+        )
+
     def test_required_routes_carry_no_external_framework_or_font_cdn(self) -> None:
-        for route in self.ROUTES:
+        for route in iter_html_routes():
             with self.subTest(route=route):
                 _, page = read_page(route)
                 self.assert_no_external_cdn(page, route)
+
+    def test_cname_is_preserved_in_build_output(self) -> None:
+        source_cname = (SITE_ROOT.parent / "CNAME").read_text(encoding="utf-8").strip()
+        built_cname = SITE_ROOT / "CNAME"
+        self.assertTrue(built_cname.is_file(), "The build output must preserve CNAME")
+        self.assertEqual(source_cname, built_cname.read_text(encoding="utf-8").strip())
+
+    def test_all_internal_links_and_fragments_resolve_without_dead_links(self) -> None:
+        pages_by_route: dict[str, ParsedPage] = {}
+        for rel in iter_html_routes():
+            _, pages_by_route[f"/{rel}"] = read_page(rel)
+
+        for route, page in pages_by_route.items():
+            for link in page.links:
+                href = link.get("href") or ""
+                if not href or href.startswith(("http://", "https://", "mailto:")):
+                    continue
+                with self.subTest(source=route, href=href):
+                    parsed = urlsplit(urljoin(route, href))
+                    target_route = (
+                        f"{parsed.path}index.html"
+                        if parsed.path.endswith("/")
+                        else parsed.path
+                    )
+                    resolved = SITE_ROOT / target_route.lstrip("/")
+                    self.assertTrue(
+                        resolved.is_file(),
+                        f"Broken internal link on {route}: {href}",
+                    )
+                    if parsed.fragment and resolved.suffix == ".html":
+                        target_page = pages_by_route[target_route]
+                        self.assertIn(
+                            parsed.fragment,
+                            target_page.ids,
+                            f"Broken fragment on {route}: {href} (missing id={parsed.fragment!r})",
+                        )
+
+    def test_benchmarks_tracks_and_practices_form_bidirectional_deep_links(self) -> None:
+        benchmarks_html, _ = read_page("benchmarks/index.html")
+        for slug, title, _, _, _, _, _, tab in PRACTICE_DOCS:
+            practice_href = f"/solarpunk/{slug}/"
+            with self.subTest(tab=tab, slug=slug):
+                panel_match = re.search(
+                    rf'<section\b[^>]*id="benchmark-panel-{re.escape(tab)}"[^>]*>(.*?)</section>',
+                    benchmarks_html,
+                    flags=re.DOTALL,
+                )
+                self.assertIsNotNone(panel_match, f"Missing panel for track {tab}")
+                panel_page = ParsedPage(panel_match.group(1))
+                panel_page.feed(panel_match.group(1))
+                panel_page.close()
+                self.assertTrue(
+                    any(link.get("href") == practice_href for link in panel_page.links),
+                    f"/benchmarks/ track {tab} must link back to practice {practice_href}",
+                )
+                self.assertIn(title, panel_page.text)
+
+                _, practice_page = read_page(f"solarpunk/{slug}/index.html")
+                self.assertTrue(
+                    any(
+                        link.get("href") == f"/benchmarks/#{tab}"
+                        for link in practice_page.links
+                    ),
+                    f"Practice {slug} must link to /benchmarks/#{tab}",
+                )
 
 
 class HeaderNavigationContractTest(SiteContractTest):
@@ -820,15 +900,13 @@ class HeaderNavigationContractTest(SiteContractTest):
                     page.nav_text,
                 )
                 self.assertNotIn("蜗牛咖啡馆", page.nav_text)
-                self.assertTrue(
-                    any(
-                        link.get("href") == "https://github.com/FreelanceSnail"
-                        for link in page.footer_links
-                    )
-                )
-                self.assertTrue(
-                    any(link.get("href") == "/snail-cafe/" for link in page.footer_links)
-                )
+                footer_hrefs = [link.get("href") for link in page.footer_links]
+                for expected_footer_href in (
+                    "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+                    "https://github.com/FreelanceSnail",
+                    "/snail-cafe/",
+                ):
+                    self.assertIn(expected_footer_href, footer_hrefs)
 
     def test_main_zone_header_never_links_the_snail_cafe_sub_pages(self) -> None:
         for route in self.MAIN_ZONE_ROUTES:
@@ -851,6 +929,26 @@ class HeaderNavigationContractTest(SiteContractTest):
                 self.assert_nav_zone_isolation(
                     page, self._MAIN_ZONE_CONTEXT_HREFS + tuple(PRACTICE_HREFS)
                 )
+                footer_hrefs = [link.get("href") for link in page.footer_links]
+                for expected_footer_href in (
+                    "/feed.xml",
+                    "https://github.com/FreelanceSnail",
+                ):
+                    self.assertIn(expected_footer_href, footer_hrefs)
+                for foreign_href in self._MAIN_ZONE_CONTEXT_HREFS + tuple(PRACTICE_HREFS):
+                    self.assertNotIn(foreign_href, footer_hrefs)
+
+    def test_zone_body_classes_remain_strictly_isolated(self) -> None:
+        for route in self.MAIN_ZONE_ROUTES:
+            with self.subTest(zone="main", route=route):
+                _, page = read_page(route)
+                self.assertIn("solarpunk-body", page.body_classes)
+                self.assertNotIn("snail-cafe-body", page.body_classes)
+
+        for route in self.SUB_ZONE_ROUTES:
+            with self.subTest(zone="snail-cafe", route=route):
+                _, page = read_page(route)
+                self.assertIn("snail-cafe-body", page.body_classes)
 
 
 class RetiredPagesContractTest(SiteContractTest):
@@ -861,6 +959,8 @@ class RetiredPagesContractTest(SiteContractTest):
             "CODING_STANDARDS.md",
             "docs",
             "scripts",
+            ".scratch",
+            ".agents",
         ):
             with self.subTest(unpublished_path=unpublished_path):
                 self.assertFalse(
@@ -885,8 +985,7 @@ class RetiredPagesContractTest(SiteContractTest):
         Body prose is deliberately not scanned: a future retrospective log that
         names the retired lab as history must stay publishable.
         """
-        for html_path in SITE_ROOT.rglob("*.html"):
-            route = html_path.relative_to(SITE_ROOT).as_posix()
+        for route in iter_html_routes():
             with self.subTest(route=route):
                 _, page = read_page(route)
                 self.assert_quant_lab_absent(page)
@@ -984,17 +1083,23 @@ class StylesheetContractTest(SiteContractTest):
                     f"Deleting the layouts must also delete .{rule} from site.css",
                 )
 
-    def test_generated_stylesheet_matches_the_source(self) -> None:
-        source = SITE_ROOT.parent / "assets/css/site.css"
-        generated = SITE_ROOT / "assets/css/site.css"
-        self.assertEqual(
-            source.read_bytes(),
-            generated.read_bytes(),
-            "Jekyll must not replace the site stylesheet with a theme asset",
-        )
+    def test_generated_stylesheet_and_scripts_match_the_source(self) -> None:
+        for asset_path in (
+            "assets/css/site.css",
+            "assets/js/benchmark-core.js",
+            "assets/js/benchmarks.js",
+        ):
+            with self.subTest(asset=asset_path):
+                source = SITE_ROOT.parent / asset_path
+                generated = SITE_ROOT / asset_path
+                self.assertEqual(
+                    source.read_bytes(),
+                    generated.read_bytes(),
+                    f"Jekyll must publish {asset_path} unchanged",
+                )
 
     def test_all_layouts_cache_bust_the_shared_stylesheet(self) -> None:
-        for route in ("index.html", "snail-cafe/index.html", "404.html", "blog/index.html"):
+        for route in iter_html_routes():
             with self.subTest(route=route):
                 _, page = read_page(route)
                 self.assertTrue(

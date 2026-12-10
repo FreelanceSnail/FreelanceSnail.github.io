@@ -217,6 +217,7 @@ body_class: solarpunk-benchmarks
       </tbody>
     </table>
   </div>
+  {% include benchmark-practice-link.html track_id="llm" label="通用与端侧大模型" %}
   <noscript><p class="benchmark-notes">当前为无 JavaScript 静态兜底表，按数据文件顺序展示全部模型客观综合分与原生 Arena Elo；切换视图与筛选需启用 JavaScript。</p></noscript>
 </section>
 

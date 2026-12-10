@@ -1,0 +1,11 @@
+{% assign related_practices = site.solarpunk | where: "benchmark_tab", include.track_id | sort: "order" %}
+{% if related_practices.size > 0 %}
+<nav class="benchmark-practice-links" aria-label="{{ include.label }}对应工程与实践">
+  <span class="benchmark-practice-links__label">工程与实践</span>
+  <div class="benchmark-practice-links__list">
+    {% for practice in related_practices %}
+    <a href="{{ practice.url | relative_url }}">{{ practice.title }} <span aria-hidden="true">→</span></a>
+    {% endfor %}
+  </div>
+</nav>
+{% endif %}
