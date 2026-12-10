@@ -110,4 +110,4 @@ vLLM、PyTorch 与 CUDA 版本必须按官方当前矩阵核对。没有兼容�
 
 ## 用公开榜单缩小选型
 
-[/benchmarks/#ocr](/benchmarks/#ocr) 汇总 OmniDocBench、OCRBench、OLMOCR-Bench 与 olmOCR-2-Bench 四个权威基准。OmniDocBench 侧重综合文档解析，OCRBench 看传统文字、公式与表格，OLMOCR-Bench 覆盖细粒度符号和阅读顺序，olmOCR-2-Bench 面向真实文档得分。榜单用于确定候选，不代替本机样本与人工验收。
+[/benchmarks/#ocr](/benchmarks/#ocr) 汇总 OmniDocBench v1.6 与 OCRBench v2 两项公开权威基准，并标出各模型的参数量与本地保守内存估算。OmniDocBench 侧重文本编辑距离、表格 TEDS 与公式 CDM 的端到端综合文档解析，OCRBench v2 反映多模态模型的综合识别与理解能力（缺测项以 `—` 诚实留空）。榜单用于缩小候选范围，不代替本机样本与人工验收。

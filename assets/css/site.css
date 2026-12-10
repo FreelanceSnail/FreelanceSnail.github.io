@@ -635,8 +635,12 @@ pre code {
 
 .solarpunk-practice-card {
   position: relative;
+  isolation: isolate;
+  display: flex;
   min-width: 0;
   min-height: 330px;
+  flex-direction: column;
+  padding: 26px;
   overflow: hidden;
   border: 2px solid var(--sp-border);
   border-radius: 2px;
@@ -648,6 +652,7 @@ pre code {
 
 .solarpunk-practice-card::after {
   position: absolute;
+  z-index: 0;
   right: 18px;
   bottom: -28px;
   color: rgba(217, 119, 6, 0.09);
@@ -669,6 +674,11 @@ pre code {
   transform: translate(2px, 2px);
 }
 
+.solarpunk-practice-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .solarpunk-practice-card__topline {
   display: flex;
   justify-content: space-between;
@@ -685,28 +695,11 @@ pre code {
   font-size: 16px;
 }
 
-.solarpunk-practice-card h3 {
-  margin: 42px 0 16px;
-  font-size: 25px;
-}
-
 .solarpunk-practice-card p {
   margin: 0;
   color: var(--sp-muted);
   font-size: 14px;
   line-height: 1.85;
-}
-
-.solarpunk-practice-card {
-  display: flex;
-  min-height: 0;
-  flex-direction: column;
-  padding: 26px;
-}
-
-.solarpunk-practice-card > * {
-  position: relative;
-  z-index: 1;
 }
 
 .solarpunk-practice-card__status {
@@ -733,12 +726,20 @@ pre code {
 }
 
 .solarpunk-practice-card h3 {
+  position: static;
   margin: 14px 0;
   font-size: 24px;
 }
 
 .solarpunk-practice-card h3 a {
   color: var(--sp-ink);
+}
+
+.solarpunk-practice-card h3 a::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
 }
 
 .solarpunk-practice-card h3 a:hover {
@@ -773,6 +774,8 @@ pre code {
 }
 
 .solarpunk-practice-card__actions {
+  position: relative;
+  z-index: 3;
   margin-top: auto;
   padding-top: 24px;
 }
@@ -861,15 +864,12 @@ pre code {
 }
 
 .solarpunk-document__back {
-  position: sticky;
-  top: 98px;
-  z-index: 20;
-  display: flex;
+  display: inline-flex;
   width: fit-content;
   min-height: 44px;
   align-items: center;
   gap: 10px;
-  margin-bottom: 58px;
+  margin-bottom: 36px;
   padding: 10px 14px;
   border: 2px solid var(--sp-border);
   border-radius: 2px;
@@ -1055,14 +1055,19 @@ pre code {
   overflow-x: auto;
   border-collapse: collapse;
   font-size: 14px;
-  white-space: nowrap;
+  line-height: 1.65;
+  -webkit-overflow-scrolling: touch;
 }
 
 .solarpunk-document__content th,
 .solarpunk-document__content td {
-  padding: 14px 16px;
+  min-width: 92px;
+  padding: 12px 14px;
   border: 1px solid var(--border-hairline);
   text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .solarpunk-document__content th {
@@ -1272,8 +1277,7 @@ pre code {
   }
 
   .solarpunk-document__back {
-    top: 16px;
-    margin-bottom: 42px;
+    margin-bottom: 28px;
   }
 
   .solarpunk-document__header {
