@@ -42,7 +42,7 @@
 <section class="solarpunk-section solarpunk-shell solarpunk-benchmark-preview" id="benchmarks-preview" aria-labelledby="benchmark-preview-title">
   <div class="solarpunk-section__header solarpunk-section__header--row">
     <div>
-      <p class="solarpunk-eyebrow">OPEN MODEL BENCHMARKS / 02</p>
+      <p class="solarpunk-eyebrow">OPEN MODEL BENCHMARKS · LIVE TELEMETRY</p>
       <h2 id="benchmark-preview-title">开源，正在接近前沿。</h2>
     </div>
     <p>LiveBench 2.0 客观测试与 LMArena 人类偏好分轨对照，兼顾旗舰开源与消费级本地部署。</p>
@@ -50,34 +50,45 @@
 
   <div class="sp-console">
     <div class="sp-console__plate">
-      <span>BENCHMARK TELEMETRY / LIVEBENCH {{ site.data.benchmark_models.source_release }} · LMARENA {{ site.data.benchmark_models.arena_webdev_release | default: site.data.benchmark_models.arena_release }}</span>
+      <div class="sp-console__plate-meta">
+        <span class="sp-console__plate-tag">BENCHMARK TELEMETRY</span>
+        <span>LIVEBENCH {{ site.data.benchmark_models.source_release }} · LMARENA {{ site.data.benchmark_models.arena_webdev_release | default: site.data.benchmark_models.arena_release }}</span>
+      </div>
       <span class="sp-console__status"><i></i> WEEKLY SYNC</span>
     </div>
 
     <div class="sp-console__grid">
-      <article class="sp-console__cell sp-console__cell--open">
-        <span class="sp-console__label">开源最高客观分</span>
-        <div class="sp-console__headline">
-          <h3>{{ open_top.name }}</h3>
-          <strong class="sp-console__value">{{ open_high | round: 1 }}</strong>
-        </div>
-        <div class="sp-console__meter" role="img" aria-label="开源最高客观综合分 {{ open_high | round: 1 }} 分">
-          <span style="width: {{ open_high | round: 1 }}%"></span>
-        </div>
-        <p class="sp-console__meta">{{ open_top.checkpoint }} · LiveBench 7 维加权</p>
-      </article>
+      <div class="sp-console__bars">
+        <article class="sp-console__cell sp-console__cell--open">
+          <div class="sp-console__cell-top">
+            <span class="sp-console__label">开源最高客观分</span>
+            <span class="sp-console__pill sp-console__pill--open">OPEN WEIGHTS</span>
+          </div>
+          <div class="sp-console__headline">
+            <h3>{{ open_top.name }}</h3>
+            <strong class="sp-console__value">{{ open_high | round: 1 }}</strong>
+          </div>
+          <div class="sp-console__meter" role="img" aria-label="开源最高客观综合分 {{ open_high | round: 1 }} 分">
+            <span style="width: {{ open_high | round: 1 }}%"></span>
+          </div>
+          <p class="sp-console__meta">{{ open_top.checkpoint }} · LiveBench 7 维加权</p>
+        </article>
 
-      <article class="sp-console__cell sp-console__cell--closed">
-        <span class="sp-console__label">闭源旗舰对照</span>
-        <div class="sp-console__headline">
-          <h3>{{ closed_top.name }}</h3>
-          <strong class="sp-console__value">{{ closed_high | round: 1 }}</strong>
-        </div>
-        <div class="sp-console__meter sp-console__meter--closed" role="img" aria-label="闭源旗舰客观综合分 {{ closed_high | round: 1 }} 分">
-          <span style="width: {{ closed_high | round: 1 }}%"></span>
-        </div>
-        <p class="sp-console__meta">{{ closed_top.checkpoint }} · 同版本 7 维对照</p>
-      </article>
+        <article class="sp-console__cell sp-console__cell--closed">
+          <div class="sp-console__cell-top">
+            <span class="sp-console__label">闭源旗舰对照</span>
+            <span class="sp-console__pill sp-console__pill--closed">FRONTIER REF</span>
+          </div>
+          <div class="sp-console__headline">
+            <h3>{{ closed_top.name }}</h3>
+            <strong class="sp-console__value">{{ closed_high | round: 1 }}</strong>
+          </div>
+          <div class="sp-console__meter sp-console__meter--closed" role="img" aria-label="闭源旗舰客观综合分 {{ closed_high | round: 1 }} 分">
+            <span style="width: {{ closed_high | round: 1 }}%"></span>
+          </div>
+          <p class="sp-console__meta">{{ closed_top.checkpoint }} · 同版本 7 维对照</p>
+        </article>
+      </div>
 
       <article class="sp-console__cell sp-console__cell--summary">
         <span class="sp-console__label">能力保留 / 绝对分差</span>
@@ -86,14 +97,17 @@
           <span class="sp-console__delta">{{ gap | round: 1 }} 分</span>
         </div>
         <p class="sp-console__meta">已收录 {{ open_count }} 款开放权重（含 {{ local_count }} 款 4B–35B 本地端侧）与 {{ closed_count }} 款闭源对照。</p>
-        <p class="benchmark-track-links__label">边缘智能选型矩阵 · 通用 / 向量检索 / 文档 OCR</p>
-        <nav class="benchmark-track-links" aria-label="进入专项子榜">
-          <a href="/benchmarks/#llm">通用与端侧大模型 ↗</a>
-          <a href="/benchmarks/#embedding">向量嵌入 C-MTEB ↗</a>
-          <a href="/benchmarks/#ocr">文档解析与 OCR ↗</a>
-        </nav>
-        <a class="solarpunk-button sp-console__cta" href="/benchmarks/">
-          查看完整榜单 <span aria-hidden="true">↗</span>
+        <div class="sp-console__tracks">
+          <p class="benchmark-track-links__label">边缘智能选型矩阵</p>
+          <nav class="benchmark-track-links" aria-label="进入专项子榜">
+            <a href="/benchmarks/#llm">通用与端侧大模型 ↗</a>
+            <a href="/benchmarks/#embedding">向量嵌入 C-MTEB ↗</a>
+            <a href="/benchmarks/#ocr">文档解析与 OCR ↗</a>
+          </nav>
+        </div>
+        <a class="solarpunk-button solarpunk-button--light sp-console__cta" href="/benchmarks/">
+          <span>查看完整榜单</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </article>
     </div>

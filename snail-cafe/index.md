@@ -14,20 +14,76 @@ description: 一个极简、安静的角落，用来记录长期投资、自由�
     </div>
   </div>
   <figure class="snail-cafe-home-hero__illustration">
-    <svg viewBox="0 0 520 390" role="img" aria-labelledby="cafe-illustration-title cafe-illustration-desc">
+    <svg viewBox="0 0 520 400" role="img" aria-labelledby="cafe-illustration-title cafe-illustration-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="cafe-illustration-title">阳光下的一杯咖啡与一只蜗牛</title>
-      <desc id="cafe-illustration-desc">暖纸色桌面上放着一杯咖啡，杯碟旁是一只背着圆润壳纹的蜗牛，象征缓慢而持续的记录。</desc>
-      <circle class="cafe-illustration__sun" cx="402" cy="82" r="42"></circle>
-      <path class="cafe-illustration__ray" d="M402 18v18m0 92v18m-64-64h18m92 0h18m-110-46 13 13m66 66 13 13m0-92-13 13m-66 66-13 13"></path>
-      <ellipse class="cafe-illustration__saucer" cx="225" cy="296" rx="151" ry="31"></ellipse>
-      <path class="cafe-illustration__cup" d="M116 138h203v91c0 51-37 79-101 79s-102-28-102-79v-91Z"></path>
-      <path class="cafe-illustration__cup-handle" d="M319 163h27c43 0 48 69 5 82-11 4-22 4-32 3"></path>
-      <ellipse class="cafe-illustration__coffee" cx="217" cy="140" rx="101" ry="25"></ellipse>
-      <path class="cafe-illustration__steam" d="M178 105c-22-26 22-34 0-62m50 62c-22-26 22-34 0-62m50 62c-22-26 22-34 0-62"></path>
-      <path class="cafe-illustration__snail" d="M343 305c19-21 40-20 59-5 13 10 31 12 57 3m-77-5-2-25m23 28 4-31m-29 4-8-7m39 4 7-8"></path>
-      <circle class="cafe-illustration__shell" cx="382" cy="267" r="43"></circle>
-      <path class="cafe-illustration__spiral" d="M382 244a23 23 0 1 0 23 23c0-10-7-15-15-15-10 0-15 7-15 14 0 5 4 8 9 8"></path>
-      <path class="cafe-illustration__ground" d="M54 330h412"></path>
+      <desc id="cafe-illustration-desc">暖日光窗拱下，手作陶瓷咖啡杯升起柔和热气，旁侧一只几何螺旋壳纹的蜗牛在石质桌面上缓缓前行。</desc>
+      <defs>
+        <radialGradient id="cafe-warm-glow" cx="74%" cy="18%" r="68%">
+          <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.58"/>
+          <stop offset="48%" stop-color="#F7EFE0" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#F3ECDC" stop-opacity="0.2"/>
+        </radialGradient>
+        <linearGradient id="cafe-cup-body" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="52%" stop-color="#F7F1E3"/>
+          <stop offset="100%" stop-color="#E3D7BE"/>
+        </linearGradient>
+        <linearGradient id="cafe-shell-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D1E4D8"/>
+          <stop offset="100%" stop-color="#8BB39C"/>
+        </linearGradient>
+        <linearGradient id="cafe-sun-beam" x1="80%" y1="0%" x2="25%" y2="90%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- Arched Quiet Window Backdrop -->
+      <path d="M 48 342 V 188 C 48 84, 144 26, 260 26 C 376 26, 472 84, 472 188 V 342 Z" fill="url(#cafe-warm-glow)" stroke="#165B40" stroke-opacity="0.18" stroke-width="1.2"/>
+      <path d="M 62 342 V 190 C 62 94, 150 40, 260 40 C 370 40, 458 94, 458 190 V 342" fill="none" stroke="#165B40" stroke-opacity="0.12" stroke-width="1"/>
+      <polygon points="364,46 438,94 256,340 162,340" fill="url(#cafe-sun-beam)"/>
+
+      <!-- Soft Architectural Sun Disc -->
+      <circle cx="384" cy="100" r="34" fill="#FDE68A" opacity="0.55"/>
+      <circle cx="384" cy="100" r="22" fill="#FFFBEB"/>
+      <circle cx="384" cy="100" r="44" fill="none" stroke="#D97706" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4"/>
+
+      <!-- Ceramic Saucer & Soft Ground Shadow -->
+      <ellipse cx="212" cy="316" rx="124" ry="18" fill="#14221B" opacity="0.06"/>
+      <ellipse cx="210" cy="306" rx="116" ry="20" fill="#ECE3CE" stroke="#165B40" stroke-opacity="0.28" stroke-width="1.3"/>
+      <ellipse cx="210" cy="303" rx="84" ry="12" fill="#E0D5BC" opacity="0.65"/>
+
+      <!-- Minimalist Ceramic Coffee Cup -->
+      <path d="M 284 188 C 322 188, 328 248, 282 258" fill="none" stroke="#165B40" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 284 188 C 322 188, 328 248, 282 258" fill="none" stroke="#F7F1E3" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M 134 166 H 286 V 242 C 286 284, 254 304, 210 304 C 166 304, 134 284, 134 242 Z" fill="url(#cafe-cup-body)" stroke="#165B40" stroke-opacity="0.48" stroke-width="1.4"/>
+      <ellipse cx="210" cy="166" rx="76" ry="16" fill="#FDFBF4" stroke="#165B40" stroke-opacity="0.45" stroke-width="1.3"/>
+      <ellipse cx="210" cy="168" rx="66" ry="12" fill="#8C531E" opacity="0.82"/>
+      <ellipse cx="204" cy="166" rx="46" ry="6" fill="#C4823B" opacity="0.45"/>
+
+      <!-- Delicate Rising Steam Curves -->
+      <g fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round">
+        <path d="M 184 142 C 174 124, 196 108, 184 86"/>
+        <path d="M 210 136 C 200 116, 224 98, 212 72"/>
+        <path d="M 236 142 C 226 124, 248 108, 236 86"/>
+      </g>
+
+      <!-- Sculpted Nautilus-Shell Snail -->
+      <g>
+        <ellipse cx="386" cy="322" rx="64" ry="8" fill="#14221B" opacity="0.07"/>
+        <!-- Snail Body -->
+        <path d="M 326 318 C 344 302, 376 300, 404 306 C 420 310, 438 308, 448 298 C 452 294, 456 298, 452 308 C 446 320, 424 322, 396 322 H 332 C 324 322, 322 321, 326 318 Z" fill="#E8DFC8" stroke="#165B40" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Delicate Antennae -->
+        <path d="M 434 304 L 444 282 M 441 302 L 456 286" fill="none" stroke="#165B40" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="445" cy="281" r="2.2" fill="#D97706"/>
+        <circle cx="457" cy="285" r="2.2" fill="#D97706"/>
+        <!-- Geometric Golden-Ratio Spiral Shell -->
+        <circle cx="378" cy="276" r="38" fill="url(#cafe-shell-grad)" stroke="#165B40" stroke-width="1.6"/>
+        <path d="M 378 247 A 29 29 0 1 0 407 276 A 21 21 0 1 0 386 297 A 13 13 0 1 0 373 284 A 7 7 0 1 0 380 277" fill="none" stroke="#165B40" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="378" cy="276" r="3" fill="#D97706"/>
+      </g>
+
+      <!-- Architectural Desk Horizon Line -->
+      <line x1="36" y1="342" x2="484" y2="342" stroke="#165B40" stroke-opacity="0.34" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
     <figcaption>投资 · 自由职业 · 哲学 · 学习</figcaption>
   </figure>

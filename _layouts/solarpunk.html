@@ -15,10 +15,12 @@
     <div class="solarpunk-shell solarpunk-header__inner">
       <a class="solarpunk-brand" href="{{ '/' | relative_url }}" aria-label="SolarPunkAI 首页">
         <svg class="solarpunk-brand__sun" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="5"></circle>
-          <path d="M16 2v5M16 25v5M2 16h5M25 16h5M6.1 6.1l3.5 3.5M22.4 22.4l3.5 3.5M25.9 6.1l-3.5 3.5M9.6 22.4l-3.5 3.5"></path>
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#13211A"/>
+          <circle cx="16" cy="16" r="8.5" fill="none" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2"/>
+          <circle cx="16" cy="16" r="4.4" fill="#F59E0B"/>
+          <path d="M16 5.5v2.4M16 24.1v2.4M5.5 16h2.4M24.1 16h2.4M8.6 8.6l1.7 1.7M21.7 21.7l1.7 1.7M23.4 8.6l-1.7 1.7M10.3 21.7l-1.7 1.7" fill="none" stroke="#FCD34D" stroke-linecap="round" stroke-width="1.6"/>
         </svg>
-        <span>SolarPunkAI</span>
+        <span class="solarpunk-brand__name">SolarPunk<strong>AI</strong></span>
       </a>
       <nav class="solarpunk-nav" aria-label="SolarPunkAI 主导航">
         {% if page.url == '/' %}
@@ -27,8 +29,8 @@
           <a href="#practices">工程与实践</a>
         {% else %}
           <a href="{{ '/#manifesto' | relative_url }}">核心主张</a>
-          <a href="{{ '/benchmarks/' | relative_url }}">开源模型榜单</a>
-          <a href="{{ '/#practices' | relative_url }}">工程与实践</a>
+          <a href="{{ '/benchmarks/' | relative_url }}"{% if page.url == '/benchmarks/' %} aria-current="page"{% endif %}>开源模型榜单</a>
+          <a href="{{ '/#practices' | relative_url }}"{% if page.collection == 'solarpunk' %} aria-current="page"{% endif %}>工程与实践</a>
         {% endif %}
       </nav>
     </div>
@@ -41,7 +43,11 @@
   <footer class="solarpunk-footer">
     <div class="solarpunk-shell solarpunk-footer__inner">
       <div class="solarpunk-footer__identity">
-        <p><strong>SolarPunkAI</strong> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a></p>
+        <div class="solarpunk-footer__brand">
+          <span class="solarpunk-footer__mark" aria-hidden="true"></span>
+          <strong>SolarPunkAI</strong>
+        </div>
+        <p><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a></p>
         <p><a href="https://github.com/FreelanceSnail">GitHub (@FreelanceSnail) <span aria-hidden="true">↗</span></a></p>
       </div>
       <a class="solarpunk-footer__cafe" href="{{ '/snail-cafe/' | relative_url }}">蜗牛咖啡馆 <span aria-hidden="true">↗</span></a>
