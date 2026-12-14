@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.title and page.title != 'SolarPunkAI' %}{{ page.title }} · {% endif %}SolarPunkAI</title>
   <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace }}">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate icon" href="{{ '/favicon.ico' | relative_url }}">
@@ -13,7 +13,7 @@
   <a class="skip-link" href="#main-content">跳到正文</a>
   <header class="solarpunk-header">
     <div class="solarpunk-shell solarpunk-header__inner">
-      <a class="solarpunk-brand" href="{{ '/' | relative_url }}" aria-label="SolarPunkAI 首页">
+      <a class="solarpunk-brand" href="{{ '/solarpunk-ai/' | relative_url }}" aria-label="SolarPunkAI 首页">
         <svg class="solarpunk-brand__sun" viewBox="0 0 32 32" aria-hidden="true">
           <rect x="2" y="2" width="28" height="28" rx="8" fill="#13211A"/>
           <circle cx="16" cy="16" r="8.5" fill="none" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2"/>
@@ -23,14 +23,14 @@
         <span class="solarpunk-brand__name">SolarPunk<strong>AI</strong></span>
       </a>
       <nav class="solarpunk-nav" aria-label="SolarPunkAI 主导航">
-        {% if page.url == '/' %}
+        {% if page.url == '/solarpunk-ai/' %}
           <a href="#manifesto">核心主张</a>
           <a href="/benchmarks/">开源模型榜单</a>
           <a href="#practices">工程与实践</a>
         {% else %}
-          <a href="{{ '/#manifesto' | relative_url }}">核心主张</a>
+          <a href="{{ '/solarpunk-ai/#manifesto' | relative_url }}">核心主张</a>
           <a href="{{ '/benchmarks/' | relative_url }}"{% if page.url == '/benchmarks/' %} aria-current="page"{% endif %}>开源模型榜单</a>
-          <a href="{{ '/#practices' | relative_url }}"{% if page.collection == 'solarpunk' %} aria-current="page"{% endif %}>工程与实践</a>
+          <a href="{{ '/solarpunk-ai/#practices' | relative_url }}"{% if page.collection == 'solarpunk' %} aria-current="page"{% endif %}>工程与实践</a>
         {% endif %}
       </nav>
     </div>
@@ -50,7 +50,7 @@
         <p><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a></p>
         <p><a href="https://github.com/FreelanceSnail">GitHub (@FreelanceSnail) <span aria-hidden="true">↗</span></a></p>
       </div>
-      <a class="solarpunk-footer__cafe" href="{{ '/snail-cafe/' | relative_url }}">蜗牛咖啡馆 <span aria-hidden="true">↗</span></a>
+      <a class="solarpunk-footer__cafe" href="{{ '/' | relative_url }}">蜗牛咖啡馆 <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 </body>

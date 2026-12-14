@@ -2660,21 +2660,6 @@ pre code {
   color: var(--brand-forest);
 }
 
-.snail-cafe-nav__home {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  margin-left: 12px;
-  padding: 8px 0 8px 18px;
-  border-left: 1px solid var(--sp-line);
-  color: var(--brand-sage);
-  white-space: nowrap;
-}
-
-.snail-cafe-nav__home:hover {
-  color: var(--brand-forest);
-}
-
 .snail-cafe-kicker {
   margin: 0 0 18px;
   color: var(--brand-sage);
@@ -3190,10 +3175,6 @@ pre code {
     justify-content: flex-start;
   }
 
-  .snail-cafe-nav__home {
-    margin-left: auto;
-  }
-
   .snail-cafe-home-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 44px;
@@ -3423,14 +3404,6 @@ pre code {
   .snail-cafe-nav {
     flex-wrap: wrap;
     gap: 4px;
-  }
-
-  .snail-cafe-nav__home {
-    width: 100%;
-    margin: 4px 0 0;
-    padding: 8px 10px;
-    border-top: 1px solid var(--sp-line);
-    border-left: 0;
   }
 
   .snail-cafe-topic-grid {

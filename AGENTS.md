@@ -1,8 +1,8 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- Jekyll static site hosted on **GitHub Pages** (Chinese content). The **SolarPunkAI** home is `index.md`; its evergreen **方案文档** live in `_solarpunk/` (a Jekyll Collection, no date prefix). The **蜗牛咖啡馆** subzone is `snail-cafe/` (`index.md`, `blog.md`, `about.md`), and its dated **咖啡馆日志** live in `_posts/` using Jekyll's `YYYY-MM-DD-title.md` pattern (lowercase, hyphenated slugs) with `permalink: /:year/:month/:day/:title/`. `/blog/` and `/about/` are thin redirect pages to their `/snail-cafe/` counterparts.
-- Layout templates are in `_layouts/` (`solarpunk.html`, `solarpunk-document.html`, `snail-cafe.html`, `snail-cafe-page.html`, `post.html`, `redirect.html`; the 404 page also uses `solarpunk.html`). Main-zone header anchors live in `_layouts/solarpunk.html`, while subzone navigation (`snail_cafe_navigation`) and site meta live in `_config.yml`.
+- Jekyll static site hosted on **GitHub Pages** (Chinese content). The public site root (`index.md`) is the **蜗牛咖啡馆** homepage. The **SolarPunkAI** home is `solarpunk-ai.md` (permalink `/solarpunk-ai/`); its evergreen **方案文档** live in `_solarpunk/` (a Jekyll Collection, no date prefix). Café pages (`index.md`, `snail-cafe/blog.md`, `snail-cafe/about.md`, `_posts/`) never link into SolarPunkAI; SolarPunkAI pages are reachable only by direct URL and may link among themselves. `snail-cafe/index.md`, `/blog/` and `/about/` are thin redirect pages. Dated **咖啡馆日志** live in `_posts/` using Jekyll's `YYYY-MM-DD-title.md` pattern (lowercase, hyphenated slugs) with `permalink: /:year/:month/:day/:title/`.
+- Layout templates are in `_layouts/` (`solarpunk.html`, `solarpunk-document.html`, `snail-cafe.html`, `snail-cafe-page.html`, `post.html`, `redirect.html`; the 404 page uses `snail-cafe.html`). SolarPunkAI header anchors live in `_layouts/solarpunk.html`, while café navigation (`snail_cafe_navigation`) and site meta live in `_config.yml`.
 - Static assets (images, styles, downloadable files) go in `assets/` (global CSS in `assets/css/site.css` with no build step; images in `assets/images/`). Reuse `favicon.ico` unless replacing intentionally. Custom domain is set via `CNAME`.
 - The **量化实验室** pages and their data pipeline were retired in full; do not recreate `dashboard.md`, `lab/*`, or any `/lab/*.json` export path.
 - Local/derived artifacts (`_site/`, `vendor/`, `venv/`) should not be committed.
@@ -30,7 +30,7 @@
 
 ## Content & Assets Tips
 - Place images under `assets/`, prefer compressed formats (e.g., `jpg`/`webp`), and add alt text in Markdown (`![alt](../assets/example.jpg)`).
-- Keep subzone navigation labels synchronized with `snail_cafe_navigation` in `_config.yml` and main-zone anchors synchronized with `_layouts/solarpunk.html`; update both the menu and target page when renaming sections, and never link across zones in their headers.
+- Keep café navigation labels synchronized with `snail_cafe_navigation` in `_config.yml` and SolarPunkAI anchors synchronized with `_layouts/solarpunk.html`; update both the menu and target page when renaming sections. Café pages do not expose links to SolarPunkAI pages; SolarPunkAI pages keep their internal nav and a footer exit to the café at `/`.
 - New blog posts can start from `_templates/post-template.md`: copy it to `_posts/YYYY-MM-DD-slug.md`, update front matter and body, then remove the top comment block. Alternatively, use the `create-post` skill (`python3 .agents/skills/create-post/create-post.py "文章主题"`) to generate the file with the current date and a proper slug automatically.
 - Avoid committing generated `_site/` output; only source files belong in the repo.
 

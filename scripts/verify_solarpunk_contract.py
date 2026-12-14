@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Verify the public SolarPunkAI contract in Jekyll's generated _site output."""
+"""Verify the public site contract in Jekyll's generated _site output.
+
+Snail Café owns the site root; SolarPunkAI pages stay reachable by direct URL
+without any outgoing links from café pages.
+"""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -209,6 +213,20 @@ class SiteContractTest(unittest.TestCase):
                 f"Header navigation must not cross into the other zone: {href}",
             )
 
+    def assert_no_solarpunk_links(self, page: ParsedPage) -> None:
+        """Café pages must not expose an entrance to the SolarPunkAI zone."""
+        for link in page.links:
+            href = link.get("href") or ""
+            self.assertFalse(
+                href.startswith(("/solarpunk", "/benchmarks", "#manifesto", "#practices")),
+                f"Café pages must not link into SolarPunkAI: {href}",
+            )
+            self.assertNotEqual(
+                href,
+                "/snail-cafe/",
+                "The old café home must not be linked; the café home is now /",
+            )
+
     def assert_no_external_cdn(self, page: ParsedPage, route: str) -> None:
         """Only URLs the browser actually fetches count, so prose stays legal."""
         for url in page.fetched_urls:
@@ -227,7 +245,7 @@ class SiteContractTest(unittest.TestCase):
 
 class SolarPunkContractTest(SiteContractTest):
     def test_home_identity_and_primary_navigation(self) -> None:
-        _, page = read_page("index.html")
+        _, page = read_page("solarpunk-ai/index.html")
 
         self.assertIn("SolarPunkAI", page.text)
         self.assert_shared_footer(page)
@@ -239,14 +257,14 @@ class SolarPunkContractTest(SiteContractTest):
             self.assertIn(label, page.nav_text)
         self.assertNotIn("蜗牛咖啡馆", page.nav_text)
         self.assertTrue(
-            any(link.get("href") == "/snail-cafe/" for link in page.footer_links),
+            any(link.get("href") == "/" for link in page.footer_links),
             "The Snail Cafe entrance belongs in the footer, not the header",
         )
         self.assertIn("GitHub (@FreelanceSnail)", page.footer_text)
         self.assert_quant_lab_absent(page)
 
     def test_home_defines_solarpunk_ai_with_a_greenhouse_computer_illustration(self) -> None:
-        _, page = read_page("index.html")
+        _, page = read_page("solarpunk-ai/index.html")
 
         for phrase in ("太阳朋克 AI", "什么是太阳朋克", "什么是太阳朋克 AI"):
             self.assertIn(phrase, page.text)
@@ -258,7 +276,7 @@ class SolarPunkContractTest(SiteContractTest):
         self.assertNotIn("SolarPunkAI Box", page.text)
 
     def test_home_manifesto_has_exactly_three_pillars_and_no_boundaries(self) -> None:
-        _, page = read_page("index.html")
+        _, page = read_page("solarpunk-ai/index.html")
 
         for pillar in ("AI 以人为本", "数字自决权", "分层智能"):
             self.assertIn(pillar, page.text)
@@ -287,7 +305,7 @@ class SolarPunkContractTest(SiteContractTest):
         )
 
     def test_home_lists_all_three_practice_cards_with_metadata(self) -> None:
-        _, page = read_page("index.html")
+        _, page = read_page("solarpunk-ai/index.html")
 
         practice_links = [
             link.get("href")
@@ -297,7 +315,7 @@ class SolarPunkContractTest(SiteContractTest):
         self.assertEqual(PRACTICE_HREFS, practice_links)
         cards = re.findall(
             r'<article\b[^>]*class="[^"]*\bsolarpunk-practice-card\b[^"]*"[^>]*>.*?</article>',
-            read_page("index.html")[0],
+            read_page("solarpunk-ai/index.html")[0],
             flags=re.DOTALL,
         )
         self.assertEqual(3, len(cards))
@@ -360,7 +378,7 @@ class SolarPunkContractTest(SiteContractTest):
                 self.assertNotIn("SolarPunkAI Box", page.text)
                 self.assert_shared_footer(page)
                 self.assertTrue(
-                    any(link.get("href") == "/#practices" for link in page.links),
+                    any(link.get("href") == "/solarpunk-ai/#practices" for link in page.links),
                     "Every document must offer a route back to the practice shelf",
                 )
                 benchmark_links = [
@@ -391,7 +409,7 @@ class SolarPunkContractTest(SiteContractTest):
                         )
 
     def test_old_solution_documents_and_routes_are_removed(self) -> None:
-        _, home = read_page("index.html")
+        _, home = read_page("solarpunk-ai/index.html")
         for slug in OLD_SOLUTION_SLUGS:
             with self.subTest(slug=slug):
                 self.assertFalse((SITE_ROOT.parent / "_solarpunk" / f"{slug}.md").exists())
@@ -572,7 +590,7 @@ class BenchmarkContractTest(SiteContractTest):
 
     def test_home_preview_is_driven_by_the_same_dataset(self) -> None:
         dataset = self.read_dataset()
-        html, page = read_page("index.html")
+        html, page = read_page("solarpunk-ai/index.html")
 
         self.assertIn("benchmarks-preview", page.ids)
         self.assertLess(
@@ -622,28 +640,20 @@ class SnailCafeContractTest(SiteContractTest):
 
     def assert_cafe_context(self, html: str, page: ParsedPage) -> None:
         self.assertIn("蜗牛咖啡馆", page.text)
-        self.assertIn("← SolarPunkAI", page.text)
-        for href in (
-            "/snail-cafe/",
-            "/snail-cafe/blog/",
-            "/snail-cafe/about/",
-            "/",
-        ):
+        for href in ("/", "/snail-cafe/blog/", "/snail-cafe/about/"):
             self.assertTrue(
                 any(link.get("href") == href for link in page.links),
                 f"Snail Cafe navigation must link to {href}",
             )
         self.assert_quant_lab_absent(page)
-        for href in ("#manifesto", "#practices", "/benchmarks/"):
-            self.assertFalse(
-                any(link.get("href") == href for link in page.links),
-                f"Snail Cafe navigation must not reuse the SolarPunkAI anchor {href}",
-            )
+        self.assert_no_solarpunk_links(page)
+        for forbidden in ("SolarPunkAI", "太阳朋克 AI", "太阳朋克AI"):
+            self.assertNotIn(forbidden, page.text)
         self.assertIn('href="/feed.xml"', html)
         self.assertIn("https://github.com/FreelanceSnail", html)
 
     def test_cafe_home_preserves_original_content_in_the_new_context(self) -> None:
-        html, page = read_page("snail-cafe/index.html")
+        html, page = read_page("index.html")
 
         self.assert_cafe_context(html, page)
         self.assertIn(
@@ -724,6 +734,7 @@ class SnailCafeContractTest(SiteContractTest):
 
     def test_legacy_blog_and_about_pages_redirect_with_fallbacks(self) -> None:
         for legacy_path, target in (
+            ("snail-cafe/", "/"),
             ("blog/", "/snail-cafe/blog/"),
             ("about/", "/snail-cafe/about/"),
         ):
@@ -741,6 +752,7 @@ class SnailCafeContractTest(SiteContractTest):
 class RequiredRoutesContractTest(SiteContractTest):
     ROUTES = (
         "index.html",
+        "solarpunk-ai/index.html",
         "benchmarks/index.html",
         *(f"solarpunk/{document[0]}/index.html" for document in PRACTICE_DOCS),
         "snail-cafe/index.html",
@@ -757,7 +769,12 @@ class RequiredRoutesContractTest(SiteContractTest):
     #: Redirect stubs carry no prose and the feed is XML; both are verified for
     #: existence only. Every other route must render enough text that a broken
     #: layout cannot pass on a stray label alone.
-    NO_PROSE_ROUTES = ("blog/index.html", "about/index.html", "feed.xml")
+    NO_PROSE_ROUTES = (
+        "snail-cafe/index.html",
+        "blog/index.html",
+        "about/index.html",
+        "feed.xml",
+    )
     MIN_ROUTE_TEXT = 200
 
     def test_required_routes_exist_and_render_content(self) -> None:
@@ -862,31 +879,32 @@ class RequiredRoutesContractTest(SiteContractTest):
 
 class HeaderNavigationContractTest(SiteContractTest):
     MAIN_ZONE_ROUTES = (
-        "index.html",
+        "solarpunk-ai/index.html",
         "benchmarks/index.html",
         *(f"solarpunk/{document[0]}/index.html" for document in PRACTICE_DOCS),
-        "404.html",
     )
     SUB_ZONE_ROUTES = (
-        "snail-cafe/index.html",
+        "index.html",
         "snail-cafe/blog/index.html",
         "snail-cafe/about/index.html",
         "2025/05/05/resetting-the-snail/index.html",
         "2026/06/29/v2raya-geoip-geosite-dat-missing/index.html",
+        "404.html",
     )
     _MAIN_ZONE_CONTEXT_HREFS = (
-        "/#manifesto",
-        "/#practices",
+        "/solarpunk-ai/#manifesto",
+        "/solarpunk-ai/#practices",
         "#manifesto",
         "#practices",
         "/benchmarks/",
+        "/solarpunk-ai/",
     )
 
     def test_main_zone_header_has_only_three_internal_destinations(self) -> None:
         for route in self.MAIN_ZONE_ROUTES:
             with self.subTest(route=route):
                 _, page = read_page(route)
-                prefix = "" if route == "index.html" else "/"
+                prefix = "" if route == "solarpunk-ai/index.html" else "/solarpunk-ai/"
                 self.assertEqual(
                     [
                         f"{prefix}#manifesto",
@@ -904,7 +922,7 @@ class HeaderNavigationContractTest(SiteContractTest):
                 for expected_footer_href in (
                     "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
                     "https://github.com/FreelanceSnail",
-                    "/snail-cafe/",
+                    "/",
                 ):
                     self.assertIn(expected_footer_href, footer_hrefs)
 
@@ -937,6 +955,18 @@ class HeaderNavigationContractTest(SiteContractTest):
                     self.assertIn(expected_footer_href, footer_hrefs)
                 for foreign_href in self._MAIN_ZONE_CONTEXT_HREFS + tuple(PRACTICE_HREFS):
                     self.assertNotIn(foreign_href, footer_hrefs)
+
+    def test_cafe_pages_never_offer_a_route_into_the_solarpunk_zone(self) -> None:
+        routes = self.SUB_ZONE_ROUTES + (
+            "snail-cafe/index.html",
+            "blog/index.html",
+            "about/index.html",
+        )
+        for route in routes:
+            with self.subTest(route=route):
+                _, page = read_page(route)
+                self.assert_no_solarpunk_links(page)
+                self.assertNotIn("SolarPunkAI", page.text)
 
     def test_zone_body_classes_remain_strictly_isolated(self) -> None:
         for route in self.MAIN_ZONE_ROUTES:
@@ -992,31 +1022,32 @@ class RetiredPagesContractTest(SiteContractTest):
 
 
 class NotFoundContractTest(SiteContractTest):
-    def test_not_found_page_uses_the_solarpunk_shell(self) -> None:
+    def test_not_found_page_uses_the_cafe_shell(self) -> None:
         html, page = read_page("404.html")
 
-        # The brand text alone proves nothing: every layout prints it. The body
-        # class is what the solarpunk layout itself emits.
+        # The 404 is a café page now: it must not expose the SolarPunkAI zone.
         self.assertIn("solarpunk-body", page.body_classes)
-        self.assertNotIn("snail-cafe-body", page.body_classes)
-        self.assert_shared_footer(page)
-        for target in ("/", "/snail-cafe/"):
+        self.assertIn("snail-cafe-body", page.body_classes)
+        for target in ("/", "/snail-cafe/blog/"):
             self.assertTrue(
                 any(link.get("href") == target for link in page.links),
                 f"The 404 page must offer a way back to {target}",
             )
-        for href in ("/#manifesto", "/benchmarks/", "/#practices"):
-            self.assertTrue(
-                any(link.get("href") == href for link in page.nav_links),
-                f"The 404 navigation must expose {href}",
-            )
+        self.assertEqual(
+            ["/", "/snail-cafe/blog/", "/snail-cafe/about/"],
+            [link.get("href") for link in page.nav_links],
+        )
+        self.assertIn('href="/feed.xml"', html)
+        self.assertIn("https://github.com/FreelanceSnail", html)
+        self.assert_no_solarpunk_links(page)
+        self.assertNotIn("SolarPunkAI", page.text)
         self.assert_quant_lab_absent(page)
 
     def test_not_found_page_is_chinese_and_free_of_external_frameworks(self) -> None:
         _, page = read_page("404.html")
 
         self.assertIn("404", page.text)
-        for phrase in ("这间工坊", "没有这一页"):
+        for phrase in ("这间咖啡馆", "没有这一页"):
             self.assertIn(phrase, page.text)
         self.assert_no_external_cdn(page, "404.html")
         self.assertNotIn("SolarPunkAI Box", page.text)
