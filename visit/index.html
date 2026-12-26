@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-OowfcahFlgIS1pHJwMmH8kQchFiOqoYGJjWAj/lc68o='; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-otYTWRQ46Iz9lMeXPGAcSt7bx92fAZDc+Dwnp5M7oyc='; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -1726,19 +1726,40 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
     const entry=["da1f388848f00f5b654560db",283183,18788436],total=entry[2],loaded=new Map(),parts=new Map();
-    let info,reused=0;
+    const downloading='进入前先下载全屋素材…';
+    let info,reused=0,received=0,started=0,idle,paused=false,volume='';
+    function waiting(){
+       paused=true;
+       $('sizeHint').textContent=volume;
+       $('message').textContent=navigator.onLine===false?'网络已断开，正在等待重连…':'网络较慢，正在等待下一份素材…';
+    }
     function tick(name,n,saved){
+       const previous=loaded.get(name)||0;
        if(saved)reused+=n;
-       loaded.set(name,Math.max(loaded.get(name)||0,n));
+       else received+=Math.max(0,n-previous);
+       loaded.set(name,Math.max(previous,n));
        let count=0;for(const b of loaded.values())count+=b;
        const fraction=Math.min(count/total,1);
        bar.value=fraction;
        $('launchPercent').textContent=Math.floor(fraction*100)+'%';
-       $('sizeHint').textContent=(count/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB'+(reused?' · 缓存 '+(reused/1e6).toFixed(1)+' MB':'');
+       volume=(count/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB';
+       const elapsed=(performance.now()-started)/1000;
+       let detail=reused?'缓存 '+(reused/1e6).toFixed(1)+' MB':'';
+       if(elapsed>=4&&received>0&&fraction<1){
+          const speed=received/elapsed;
+          detail='平均 '+(speed<1000000?Math.max(1,Math.round(speed/1000))+' KB/s':(speed/1e6).toFixed(1)+' MB/s');
+       }
+       $('sizeHint').textContent=volume+(detail?' · '+detail:'');
+       if(paused){$('message').textContent=downloading;paused=false}
+       clearTimeout(idle);
+       if(fraction<1)idle=setTimeout(waiting,8500);
     }
     async function load(){
+       window.removeEventListener('online',load);
+       window.addEventListener('offline',waiting);
        document.body.removeAttribute('data-ready');
-       $('message').textContent='进入前先下载全屋素材…';
+       received=0;started=performance.now();
+       $('message').textContent=downloading;
        $('reload').hidden=true;tick('door',0);
        try{
           if(!info){
@@ -1798,10 +1819,15 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
           runHome(info.db,info.plan,files,true);
        }catch(e){
           if(e.name==='OperationError'&&!info)return ask('邀请码与这个页面不匹配，请重新粘贴完整链接。');
-          $('message').textContent='下载中断，已保留完成的素材。';
+          $('sizeHint').textContent=volume;
+          $('message').textContent=navigator.onLine===false?'网络已断开，恢复后会自动继续。':'下载中断，已保留完成的素材。';
           $('reload').textContent='继续下载';$('reload').hidden=false;
           $('reload').onclick=load;
           document.body.dataset.ready='retry';
+          window.addEventListener('online',load,{once:true});
+       }finally{
+          clearTimeout(idle);
+          window.removeEventListener('offline',waiting);
        }
     }
     await load();
