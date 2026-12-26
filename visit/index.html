@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-otYTWRQ46Iz9lMeXPGAcSt7bx92fAZDc+Dwnp5M7oyc='; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-eTmYbWsN+pYCxo/WYKQ3d1aM0lv8In3jpUw+Ib7VObA='; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -278,6 +278,7 @@ vec3 turn(vec3 v,vec3 axis,float angle){
 void main(){
  P=pos/vec3(4800.,4800.,20000.)-vec3(2.,5.5,.25);
  if(ortho>0.&&info.y==17u)P.x=min(P.x,2.93);
+ if(ortho>0.&&info.y==25u)P.z=min(P.z,1.63);
  N=vec3(oct,1.-abs(oct.x)-abs(oct.y));
  N.xy+=(1.-step(0.,N.xy)*2.)*max(-N.z,0.);
  N=normalize(N);
@@ -391,7 +392,7 @@ void main(){
  vec3 shade=E;
  if(E.r<0.){vec3 z=texture(irradiance,st).rgb;shade=z*z*6.060606;}
  if(ortho>0.)shade=mix(min(shade,vec3(1.35)),vec3(.79,.818,.847),.45)*(.856+.17*max(0.,dot(n,vec3(-.5,-.4,.76))));
- if(ortho>0.&&mode==17)shade=mix(shade,vec3(.805,.778,.729),.81);
+ if(ortho>0.&&(mode==17||mode==25))shade=mix(shade,vec3(.805,.778,.729),.81);
  shade*=vec3(.985,1.032,1.103);
  shade=max(shade,vec3(.038));
  if(mode==11||mode==4||mode==5)shade=clamp(.5*shade+.476,vec3(.39),vec3(1.48));
@@ -1725,7 +1726,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["da1f388848f00f5b654560db",283183,18788436],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["b6c73cb0dfb2a6fad3911c7b",283246,18788504],total=entry[2],loaded=new Map(),parts=new Map();
     const downloading='进入前先下载全屋素材…';
     let info,reused=0,received=0,started=0,idle,paused=false,volume='';
     function waiting(){
