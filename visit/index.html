@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-76n5NA9HiN6tMpVMTdaV6XpzbP3hWLwtNR2ZI9aUy/4='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/0a2523fea588440380131347ca045de5a4cd85e1/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-h5Qtcb5QJ2EXrX/lU9VB52jAjTj+YnP7m95Bc4dT7Cw='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/0a2523fea588440380131347ca045de5a4cd85e1/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -1718,6 +1718,8 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
  // Use the exact repository revision that contains this release's ciphertext.
  const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/0a2523fea588440380131347ca045de5a4cd85e1/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='0a2523fea588440380131347ca045de5a4cd85e1';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
+ const cooldown='visit-contents-until';
+ try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
  async function transfer(route,path,count,prefix,control,progress){
     let idle;
     function watch(){
@@ -1733,7 +1735,12 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        const url=api?contents+path+'?ref='+revision:route==='raw'?mirror+path:path;
        if(api)headers.Accept='application/vnd.github.raw+json';
        const r=await fetch(url,{signal:control.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers});
-       if(api&&(Number(r.headers.get('X-RateLimit-Remaining'))<=15||r.headers.has('Retry-After')))quota=0;
+       if(api&&(Number(r.headers.get('X-RateLimit-Remaining'))<=15||r.headers.has('Retry-After')||[403,429].includes(r.status))){
+          quota=0;
+          const reset=(Number(r.headers.get('X-RateLimit-Reset'))||0)*1000;
+          const after=Date.now()+(Number(r.headers.get('Retry-After'))||0)*1000;
+          try{localStorage.setItem(cooldown,String(Math.max(reset,after,Date.now()+60000)))}catch{}
+       }
        const partial=offset&&r.status===206;
        if(r.status!==200&&!partial)throw Error(r.status===503?'Busy':'Network');
        const span=r.headers.get('Content-Range');
@@ -1763,7 +1770,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
  function request(path,count,report,decode){
     return new Promise((resolve,reject)=>{
        const pending=new Set(),tried=new Set();
-       let timer,done=false;
+       let timer,done=false,retryRaw=0;
        function finish(value,error){
           done=true;clearInterval(timer);
           for(const job of pending)job.controller.abort();
@@ -1772,7 +1779,11 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        function fallback(prefix,urgent){
           if(!mirror||navigator.onLine===false)return false;
           if(!tried.has('site')){attempt('site');return true}
-          const bypass=performance.now()<nextProbe||tried.has('raw');
+          const now=performance.now();
+          if(retryRaw>0&&now>=retryRaw&&now>=nextProbe&&probes===0){
+             retryRaw=-1;attempt('raw',prefix);return true;
+          }
+          const bypass=now<nextProbe||tried.has('raw');
           if(!bypass&&(urgent||probes<(preferMirror?2:1))){attempt('raw',prefix);return true}
           // Only one public Contents API request at a time, after a failed or unavailable raw download.
           if(bypass&&contents&&quota>0&&!busy&&!tried.has('api')&&(urgent||rawFailed||tried.has('raw'))){
@@ -1805,6 +1816,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
              if(e.name==='OperationError')return finish(null,e);
              if(raw){
                 preferMirror=false;rawFailed=true;
+                if(e.message==='Busy'&&retryRaw===0)retryRaw=performance.now()+10000;
                 nextProbe=performance.now()+(e.message==='Busy'?2500:20000);
              }
              if(api)quota=0;
@@ -1817,10 +1829,10 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
           }
        }
        if(mirror)timer=setInterval(()=>{
-          if(document.hidden||navigator.onLine===false||tried.size>=3)return;
+          if(document.hidden||navigator.onLine===false||(tried.size>=3&&retryRaw<=0))return;
           const [job,extra]=pending,now=performance.now();
           if(extra){
-             if(extra.route==='raw'&&!extra.bytes&&now-extra.start>8500)extra.controller.abort();
+             if(extra.route!=='site'&&!extra.bytes&&now-extra.start>10000)extra.controller.abort();
              return;
           }
           if(!job)return;
@@ -1834,6 +1846,40 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        },400);
        attempt(preferMirror&&performance.now()>=nextProbe?'raw':'site');
     });
+ }
+ async function encryptedCache(){
+    let standard;
+    try{standard=await caches.open('sunroom-visit-encrypted')}catch{}
+    // A non-persistent WKWebView can lose Cache Storage on reload. Keep any existing warm cache.
+    if(!/iPhone|iPad|iPod/.test(navigator.userAgent))return standard;
+    try{
+       if(standard&&(await standard.keys()).length)return standard;
+       const db=await new Promise((ok,fail)=>{
+          const req=indexedDB.open('visit-encrypted-parts',1);
+          let expired=false;
+          const timer=setTimeout(()=>{expired=true;fail(Error('Storage unavailable'))},1800);
+          req.onupgradeneeded=()=>req.result.createObjectStore('bytes');
+          req.onerror=()=>{clearTimeout(timer);fail(req.error)};
+          req.onsuccess=()=>{clearTimeout(timer);if(expired)req.result.close();else ok(req.result)};
+       });
+       db.onversionchange=()=>db.close();
+       const io=(method,...args)=>new Promise((ok,fail)=>{
+          const write=method==='put'||method==='delete';
+          const tx=db.transaction('bytes',write?'readwrite':'readonly');
+          const req=tx.objectStore('bytes')[method](...args);
+          tx.oncomplete=()=>ok(req.result);
+          tx.onabort=()=>fail(tx.error);
+       });
+       return {
+          async match(path){
+             const bytes=await io('get',path);
+             if(bytes instanceof ArrayBuffer)return new Response(bytes);
+          },
+          async put(path,response){await io('put',await response.arrayBuffer(),path)},
+          async keys(){return (await io('getAllKeys')).map(path=>({path,url:new URL(path,location.href).href}))},
+          delete(req){return io('delete',req.path)}
+       };
+    }catch{return standard}
  }
  async function get(name,entry,report){
     const [id,bytes]=entry;
@@ -1888,7 +1934,30 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
     const entry=["b6c73cb0dfb2a6fad3911c7b",283246,18788504],total=entry[2],loaded=new Map(),parts=new Map();
-    const downloading='进入前先下载全屋素材…';
+    // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
+    const forced=new URLSearchParams(location.search).get('mode')==='panorama';
+    const marker='visit-start-'+entry[0];
+    const mobile=navigator.maxTouchPoints>0||/iPhone|iPad|Android/i.test(navigator.userAgent);
+    let recovered=false,timeout,stamp,opening=0;
+    if(mobile)try{
+       const age=(performance.timeOrigin||Date.now()-performance.now())-Number(sessionStorage.getItem(marker));
+       recovered=age>=-100&&age<60000;
+    }catch{}
+    function clear(){
+       clearTimeout(timeout);
+       try{if(sessionStorage.getItem(marker)===stamp)sessionStorage.removeItem(marker)}catch{}
+    }
+    function guard(clicked){
+       if(!mobile||forced||recovered)return;
+       if(clicked)opening=Date.now();
+       stamp=String(Date.now());
+       try{sessionStorage.setItem(marker,stamp)}catch{}
+       clearTimeout(timeout);timeout=setTimeout(clear,15000);
+    }
+    window.addEventListener('pagehide',()=>{
+       if(!opening||Date.now()-opening>1800)clear();
+    });
+    const downloading=recovered?'上次打开中断，正在恢复全景…':'进入前先下载全屋素材…';
     let info,index,reused=0,received=0,started=0,idle,paused=false,volume='';
     function waiting(){
        paused=true;
@@ -1926,17 +1995,17 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             try{cache=await window.caches.open('sunroom-visit-encrypted')}catch{}
-             const list=Uint8Array.from(atob("t3DwehitUyLfnGrcGVEHh3KOu1gUcBQVbMbdXM42dT2206l0/WK73m3pgWD8L1aLTVojUG+jXGeM8A0jMFGcEtMk5evPXSxJTpJaMQsyfzuHyvDs7p7LnsKP5qixBBbSyI+ACZpXffk2L1Cit4QYUXRAw6Kv0jTxfYo5XbEAO84Li6ZQnLV4Ks+ume1nCyphUoq76vdwjCQDvDgxf9WZawohQHZ1YuZVeTNsREMVOLOBjwUs9jcBDVyxS58xvvZkyCZlufktv56Dys1qbOnZ+BeW4rPUQOhT404NSF7dpZXDRAJ4vAadcE43ACaiqGp7Cf8qvw3KfwaAzicytMonw5FLeP3IzE5zqiGtokJmlWXK9FPgA+8ruWwLP1QXB7dUAuG4+4Vg0NfCq4RkC3afv4dQCsCeI4xj8HcDsTsllbq1kZJsJu/43NMvt7YvZmvmwpXbo9+zJ3J2T+j2nWDcCu9ZrbkkfXVivvbwu5eSlhhbB3fDJvwz9NxL8uNLDpiQs8uhpwWBt/p7cMR3LhAJlbEFehZFOhJczWK3WzU9uY//92nknp1xnGpaY/9elJJDfOQ="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("6WVR/D+0tKQjh8gVCX/UHUmKDr20POw82EGHgUeg4iUaYyo6Nmgee1M9bGtb2VkfodbztoDRqxkjA0RFLnQqns8nXzijyAdBIvtwsiGvNU4MtsHEAhIJC473Vqww+rh1WWWzWqfJPTSoNB0nwvEDw5YP1p/F07DdCd8TCg867lUFiAFhiiUnQlU6iCHhZYcm3nrPOrMpcgw5gDUTWd94O9RvagZma9optKkejn7s6ug1ECDR7AyNJqVcIQ1rY+ULzwjoNricDvUssU+SpGdKewtDfrr8r0EYnE5EknX7HEQcbV4fntaZPG3dQwtLHnSq4v3V2UjQq2zJX4NsRi5o/SQa/MyJW6B48VsnzDiVHsVAiRsf/ORs3miS+bKhTXEr2H7SWfL9NBxQAeqH4NX/NI2D3z5HWCc//n7pAaBuN68dkP1mWaa200uuMBccGmk3IyuajmFnxpDB94VnPCvieqZu/IX1vwRLAf9qHlaPvN58NK27dGFgIuemAGJyiCMkPHSVI614CLqy7oK5NYkHUCa3Vq1ms/ulKCsU+zsAff03Qt4SGti04DUOfB/zIOmQn+k="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
-             index=decoded;
+             index=decoded;cache=await encryptedCache();
           }
           function showCover(first){
              const meta=JSON.parse(decoder.decode(first.info));
              if(meta.plan.spots.length!==14||!Array.isArray(meta.layout)||meta.layout.length!==40||JSON.stringify(meta.index)!==JSON.stringify(index))throw Error('Invalid data');
              info=meta;
+             if(recovered)return;
              const photo=bytes=>URL.createObjectURL(new Blob([bytes],{type:bytes[0]===255?'image/jpeg':'image/webp'}));
              const cover=photo(first.cover),tall=first.portrait?photo(first.portrait):cover;
              const picture=new Image(),loading=$('loading');
@@ -1986,30 +2055,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
              const current=new Set([entry,...Object.values(info.index)].map(([id])=>new URL('assets/'+id+'.bin',location.href).href));
              for(const req of await cache.keys())if(!current.has(req.url))await cache.delete(req);
           }catch{}
-          // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
-          const forced=new URLSearchParams(location.search).get('mode')==='panorama';
-          const marker='visit-start-'+entry[0];
-          const mobile=navigator.maxTouchPoints>0||/iPhone|iPad|Android/i.test(navigator.userAgent);
-          let recovered=false,timeout,stamp,opening=0;
-          if(mobile)try{
-             const age=Date.now()-Number(sessionStorage.getItem(marker));
-             recovered=age>=0&&age<60000;
-             if(recovered)sessionStorage.removeItem(marker);
-          }catch{}
-          function clear(){
-             clearTimeout(timeout);
-             try{if(sessionStorage.getItem(marker)===stamp)sessionStorage.removeItem(marker)}catch{}
-          }
-          function guard(clicked){
-             if(!mobile||forced||recovered)return;
-             if(clicked)opening=Date.now();
-             stamp=String(Date.now());
-             try{sessionStorage.setItem(marker,stamp)}catch{}
-             clearTimeout(timeout);timeout=setTimeout(clear,15000);
-          }
-          window.addEventListener('pagehide',()=>{
-             if(!opening||Date.now()-opening>1800)clear();
-          });
+          if(recovered)try{sessionStorage.removeItem(marker)}catch{}
           guard(false);
           runHome(info.db,info.plan,files,{safe:forced||recovered,recovered:recovered&&!forced,guard,mobile});
        }catch(e){
