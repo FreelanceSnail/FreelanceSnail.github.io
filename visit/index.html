@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:,">
-<title>日光漫游 · 来我家坐坐</title>
+<title>欢迎参观我们的家</title>
 <style>
 :root{color-scheme:dark;--glass:rgba(19,32,30,.79);--line:#ffffff28;--accent:#ffdda3;--text:#fafaf5;--sub:#d0d8d3;--gap:clamp(14px,2.35vw,36px);--top:max(var(--gap),env(safe-area-inset-top));--bottom:max(var(--gap),env(safe-area-inset-bottom));--left:max(var(--gap),env(safe-area-inset-left));--right:max(var(--gap),env(safe-area-inset-right))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -94,7 +94,7 @@ progress::-moz-progress-bar{background:var(--accent)}
 #launchBar{flex:1;min-width:80px}
 #launchPercent{min-width:34px;text-align:right}
 #loading{isolation:isolate;padding:clamp(28px,7.5vmin,92px);padding-bottom:max(10vh,calc(env(safe-area-inset-bottom) + 38px))}
-#loading h1{font:500 clamp(36px,5.2vmin,67px)/1.24 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.135em;margin:12px 0 15px}
+#loading h1{font:500 min(9.3vw,clamp(36px,5.2vmin,67px))/1.24 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.06em;margin:12px 0 15px}
 #loading svg{width:37px;height:37px;stroke-width:1.4}
 #greeting{max-width:100%;z-index:1}
 #message{color:#f0f3ed;letter-spacing:.04em;line-height:1.7}
@@ -141,7 +141,7 @@ dialog:not([open]){display:none}
 body.online #message{font-size:15px}
 #loading h1{font-weight:560}
 #loading.picture #greeting{filter:drop-shadow(0 2px 10px #071c1638)}
-#loading:not(.picture) #greeting{max-width:min(440px,86vw)}
+#loading:not(.picture) #greeting{max-width:min(580px,86vw)}
 @media(orientation:portrait){
  #loading{background-position:65% 50%}
  #loading.picture{--activeCover:var(--portrait,var(--cover))}
@@ -153,7 +153,7 @@ body.online #message{font-size:15px}
 @media(max-height:510px){
  #loading{padding-bottom:32px;padding-top:24px}
  #loading #enter{height:44px;margin-top:14px}#initial{margin-top:12px}
- #loading h1{font-size:32px;margin:6px 0 9px}
+ #loading h1{font-size:min(9.3vw,32px);margin:6px 0 9px}
 }
 @media(min-width:480px) and (max-height:455px){
  #mapDialog[open]{display:grid;grid-template-columns:auto 152px;grid-template-rows:auto 1fr;gap:10px 23px;align-items:start;padding:14px 20px}
@@ -206,7 +206,7 @@ body.online #message{font-size:15px}
 <div id="loading">
   <div id="sunroom" aria-hidden="true"><div id="window"></div><div id="sun"></div><div id="shadow"></div></div>
   <section id="greeting"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m2 16 16-12 16 12M6 13v18h9V19h6v12h9V13"/></svg>
-   <h1>日光漫游</h1><p id="message" role="status">请打开完整的分享链接，或用支持脚本的浏览器打开离线文件。</p>
+   <h1>欢迎参观我们的家</h1><p id="message" role="status">请打开完整的分享链接，或用支持脚本的浏览器打开离线文件。</p>
    <div id="initial" hidden><progress id="launchBar" value="0" max="1" aria-label="全屋素材下载进度"></progress><span id="launchPercent">0%</span></div><div id="sizeHint" hidden></div>
    <button id="enter" hidden><span>进入我家</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
    <form id="invitation" hidden><input id="code" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="完整链接或邀请码" placeholder="粘贴完整链接或邀请码"><button>进入</button></form>
