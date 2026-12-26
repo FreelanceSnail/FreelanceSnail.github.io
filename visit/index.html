@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-OowfcahFlgIS1pHJwMmH8kQchFiOqoYGJjWAj/lc68o='; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -23,6 +23,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 .glass{background:var(--glass);box-shadow:inset 0 0 0 1px var(--line),0 3px 15px #0002;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
 .bar button,#restore,#stop{height:44px;border-radius:24px;padding:0 16px;font-size:14px;font-weight:500;letter-spacing:.02em}
 .bar button.round{width:44px;padding:0}
+#lens{position:absolute;left:0;top:calc(100% + 8px);height:39px;min-width:78px;padding:0 13px;color:#ffedcc;font-variant-numeric:tabular-nums}
+#lens svg{width:16px;height:16px}
 #where{font-size:16px;min-width:108px;gap:10px;letter-spacing:.07em}
 #where>svg:first-child{width:20px;color:var(--accent)}
 #where>svg:last-child{width:15px;opacity:.78}
@@ -127,7 +129,7 @@ dialog.legacy[open]{display:block;position:fixed;inset:0;margin:auto;z-index:20;
 dialog:not([open]){display:none}
 
 #loading{transition:background-color .32s;overflow:auto}
-#loading.picture{background-image:linear-gradient(0deg,#0d211df2 0%,#10251dd1 17%,#182c2354 48%,#0f201614 81%),var(--cover)}
+#loading.picture{background-image:linear-gradient(0deg,#0d211df2 0%,#10251dd1 17%,#182c2354 48%,#0f201614 81%),var(--activeCover,var(--cover))}
 #loading.picture #sunroom{display:none}
 #sizeHint{font-variant-numeric:tabular-nums;font-size:12px;opacity:.84;margin-top:11px;letter-spacing:.055em}
 #initial{width:min(398px,78vw);gap:16px;margin-top:21px}
@@ -141,7 +143,8 @@ body.online #message{font-size:15px}
 #loading.picture #greeting{filter:drop-shadow(0 2px 10px #071c1638)}
 #loading:not(.picture) #greeting{max-width:min(440px,86vw)}
 @media(orientation:portrait){
- #loading.picture{background-position:60% 50%}
+ #loading{background-position:65% 50%}
+ #loading.picture{--activeCover:var(--portrait,var(--cover))}
  #loading{padding-bottom:max(12vh,calc(env(safe-area-inset-bottom) + 44px))}
  #loading #greeting{width:100%}
  #initial{width:100%}
@@ -152,6 +155,17 @@ body.online #message{font-size:15px}
  #loading #enter{height:44px;margin-top:14px}#initial{margin-top:12px}
  #loading h1{font-size:32px;margin:6px 0 9px}
 }
+@media(min-width:480px) and (max-height:455px){
+ #mapDialog[open]{display:grid;grid-template-columns:auto 152px;grid-template-rows:auto 1fr;gap:10px 23px;align-items:start;padding:14px 20px}
+ #board{grid-row:1/3;grid-column:1;width:min(52vw,calc(100vh - 50px));margin:0;min-width:0}
+ #mapDialog .dialogTop,#mapBottom{grid-column:2;width:100%}
+ #mapDialog h2{font-size:18px}
+ #mapBottom{align-self:center;flex-direction:column;gap:15px}
+ #toDoor{min-height:40px}
+}
+@media(min-width:480px) and (max-height:300px){
+ #pins button{font-size:10px;padding:3px 4px}
+}
 
 </style>
 </head>
@@ -160,6 +174,7 @@ body.online #message{font-size:15px}
 <canvas id="sphere" aria-hidden="true" hidden></canvas>
 <div id="hud" hidden>
  <div id="placebar" class="bar">
+  <button id="lens" class="glass" aria-label="恢复正常视野" title="恢复正常视野" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 7"/></svg><span id="factor"></span></button>
   <button id="where" class="glass" title="选择房间" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 10.5 12 3l10 7.5M5 9v11h5v-7h4v7h5V9"/></svg><span id="room">客厅</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
  </div>
  <div id="tools" class="bar">
@@ -186,13 +201,13 @@ body.online #message{font-size:15px}
  <div class="dialogTop"><h2 id="helpTitle">漫游操作</h2><button class="close" aria-label="关闭操作说明"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <div id="tips"></div>
  <div id="helpActions"><button id="look">鼠标跟随</button><button id="low">降低视线</button><button id="reset">回到客厅</button><button id="simple">切换到流畅画质</button></div>
- <details><summary>关于这套房子</summary><p>根据两段家庭视频还原。客厅方砖为 80 × 80 厘米，站立视线约 1.61 米。层高、门洞和家具尺寸为估测，不能用作施工依据。</p><p>室内保留固定家具，移门已推开。餐厅挂图取自视频画框内的地图。窗外为模拟庭院，照片用无人风景代替。部分材质和风景来自 Poly Haven 的 CC0 素材。</p><p>所有漫游素材会在进入前下载。请只把完整链接转给信任的朋友。可以在户型图中选择房间，切换到高清全景后，拖动查看四周。</p></details>
+ <details><summary>关于这套房子</summary><p>根据两段家庭视频还原。客厅方砖为 80 × 80 厘米，站立视线约 1.61 米。层高、门洞和家具尺寸为估测，不能用作施工依据。</p><p>保留固定家具和视频中的日常用品。为了方便通行，移门已推开。餐厅挂图取自视频画框内的地图。窗外为模拟庭院，照片用无人风景代替。部分材质和风景来自 Poly Haven 的 CC0 素材。</p><p>所有漫游素材会在进入前下载。请只把完整链接转给信任的朋友。可以在户型图中选择房间，切换到高清全景后，拖动查看四周。</p></details>
 </dialog>
 <div id="loading">
   <div id="sunroom" aria-hidden="true"><div id="window"></div><div id="sun"></div><div id="shadow"></div></div>
   <section id="greeting"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m2 16 16-12 16 12M6 13v18h9V19h6v12h9V13"/></svg>
    <h1>日光漫游</h1><p id="message" role="status">请打开完整的分享链接，或用支持脚本的浏览器打开离线文件。</p>
-   <div id="initial" hidden><progress id="launchBar" value="0" max="1" aria-label="漫游素材加载进度"></progress><span id="launchPercent">0%</span></div><div id="sizeHint" hidden></div>
+   <div id="initial" hidden><progress id="launchBar" value="0" max="1" aria-label="全屋素材下载进度"></progress><span id="launchPercent">0%</span></div><div id="sizeHint" hidden></div>
    <button id="enter" hidden><span>进入我家</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
    <form id="invitation" hidden><input id="code" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="完整链接或邀请码" placeholder="粘贴完整链接或邀请码"><button>进入</button></form>
    <button id="reload" hidden>重新载入</button></section>
@@ -250,20 +265,30 @@ layout(location=2) in vec2 tex;
 layout(location=3) in uvec2 lux;
 layout(location=4) in uvec2 info;
 uniform vec2 lmSize;
+uniform vec3 hubs[2], axes[2];
+uniform vec2 spin;
 uniform vec4 props[${DB.mat.length*2}];
 out vec3 P,N,E;
 out vec2 uv,st;
 flat out int mode;
 flat out vec4 base,attr;
+vec3 turn(vec3 v,vec3 axis,float angle){
+ return v*cos(angle)+cross(axis,v)*sin(angle)+axis*dot(axis,v)*(1.-cos(angle));
+}
 void main(){
  P=pos/vec3(4800.,4800.,20000.)-vec3(2.,5.5,.25);
  if(ortho>0.&&info.y==17u)P.x=min(P.x,2.93);
- vec3 d=P-eye;
- float w=dot(d,sight);
- gl_Position=vec4(vec2(dot(d,side),dot(d,up))/halfSize,ortho>0.?w*.04-1.:w*1.0012-.048,ortho>0.?1.:w);
  N=vec3(oct,1.-abs(oct.x)-abs(oct.y));
  N.xy+=(1.-step(0.,N.xy)*2.)*max(-N.z,0.);
  N=normalize(N);
+ if(info.y==19u||info.y==20u){
+    int i=int(info.y)-19;
+    P=hubs[i]+turn(P-hubs[i],axes[i],spin[i]);
+    N=turn(N,axes[i],spin[i]);
+ }
+ vec3 d=P-eye;
+ float w=dot(d,sight);
+ gl_Position=vec4(vec2(dot(d,side),dot(d,up))/halfSize,ortho>0.?w*.04-1.:w*1.0012-.048,ortho>0.?1.:w);
  uv=tex;
  int id=2*int(info.x);base=props[id];attr=props[id+1];mode=int(info.y);
  if(lux.y<0xff00u){
@@ -292,7 +317,7 @@ precision highp sampler2DArray;
 uniform sampler2D irradiance,album,ground,mirror,details;
 uniform sampler2DArray scans,env;
 uniform vec3 probes[13];
-uniform vec2 size;
+uniform vec2 size,destination;
 uniform int reflectID;
 uniform bool reflected;
 in vec3 P,N,E;
@@ -311,6 +336,13 @@ vec3 specular(vec3 r,float micro){
  return linear(c)*(.88+.49*smoothstep(.64,1.,c.g));
 }
 void main(){
+ if(pass==3){
+    if(ortho==0.&&mode>=19&&mode<=22){result=vec4(1.,float((mode-19)%2+1)/255.,1.,1.);return;}
+    if(ortho==0.&&(N.z<.90||P.z<-.055||P.z>.144)){result=vec4(0.);return;}
+    vec2 p=round((P.xy+vec2(2.,5.5))*4800.);
+    result=vec4(floor(p/256.),mod(p,256.))/255.;
+    return;
+ }
  if(pass!=0 && dot(P,cut.xyz)<cut.w+.002)discard;
  vec3 V=ortho>0.?-sight:normalize(eye-P);
  vec3 n=normalize(N);if(dot(n,V)<0.)n=-n;
@@ -338,6 +370,24 @@ void main(){
     }
     rough=clamp(rough+(grain-1.)*.071,.048,.93);
  }
+ if(mode==12){
+    float x=abs(uv.x),y=uv.y,w=max(.001,fwidth(uv.x));
+    float line=(1.-smoothstep(.008,.035+w,x))*(1.-smoothstep(.035,.22,w));
+    float branch=(y-.16*x-.082*x*x)*6.55;
+    float side=(1.-smoothstep(.012,.052+fwidth(branch),abs(fract(branch+.5)-.5)))*(1.-x)*(1.-smoothstep(.04,.27,fwidth(branch)));
+    float moss=texture(scans,vec3(P.xy*2.2+P.z*vec2(.74,.82),5.)).g;
+    rgb*=.83+.24*moss+.092*uv.x-.13*x*x+.10*y;
+    rgb=mix(rgb,vec3(.58,.67,.19),(.29*line+.14*side)*(1.-.48*y));
+    rough=clamp(rough-.09+.2*x,.28,.76);
+ }
+ if(mode==23||mode==24){
+    vec2 p=P.xy+P.z*vec2(.79,-.63);
+    float skin=texture(scans,vec3(p*4.2,5.)).g;
+    float haze=texture(scans,vec3(p*1.71,7.)).g;
+    rgb*=clamp(.99+.73*(skin-.50)+.36*(haze-.50),.72,1.32);
+    rgb.g+=max(0.,skin-.47)*(mode==24?.25:.095);
+    rough=clamp(rough+.14*(skin-.5),.23,.57);
+ }
  vec3 shade=E;
  if(E.r<0.){vec3 z=texture(irradiance,st).rgb;shade=z*z*6.060606;}
  if(ortho>0.)shade=mix(min(shade,vec3(1.35)),vec3(.79,.818,.847),.45)*(.856+.17*max(0.,dot(n,vec3(-.5,-.4,.76))));
@@ -357,6 +407,15 @@ void main(){
  float nv=max(0.,dot(n,V)),rim=pow(max(0.,1.-nv),5.);
  vec3 R=reflect(-V,n);
  vec3 color=rgb*(1.-metal*.82)*shade;
+ if(abs(scan-5.)<.1){
+    float nap=pow(max(0.,1.-nv),2.65);
+    color+=.11*sqrt(rgb)*nap*min(shade,vec3(1.17));
+    color*=.99+.055*dot(n,normalize(vec3(-.77,.06,.63)));
+ }
+ if(mode==23||mode==24){
+    float spot=pow(max(0.,dot(R,normalize(vec3(-.91,.24,.62)))),mode==24?22.:43.);
+    color+=spot*vec3(.12,.116,.098)*min(shade.g,1.);
+ }
  if(mode==15){
     vec3 skylight=normalize(vec3(-1.,-.36,.28));
     color*=.985+.055*dot(n,skylight);
@@ -386,7 +445,14 @@ void main(){
     if(mode>=6&&mode<=8){result=vec4(sqrt(max(vec3(0.),refl*.907)),1.);return;}
     if(mode==9)fr=vec3(.115+.36*rim);
     if(mode==13)fr=vec3(.172+.33*rim);
-    if(mode==14)fr=vec3(.11+.46*rim);
+    if(mode==14||mode==18){
+       if(pass==0&&mode==reflectID&&n.z>.985){
+          vec2 q=gl_FragCoord.xy/size;
+          vec3 z=textureLod(mirror,q,mode==14?2.42:.85).rgb;
+          refl=linear(z)*(.86+1.27*smoothstep(.72,1.,z.g));
+       }
+       fr=vec3(mode==14?.069+.35*rim:.068+.45*rim);
+    }
     if(mode==15)fr=vec3(.024+.24*rim);
     color+=fr*refl*(1.-rough*.53)*mask;
     if(mode==15||mode==14||metal>.36){
@@ -398,6 +464,14 @@ void main(){
  if(mode==12)color+=.045*rgb;
  if(mode==4||mode==5)color+=mode==4?.36:.115;
  vec3 fin=tone(color*1.135);
+ if(mode==1&&pass==0&&ortho==0.&&destination.x>-2.&&n.z>.9){
+    float r=distance(P.xy,destination),w=clamp(fwidth(r),.002,.018);
+    float ring=1.-smoothstep(.007,.007+w,abs(r-.128));
+    float dotMask=1.-smoothstep(.018,.018+w,r);
+    float fade=smoothstep(.26,.61,distance(eye.xy,destination));
+    fin=mix(fin,vec3(.12,.21,.18),.42*fade*(1.-smoothstep(.127,.15,r)));
+    fin=mix(fin,vec3(1.,.86,.56),.96*fade*(ring+dotMask));
+ }
  float alpha=mode==4?.518:mode==5?.756:1.;
  if(ortho==0.&&pass==0){
      vec2 edge=gl_FragCoord.xy/size-.5;
@@ -452,13 +526,14 @@ function pipeline(vertex,fragment){
  gl.useProgram(p);
  return {p,u(name){return locations[name]||(locations[name]=gl.getUniformLocation(p,name))}};
 }
+function bytesOf(data){
+ if(typeof data!=='string')return data;
+ const packed=atob(data),out=new Uint8Array(packed.length);
+ for(let i=0;i<out.length;i++)out[i]=packed.charCodeAt(i);
+ return out;
+}
 async function geometry(){
- let zip=files.scene;
- if(typeof zip==='string'){
-    const packed=atob(zip);
-    zip=new Uint8Array(packed.length);
-    for(let i=0;i<zip.length;i++)zip[i]=packed.charCodeAt(i);
- }
+ const zip=bytesOf(files.scene);
  let a;
  if(window.DecompressionStream&&Blob.prototype.stream){
     const unpack=new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -494,6 +569,12 @@ async function decodeView(link){
  return img;
 }
 async function asset(key){
+ if(window.createImageBitmap){
+    const data=files[key],source=data instanceof Blob?data:new Blob([bytesOf(data)],{type:'image/webp'});
+    try{
+       return await createImageBitmap(source);
+    }catch{} // Some WebViews decode WebP only through <img>.
+ }
  const link=imageLink(files[key]);
  try{return await decodeView(link)}finally{if(link.startsWith('blob:'))URL.revokeObjectURL(link)}
 }
@@ -501,37 +582,43 @@ function bindTex(unit,tex,target=gl.TEXTURE_2D){
  gl.activeTexture(gl.TEXTURE0+unit);
  gl.bindTexture(target,tex);
 }
+const materialCount=texLayers.length+probes.length+4;
+let texturesDone=0;
 async function upload(slot,keys,repeat,mip=true){
- const array=Array.isArray(keys),t=array?gl.TEXTURE_2D_ARRAY:gl.TEXTURE_2D;
- const images=await Promise.all((array?keys:[keys]).map(asset));
- let {width,height}=images[0];
+ const array=Array.isArray(keys),list=array?keys:[keys],t=array?gl.TEXTURE_2D_ARRAY:gl.TEXTURE_2D;
  const tex=gl.createTexture();
- if(images.some(im=>im.width!==width||im.height!==height))throw Error('材质规格不一致');
- if(smallGPU&&((slot===1&&width>640)||(slot===4&&width>2048)||(slot===2&&width>1280))){
-    const ratio=(slot===4?2048:slot===2?1280:640)/width;
-    width=Math.round(width*ratio);height=Math.round(height*ratio);
-    images.forEach((im,k)=>{
-       const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-       canvas.getContext('2d').drawImage(im,0,0,width,height);images[k]=canvas;
-    });
- }
- bindTex(slot,tex,t);
- if(array){
-    const levels=1+Math.floor(Math.log2(Math.max(width,height)));
-    gl.texStorage3D(t,levels,gl.RGBA8,width,height,images.length);
-    images.forEach((im,n)=>gl.texSubImage3D(t,0,0,0,n,width,height,1,gl.RGBA,gl.UNSIGNED_BYTE,im));
- }else gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,images[0]);
- gl.texParameteri(t,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
- gl.texParameteri(t,gl.TEXTURE_WRAP_T,slot===1?gl.REPEAT:gl.CLAMP_TO_EDGE);
- gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
- gl.texParameteri(t,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- if(mip)gl.generateMipmap(t);
- if([1,2,7].includes(slot)&&aniso)gl.texParameterf(t,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(touch?4:8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
- if(gl.getError()!==gl.NO_ERROR){
-    gl.deleteTexture(tex);
-    throw Error('设备可用的图形内存不足');
- }
- if(remote)for(const k of (array?keys:[keys]))delete files[k];
+ let sw,sh,w,h,shrink,image;
+ try{
+    // Upload one layer at a time. In particular, don't hold 13 extra decoded probes in JS.
+    for(let n=0;n<list.length;n++){
+       const key=list[n];image=await asset(key);
+       bindTex(slot,tex,t);
+       if(!n){
+          sw=image.width;sh=image.height;
+          const limit=smallGPU?({1:640,2:1280,4:2048})[slot]:0;
+          w=limit&&sw>limit?limit:sw;h=Math.round(sh*w/sw);
+          if(w<sw){
+             shrink=document.createElement('canvas');
+             shrink.width=w;shrink.height=h;
+          }
+          if(array)gl.texStorage3D(t,1+Math.floor(Math.log2(Math.max(w,h))),gl.RGBA8,w,h,list.length);
+       }
+       if(image.width!==sw||image.height!==sh)throw Error('材质规格不一致');
+       if(shrink)shrink.getContext('2d').drawImage(image,0,0,w,h);
+       if(array)gl.texSubImage3D(t,0,0,0,n,w,h,1,gl.RGBA,gl.UNSIGNED_BYTE,shrink||image);
+       else gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,shrink||image);
+       image.close?.();image=null;delete files[key];
+       el('sizeHint').textContent='室内材质　'+(++texturesDone)+' / '+materialCount;
+    }
+    gl.texParameteri(t,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
+    gl.texParameteri(t,gl.TEXTURE_WRAP_T,slot===1?gl.REPEAT:gl.CLAMP_TO_EDGE);
+    gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+    gl.texParameteri(t,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    if(mip)gl.generateMipmap(t);
+    if([1,2,7].includes(slot)&&aniso)gl.texParameterf(t,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(touch?4:8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    if(gl.getError()!==gl.NO_ERROR)throw Error('设备可用的图形内存不足');
+ }catch(e){gl.deleteTexture(tex);throw e}
+ finally{image?.close?.();if(shrink)shrink.width=shrink.height=1}
 }
 function target(slot){
  const frame=gl.createFramebuffer(),tex=gl.createTexture(),depth=gl.createRenderbuffer();
@@ -555,7 +642,7 @@ function target(slot){
  }};
 }
 const zeroPlane=[0,0,0,0];
-let lit,back,vao,aniso,ground,mirror,blank,reflectionOn=true,scale=1,needsResize=true;
+let lit,back,vao,aniso,ground,mirror,hitBuffer,blank,reflectionOn=true,scale=1,needsResize=true;
 let canvasW=0,canvasH=0,fw,fh;
 async function startGL(){
  if(!gl)throw Error('需要 WebGL 2，请使用支持硬件加速的浏览器打开。');
@@ -568,10 +655,12 @@ async function startGL(){
  lit=pipeline(vert,frag);
  for(const [i,key]of ['irradiance','scans','album','env','unused','ground','mirror','details'].entries())if(key!=='unused')gl.uniform1i(lit.u(key),i);
  gl.uniform2fv(lit.u('lmSize'),DB.wh);gl.uniform4fv(lit.u('props[0]'),DB.mat.flat());gl.uniform3fv(lit.u('probes[0]'),DB.probes.flat());
+ gl.uniform3fv(lit.u('hubs[0]'),DB.fans.flatMap(f=>f[0]));
+ gl.uniform3fv(lit.u('axes[0]'),DB.fans.flatMap(f=>f[1]));
  back=pipeline(skyVert,skyFrag);
  gl.uniform1i(back.u('sky'),4);gl.uniform4fv(back.u('bounds[0]'),PLAN.floors.map(a=>a.slice(0,4)).flat());
  await Promise.all([geometry(),upload(0,'light',false,false),upload(7,'details',false)]);
- if(remote)delete files.scene;
+ delete files.scene;
  await Promise.all([upload(1,texLayers,true),upload(2,'gallery',false)]);
  await Promise.all([upload(3,probes,true),upload(4,'garden',true)]);
  blank=gl.createTexture();bindTex(6,blank);
@@ -582,9 +671,11 @@ async function startGL(){
 }
 function resize(){
  const w=Math.round(surface.clientWidth),h=Math.round(surface.clientHeight);
- const ratio=Math.min(devicePixelRatio||1,touch?(smallGPU?1.42:1.87):1.82,Math.sqrt((touch?1750000:4280000)/(w*h)))*scale;
- canvasW=surface.width=Math.max(48,Math.round(w*ratio));canvasH=surface.height=Math.max(48,Math.round(h*ratio));
- const refSize=touch ? .49 : .65;fw=Math.round(canvasW*refSize);fh=Math.round(canvasH*refSize);
+ const ratio=Math.min(devicePixelRatio||1,touch?(smallGPU?1.42:1.87):1.82,Math.sqrt((touch?1750000:4280000)/(w*h)));
+ canvasW=surface.width=Math.max(48,Math.round(w*ratio*scale));canvasH=surface.height=Math.max(48,Math.round(h*ratio*scale));
+ // Moving uses a smaller main canvas. Keep the reflection buffers at their resting size.
+ const refSize=touch ? .49 : .65;
+ fw=Math.round(Math.round(w*ratio)*refSize);fh=Math.round(Math.round(h*ratio)*refSize);
  ground.resize(fw,fh);mirror.resize(fw,fh);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);needsResize=false;
 }
@@ -601,17 +692,54 @@ function onScreen(c,b){
  const a=(b[7]-b[4])*.5,u=(b[8]-b[5])*.5,d=(b[9]-b[6])*.5;
  const dx=v=>x*v[0]+y*v[1]+z*v[2],r=v=>a*Math.abs(v[0])+u*Math.abs(v[1])+d*Math.abs(v[2]);
  if(c.pass&&dx(c.cut)+dot(c.cut,c.eye)+r(c.cut)<c.cut[3])return false;
- const f=dx(c.sight)+r(c.sight);if(f<=0)return false;
- return Math.abs(dx(c.side))<=f*c.halfSize[0]+r(c.side)&&Math.abs(dx(c.up))<=f*c.halfSize[1]+r(c.up);
+ const front=c.sight,f=dx(front);
+ if(f+r(front)<=0)return false;
+ // Project the box onto each frustum plane, so long walls don't enlarge every bounds check.
+ const extent=(v,k)=>a*Math.abs(v[0]+k*front[0])+u*Math.abs(v[1]+k*front[1])+d*Math.abs(v[2]+k*front[2]);
+ const inside=(v,l,h)=>{const s=dx(v);return s<=h*f+extent(v,-h)&&-s<=-l*f+extent(v,-l)};
+ const m=c.region;
+ if(m)return inside(c.side,m[0],m[1])&&inside(c.up,m[2],m[3]);
+ const [w,h]=c.halfSize;
+ return inside(c.side,-w,w)&&inside(c.up,-h,h);
+}
+// Only skip a box if all four floor-plan corners project inside one uninterrupted wall.
+function behindWall(eye,b,solid){
+ if(b[6]<-.044||b[9]>2.72)return false;
+ for(const [axis,plane,start,end] of solid){
+    const x=eye[axis],near=b[4+axis],far=b[7+axis];
+    if(plane>x?near<=plane:far>=plane)continue;
+    const y=eye[1-axis],left=b[5-axis]-y,right=b[8-axis]-y;
+    const a=(plane-x)/(near-x),d=(plane-x)/(far-x);
+    if(y+Math.min(a*left,d*left)>start&&y+Math.max(a*right,d*right)<end)return true;
+ }
+ return false;
 }
 const planes=DB.mirrors;
 function whichMirror(c){
  const [x,y]=c.eye;
- const k=x>5&&x<6.54&&y>4.87?0:x>7.91&&y>1.9&&y<3.72?1:x<4.93&&y>3.9?2:x>-.21&&x<5.52&&y>0&&y<3.9?3:-1;
- if(k<0)return null;
- const [id,pl,...bb]=planes[k];
- if(dot(pl,c.eye)-pl[3]<.047||!onScreen(c,[0,0,0,0,...bb]))return null;
- return [id,pl];
+ // Share one reflection buffer between mirrors, the television, the table and the stove.
+ let k=x>5&&x<6.54&&y>4.87?0:x>7.91&&y>1.9&&y<3.72?1:x<4.93&&y>3.9?2:
+       x>4.26&&x<6.54&&y<0&&y>-3.1?5:x>3.25&&x<6.54&&y>0&&y<3.9?4:
+       x>-.21&&x<5.52&&y>0&&y<3.9?3:-1;
+ while(k>=0){
+    const [id,pl,...bb]=planes[k];
+    if(dot(pl,c.eye)-pl[3]>=.047&&onScreen(c,[0,0,0,0,...bb]))return [id,pl,bb];
+    k=k===4&&x<5.52?3:-1;
+ }
+ return null;
+}
+// Only geometry visible through the projected mirror can contribute. Leave a border for filtering.
+function reflectedRegion(c,[id,,b]){
+ let left=Infinity,bottom=Infinity,right=-Infinity,top=-Infinity;
+ for(let j=0;j<8;j++){
+    const d=[b[j&1?3:0]-c.eye[0],b[j&2?4:1]-c.eye[1],b[j&4?5:2]-c.eye[2]];
+    const z=dot(c.sight,d);if(z<.01)return null;
+    const x=dot(c.side,d)/z,y=dot(c.up,d)/z;
+    left=Math.min(left,x);right=Math.max(right,x);bottom=Math.min(bottom,y);top=Math.max(top,y);
+ }
+ const [w,h]=c.halfSize,pad=id<=8?6:24;
+ return [Math.max(-w,left-pad*w/fw),Math.min(w,right+pad*w/fw),
+         Math.max(-h,bottom-pad*h/fh),Math.min(h,top+pad*h/fh)];
 }
 function setView(sh,c){
  gl.useProgram(sh.p);
@@ -620,34 +748,54 @@ function setView(sh,c){
  gl.uniform1f(sh.u('ortho'),+c.ortho);
 }
 function draw(c,target,mirrorID,hasFloor){
- const w=target?fw:canvasW,h=target?fh:canvasH;
- if(target)bindTex(target.slot,blank);
+ const picking=c.pass===3,reflection=target&&!picking;
+ const w=reflection?fw:canvasW,h=reflection?fh:canvasH;
+ if(reflection)bindTex(target.slot,blank);
  gl.bindFramebuffer(gl.FRAMEBUFFER,target?target.frame:null);
- gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);
+ gl.viewport(picking?-c.px:0,picking?-c.py:0,w,h);
+ gl.clear(gl.DEPTH_BUFFER_BIT|(picking?gl.COLOR_BUFFER_BIT:0));
  gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
  gl.bindVertexArray(null);
- setView(back,c);gl.drawArrays(gl.TRIANGLES,0,3);
+ if(!picking){setView(back,c);gl.drawArrays(gl.TRIANGLES,0,3)}
  gl.enable(gl.DEPTH_TEST);
  setView(lit,c);gl.uniform4fv(lit.u('cut'),c.cut);gl.uniform1i(lit.u('pass'),c.pass);
+ gl.uniform2f(lit.u('spin'),fans[0].angle,fans[1].angle);
  gl.uniform1i(lit.u('reflected'),+hasFloor);gl.uniform1i(lit.u('reflectID'),mirrorID);
+ if(auto&&auto.room<0)gl.uniform2fv(lit.u('destination'),auto.path[auto.path.length-1]);
+ else gl.uniform2f(lit.u('destination'),-3,0);
  gl.uniform2f(lit.u('size'),w,h);gl.bindVertexArray(vao);
- gl.frontFace(target?gl.CW:gl.CCW);
+ gl.frontFace(reflection?gl.CW:gl.CCW);
  let alpha=false,cull=false;
  // In the cutaway, retain only the far walls and their mounted fixtures.
  const walls=c.ortho&&[true,c.sight[0]>.078,c.sight[1]>.078,c.sight[0]<-.078,c.sight[1]<-.078,false];
+ const solid=c.pass===2?c.occluders:c.pass===0?PLAN.solid:null;
  for(const b of DB.batches){
     let part=b[0];
-    if(c.ortho?!walls[b[10]]:!onScreen(c,b))continue;
-    if(part>=3&&!alpha){alpha=true;gl.enable(gl.BLEND);gl.depthMask(false);}
+    if(c.ortho?!walls[b[10]]:!onScreen(c,b)||(solid&&behindWall(c.eye,b,solid)))continue;
+    if(part>=3&&!alpha&&!picking){alpha=true;gl.enable(gl.BLEND);gl.depthMask(false);}
     if(!b[1]!==cull){cull=!b[1];if(cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);}
     gl.drawElements(gl.TRIANGLES,b[3],gl.UNSIGNED_INT,b[2]*4);
  }
  gl.depthMask(true);gl.disable(gl.BLEND);
- if(target){
+ if(reflection){
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);bindTex(target.slot,target.tex);gl.generateMipmap(gl.TEXTURE_2D);
  }
 }
-let lastCam=null;
+// Use the centre pixel for walking. Its neighbours make the slender fan grille easier to tap.
+function project(x,y){
+ if(needsResize)resize();
+ if(!hitBuffer){hitBuffer=target(9);hitBuffer.resize(5,5)}
+ const px=clip(Math.floor(x*canvasW/surface.clientWidth),0,canvasW-1);
+ const py=clip(canvasH-1-Math.floor(y*canvasH/surface.clientHeight),0,canvasH-1);
+ const pixels=new Uint8Array(100);
+ draw({...camera(),pass:3,px:px-2,py:py-2},hitBuffer,-1,false);
+ gl.readPixels(0,0,5,5,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ for(let i=0;i<100;i+=4)if(pixels[i]===255&&pixels[i+2]===255&&pixels[i+3]===255&&[1,2].includes(pixels[i+1]))return {fan:pixels[i+1]-1};
+ const b=pixels.subarray(48,52);
+ if(!b[0]&&!b[1]&&!b[2]&&!b[3])return null;
+ return [(b[0]*256+b[2])/4800-2,(b[1]*256+b[3])/4800-5.5];
+}
 function renderScene(c,reduced=false){
  if(needsResize)resize();
  const ref=reflectionOn&&!c.ortho&&!reduced;
@@ -657,10 +805,18 @@ function renderScene(c,reduced=false){
     const z=floorAt(x,y);
     draw(reflectView(c,[0,0,1,z+.0002],1),ground,-1,false);
  }
- const m=ref&&whichMirror(c);
- if(m)draw(reflectView(c,m[1],2),mirror,-1,false);
+ const follow=reflectionOn&&!c.ortho&&!smallGPU&&!autoLow&&!slowMode;
+ let m=(ref||follow)&&whichMirror(c);
+ if(m&&m[0]>8&&!ref)m=null;
+ if(m){
+    const v=reflectView(c,m[1],2),p=v.cut;
+    // A wall behind the mirror is absent from its reflected view and must never hide an object.
+    if(v.eye[2]>0&&v.eye[2]<2.72)v.occluders=PLAN.solid.filter(([k,x,a,b])=>
+       p[k]*x+Math.min(a*p[1-k],b*p[1-k])+Math.min(-.044*p[2],2.72*p[2])>p[3]+.025);
+    v.region=reflectedRegion(c,m);
+    draw(v,mirror,-1,false);
+ }
  draw(c,null,m?m[0]:-1,showFloor);
- lastCam=c;
 }
 
 const blocks=[...PLAN.walls,...PLAN.jamb,...PLAN.things],spots=PLAN.spots;
@@ -749,11 +905,12 @@ function route(a,b){
 // Cube order follows the Blender axes: +Y, +X, -Y, -X, +Z and -Z.
 const sphere=el('sphere'),rooms=[];
 let walkOK=false,viewing=false,viewSlot=-1,viewZoom=1;
-let viewProgram,viewTexture,viewPixels,sourceWidth=0;
+let viewProgram,viewTexture,viewPixels,sourceWidth=0,returnPose=null;
 const panoramaFrag=`#version 300 es
 ${common}
 in vec2 at;
 uniform sampler2D overview;
+uniform bool planar;
 out vec4 result;
 void main(){
  vec3 d=sight+side*at.x*halfSize.x+up*at.y*halfSize.y;
@@ -772,8 +929,14 @@ void main(){
     else{u=vec2(d.x,-d.y);t=vec2(2,1);}
     u/=a.z;
  }
- vec2 edge=vec2(1.5,1.)/vec2(textureSize(overview,0));
- result=texture(overview,(t+clamp(u*.5+.5,edge,1.-edge))/vec2(3.,2.));
+ vec2 stepUV=vec2(1.5,planar?1.5:1.)/vec2(textureSize(overview,0));
+ vec2 p=(t+clamp(u*.5+.5,stepUV,1.-stepUV))/vec2(3.,2.);
+ if(!planar){result=texture(overview,p);return;}
+ vec2 c=(t+clamp(u*.5+.5,2.*stepUV,1.-2.*stepUV))/6.0+vec2(0.,2./3.);
+ float y=texture(overview,p*vec2(1.,2./3.)).r;
+ float cb=texture(overview,c).r-128./255.;
+ float cr=texture(overview,c+vec2(.5,0.)).r-128./255.;
+ result=vec4(y+1.402*cr,y-.344136*cb-.714136*cr,y+1.772*cb,1.);
 }`;
 function showControls(){
  document.body.classList.toggle('pano',viewing);
@@ -788,17 +951,28 @@ function showControls(){
 }
 function installView(img){
  viewPixels=null;
- if(walkOK&&viewProgram&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=img.naturalWidth){
+ if(walkOK&&viewProgram&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=img.width){
     if(!viewTexture)viewTexture=gl.createTexture();
     bindTex(8,viewTexture);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.useProgram(viewProgram.p);gl.uniform1i(viewProgram.u('planar'),img.yuv?1:0);
+    if(img.yuv)gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,img.width,img.width,0,gl.RED,gl.UNSIGNED_BYTE,img.yuv);
+    else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
     if(!gl.getError())return;
     gl.deleteTexture(viewTexture);viewTexture=null;
  }
+ if(img.yuv){
+    const {width:w,height:h,yuv:a}=img,k=w*h,d=new Uint8ClampedArray(4*k);
+    sourceWidth=w/3;
+    for(let i=0,y=0;y<h;y++)for(let x=0;x<w;x++,i++){
+       const pos=k+(y>>1)*w+(x>>1),cb=a[pos]-128,cr=a[pos+w/2]-128;
+       d[4*i]=a[i]+1.402*cr;d[4*i+1]=a[i]-.344136*cb-.714136*cr;d[4*i+2]=a[i]+1.772*cb;d[4*i+3]=255;
+    }
+    viewPixels=new Uint32Array(d.buffer);return;
+ }
  const sheet=document.createElement('canvas');
- const w=Math.min(920,img.naturalWidth/3);
+ const w=Math.min(920,img.width/3);
  sheet.width=3*w;sheet.height=2*w;sourceWidth=w;
  const ctx=sheet.getContext('2d',{willReadFrequently:true});
  ctx.drawImage(img,0,0,sheet.width,sheet.height);
@@ -828,7 +1002,7 @@ function softwareView(c){
  ctx.putImageData(frame,0,0);
 }
 function renderView(){
- const c=camera();c.halfSize=c.halfSize.map(n=>n/viewZoom);
+ const c=camera();
  if(viewPixels){softwareView(c);return}
  if(needsResize)resize();
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(null);
@@ -837,6 +1011,7 @@ function renderView(){
  setView(viewProgram,c);gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function viewAt(i,keepAngle=false){
+ returnPose=null;
  if(overhead)leaveOverview();
  unlock();clearInput();cancelTour();
  const {yaw,pitch}=player;
@@ -850,6 +1025,7 @@ function walkView(){
  if(!walkOK)return;
  clearInput();cancelTour();
  viewing=false;viewZoom=1;viewSlot=-1;viewPixels=null;
+ if(returnPose){Object.assign(player,returnPose);returnPose=null}
  if(viewTexture){gl.deleteTexture(viewTexture);viewTexture=null}
  showControls();renderScene(camera());updateHUD();intro();change();
 }
@@ -857,10 +1033,12 @@ function toggleView(){
  if(!walkOK)return;
  if(viewing){walkView();return}
  const room=roomAt(player.x,player.y),q=spots[room];
- viewAt(room,!overhead&&Math.hypot(q[3]-player.x,q[4]-player.y)<.16);
+ const away=!overhead&&Math.hypot(q[3]-player.x,q[4]-player.y)>=.16;
+ const previous=away?{...player}:null;
+ viewAt(room,!overhead&&!away);
+ returnPose=previous;
 }
 el('view').onclick=toggleView;
-function zoomView(r){viewZoom=clip(viewZoom*r,.83,2.2);activity()}
 function enterHome(){
  el('loading').hidden=true;el('hud').hidden=false;ready=true;
  document.body.dataset.ready=walkOK?'1':'panorama';
@@ -868,19 +1046,52 @@ function enterHome(){
  if(viewing)renderView();else renderScene(camera());
  updateHUD();intro();change();surface.focus({preventScroll:true});
 }
-async function loadViews(){
- for(let i=0;i<spots.length;i++){
-    const name='view'+i,data=files[name];
-    const img=new Image();
-    await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=imageLink(data)});
-    if(img.naturalWidth*2!==img.naturalHeight*3||!img.naturalWidth)throw Error('全景尺寸不正确');
-    rooms.push(img);delete files[name];
+// Keep luminance at full resolution. Cb and Cr occupy the lower third of one square R8 texture.
+function phoneView(img,ctx){
+ if(ctx.canvas.width>img.width&&img.width%12===0){
+    ctx.canvas.width=img.width;ctx.canvas.height=img.height;ctx.imageSmoothingQuality='high';
  }
+ const {width:w,height:h}=ctx.canvas,k=w*h;
+ ctx.drawImage(img,0,0,w,h);
+ const p=ctx.getImageData(0,0,w,h).data,bytes=new Uint8ClampedArray(w*w);
+ for(let i=0,j=0;i<k;i++,j+=4)bytes[i]=(77*p[j]+150*p[j+1]+29*p[j+2]+128)>>8;
+ for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){
+    const i=(y*w+x)*4,j=i+4*w,a=k+(y>>1)*w+(x>>1);
+    const r=p[i]+p[i+4]+p[j]+p[j+4],g=p[i+1]+p[i+5]+p[j+1]+p[j+5],b=p[i+2]+p[i+6]+p[j+2]+p[j+6];
+    bytes[a]=(-43*r-85*g+128*b+131584)>>10;
+    bytes[a+w/2]=(128*r-107*g-21*b+131584)>>10;
+ }
+ return {width:w,height:h,yuv:new Uint8Array(bytes.buffer)};
+}
+async function loadViews(){
+ const side=smallGPU?1024:1152;
+ let ctx;
+ if(touch){
+    const sheet=document.createElement('canvas');
+    sheet.width=side*3;sheet.height=side*2;
+    ctx=sheet.getContext('2d',{willReadFrequently:true,alpha:false});
+    if(ctx)ctx.imageSmoothingQuality='high';
+ }
+ for(let i=0;i<spots.length;i++){
+    const name='view'+i,img=await asset(name);
+    if(img.width*2!==img.height*3||!img.width)throw Error('全景尺寸不正确');
+    let decoded=img;
+    if(ctx){
+       try{decoded=phoneView(img,ctx)}catch{ctx.canvas.width=ctx.canvas.height=1;ctx=null}
+       if(decoded!==img)img.close?.();
+    }
+    rooms.push(decoded);
+    delete files[name];
+    el('sizeHint').textContent='高清全景　'+rooms.length+' / '+spots.length;
+ }
+ if(ctx)ctx.canvas.width=ctx.canvas.height=1;
 }
 async function startHome(){
  setPose(0);showControls();
- if(remote)el('message').textContent='正在准备 14 个全景和室内光影…';
+ el('sizeHint').hidden=false;
+ el('message').textContent=remote?'全屋素材已下载，正在准备全景…':'正在准备离线全景…';
  await loadViews();
+ el('message').textContent='正在准备家具和室内光影…';
  try{
     await startGL();
     renderScene(camera());
@@ -913,7 +1124,7 @@ if(remote){
 }
 
 const prefersQuiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const player={x:0,y:0,z:1.61,yaw:0,pitch:0},orbit={yaw:.594,pitch:-.746,zoom:1,panX:0,panY:0};
+const player={x:0,y:0,z:1.61,yaw:0,pitch:0},orbit={yaw:.594,pitch:-.746,zoom:1,focus:null};
 const keys=new Set(),joystick=[0,0],pointers=new Map();
 const mapDlg=el('mapDialog'),helpDlg=el('helpDialog');
 let overhead=false,low=false,goByFoot=false,auto=null,guideTarget=null;
@@ -927,7 +1138,7 @@ function note(s,ms=2250){
 }
 function intro(){
  const h=el('hint');clearTimeout(hintTimer);
- const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):(mobileUI()?['左侧摇杆移动','拖动环顾','点地面行走']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
+ const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):(mobileUI()?['左侧摇杆移动','拖动环顾','点地面行走']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
  h.innerHTML=items.map(x=>'<span>'+x+'</span>').join('<em></em>');
  h.classList.remove('fade');
  hintTimer=setTimeout(()=>h.classList.add('fade'),7800);
@@ -945,7 +1156,7 @@ function setPose(i){
  cancelTour();
  const [name,,,x,y,f,g,t]=spots[i];
  player.x=x;player.y=y;player.z=floorAt(x,y)+(low?1.11:1.61);player.yaw=Math.atan2(f,g);player.pitch=t;
- walked=0;bob=0;guideTarget=null;
+ walked=0;bob=0;guideTarget=null;viewZoom=1;
  change();
 }
 function cancelTour(){
@@ -955,7 +1166,8 @@ function goTo(x,y,room=-1){
  cancelTour();
  const path=route([player.x,player.y],[x,y]);
  if(!path){note('这里无法落脚，请点开阔的地面');return}
- auto={path,room,aiming:true,time:0};
+ el('notice').hidden=true;
+ viewZoom=1;auto={path,room,aiming:true,time:0};
  el('dest').textContent=room>=0?'前往'+spots[room][0]:'步行中';
  el('autopilot').hidden=false;activity();
 }
@@ -987,7 +1199,8 @@ function advance(dt){
  }
  if(side||ahead||spin||tilt){
     cancelTour();
-    p.yaw+=spin*dt*1.92;p.pitch=clip(p.pitch+tilt*dt*1.29,-1.36,1.29);turn=!!(spin||tilt);
+    if(side||ahead)viewZoom=1;
+    p.yaw+=spin*dt*1.92/viewZoom;p.pitch=clip(p.pitch+tilt*dt*1.29/viewZoom,-1.36,1.29);turn=!!(spin||tilt);
     const dist=speed*dt/Math.max(1,Math.hypot(side,ahead));
     const c=Math.cos(p.yaw),s=Math.sin(p.yaw);
     let x=p.x,y=p.y;
@@ -1002,7 +1215,7 @@ function advance(dt){
        if(auto.aiming){
           const ease=1-Math.exp(-6.3*dt);
           p.yaw=mixAngle(p.yaw,Math.atan2(dx,dy),ease);
-          p.pitch+=(-.135-p.pitch)*ease;
+          if(auto.room>=0)p.pitch+=(-.135-p.pitch)*ease;
        }
     }
     auto.time=distance<.00005?auto.time+dt:0;
@@ -1039,27 +1252,56 @@ function camera(){
     }
     const span=Math.max((top-bottom)/1.62,(right-left)/(1.79*aspect))/orbit.zoom;
     c.halfSize=[span*aspect,span];
-    const cx=(left+right)*.5+orbit.panX*c.halfSize[0],cy=(bottom+top)*.5+orbit.panY*span;
+    const centre=(a,b,axis,half)=>{
+       const mid=(a+b)*.5;
+       if(!orbit.focus)return mid;
+       const limit=Math.max(0,Math.min((orbit.zoom-1)*half,(b-a)*.5-.24*half));
+       return mid+clip(dot(orbit.focus,axis)-mid,-limit,limit);
+    };
+    const cx=centre(left,right,c.side,c.halfSize[0]),cy=centre(bottom,top,c.up,span);
     c.eye=c.sight.map((d,i)=>cx*c.side[i]+cy*c.up[i]-28*d);
     return c;
  }
- const h=Math.min(1.21,Math.max(.573,.651/aspect)),w=Math.min(1.32,h*aspect);
+ const h=Math.min(1.21,Math.max(.573,.651/aspect)),w=Math.min(1.32,h*aspect)/viewZoom;
  return basis([player.x,player.y,player.z+bob],player.yaw,player.pitch,[w,w/aspect]);
+}
+const fans=DB.fans.map(([[x,y,z]])=>({on:false,angle:0,speed:0,last:0,box:[0,0,0,0,x-.24,y-.24,z-.24,x+.24,y+.24,z+.24]}));
+function toggleFan(i){
+ const f=fans[i];f.on=!f.on;
+ note((i?'主卧':'客厅')+'落地扇'+(f.on?'已打开':'已关闭'),1500);change();
+}
+function moveFans(t){
+ if(viewing||overhead||!fans.some(f=>f.on||f.speed))return false;
+ const c=camera();
+ let active=false;
+ for(const f of fans){
+    if(!f.on&&!f.speed)continue;
+    if(!onScreen(c,f.box)||behindWall(c.eye,f.box,PLAN.solid))continue;
+    active=true;
+    if(t-f.last<30)continue;
+    const dt=Math.min(.08,(t-f.last)/1000);
+    f.last=t;
+    f.speed+=(+f.on-f.speed)*(1-Math.exp(-(f.on?3.4:2.6)*dt));
+    if(!f.on&&f.speed<.009)f.speed=0;
+    f.angle=(f.angle+dt*f.speed*9.15)%TAU;
+    dirty=true;
+ }
+ return active;
 }
 function frame(t){
  requested=0;
  if(!ready||document.hidden||mapDlg.open||helpDlg.open)return;
  const ms=last?t-last:16.67;last=t;
  const changed=advance(Math.min(.092,Math.max(.001,ms*.001)));
- const live=changed||moving;
- if(live&&ms>54&&ms<1200)slowCount++;else if(ms<31)slowCount=Math.max(0,slowCount-1);
+ const live=changed||moving,spinning=moveFans(t);
+ if((live||spinning)&&ms>54&&ms<1200)slowCount++;else if(ms<31)slowCount=Math.max(0,slowCount-1);
  if(!autoLow&&slowCount>=4){autoLow=true;slowCount=0}
  if(viewing){
     if(changed||dirty){renderView();updateHUD();dirty=false}
     if(keys.size||moving)requested=requestAnimationFrame(frame);else last=0;
     return;
  }
- const reduce=live&&(autoLow||slowMode||touch);
+ const reduce=live&&(autoLow||slowMode||touch)||spinning&&autoLow;
  const newScale=slowMode ? .71 : reduce ? (autoLow||smallGPU ? .68 : .81) : 1;
  if(newScale!==scale){scale=newScale;needsResize=true}
  if(changed||dirty||needsResize||needFull&&!live){
@@ -1068,26 +1310,56 @@ function frame(t){
     updateHUD();
     dirty=false;needFull=live;
  }
- if(changed||keys.size||auto||guideTarget||needFull||joystick[0]||joystick[1])requested=requestAnimationFrame(frame);
+ if(changed||spinning||keys.size||auto||guideTarget||needFull||joystick[0]||joystick[1])requested=requestAnimationFrame(frame);
  else last=0;
 }
 function setOverview(on){
  if(!walkOK||on===overhead)return;
  if(viewing)walkView();
  cancelTour();clearInput();quiet();
- overhead=on;
+ overhead=on;viewZoom=1;
  el('bird').setAttribute('aria-pressed',String(on));el('birdText').textContent=on?'进入室内':'立体俯视';
  el('stick').hidden=on;el('mini').hidden=on;
- if(on){unlock();orbit.zoom=1;orbit.panX=orbit.panY=0;orbit.yaw=.594;orbit.pitch=-.746}
+ if(on){unlock();orbit.zoom=1;orbit.focus=null;orbit.yaw=.594;orbit.pitch=-.746}
  renderScene(camera());updateHUD();intro();change();
 }
 // Keep the room under the cursor or the midpoint of two fingers as the zoom changes.
 function zoomAt(next,x=innerWidth/2,y=innerHeight/2,dx=0,dy=0){
- const zoom=clip(next,.68,2.25),r=zoom/orbit.zoom,limit=clip(zoom-1,0,.88);
- orbit.panX=clip(orbit.panX*r+(r-1)*(2*x/innerWidth-1)-r*2*dx/innerWidth,-limit,limit);
- orbit.panY=clip(orbit.panY*r+(r-1)*(1-2*y/innerHeight)+r*2*dy/innerHeight,-limit,limit);
- orbit.zoom=zoom;activity();
+ const c=camera(),zoom=clip(next,.68,4.25),r=orbit.zoom/zoom;
+ orbit.zoom=zoom;orbit.focus=null;
+ if(zoom>1){
+    // Store the pivot in the apartment, so rotating the cutaway keeps the chosen room in view.
+    const u=c.halfSize[0]*((1-r)*(2*x/innerWidth-1)-2*dx/innerWidth);
+    const v=c.halfSize[1]*((1-r)*(1-2*y/innerHeight)+2*dy/innerHeight);
+    const z=.65,t=(z-c.eye[2]-v*c.up[2])/c.sight[2];
+    const [a,b]=c.eye.map((q,i)=>q+u*c.side[i]+v*c.up[i]+t*c.sight[i]);
+    let best=Infinity;
+    for(const [l,d,h,k]of PLAN.floors){
+       const px=clip(a,l-.28,h+.28),py=clip(b,d-.28,k+.28),distance=(px-a)**2+(py-b)**2;
+       if(distance<best){best=distance;orbit.focus=[px,py,z]}
+    }
+ }
+ activity();
 }
+// Keep the point under the fingers in place when the perspective lens changes.
+function zoomView(r,x=innerWidth/2,y=innerHeight/2,dx=0,dy=0){
+ const next=clip(viewZoom*r,viewing?.83:1,viewing?2.2:2.5);
+ if(next===viewZoom&&!dx&&!dy)return;
+ const [w,h]=camera().halfSize,k=viewZoom/next;
+ const u=(2*(x-dx)/innerWidth-1)*w,v=(1-2*(y-dy)/innerHeight)*h;
+ const a=(2*x/innerWidth-1)*w*k,b=(1-2*y/innerHeight)*h*k;
+ const pitch=player.pitch,f=Math.cos(pitch)-v*Math.sin(pitch);
+ const z=(Math.sin(pitch)+v*Math.cos(pitch))*Math.hypot(1,a,b)/Math.hypot(1,u,v);
+ const p=Math.asin(clip(z/Math.hypot(1,b),-1,1))-Math.atan(b);
+ const forward=Math.cos(p)-b*Math.sin(p);
+ // Close to either pole a change of azimuth can flip the image. Zoom in place there.
+ if(f>.12&&forward>.12){
+    player.yaw+=Math.atan2(u,f)-Math.atan2(a,forward);
+    player.pitch=clip(p,viewing?-1.51:-1.36,viewing?1.51:1.29);
+ }
+ if(auto)cancelTour();guideTarget=null;viewZoom=next;activity();
+}
+el('lens').onclick=()=>{if(overhead){orbit.zoom=1;orbit.focus=null}else viewZoom=1;change();surface.focus({preventScroll:true})};
 function leaveOverview(){if(overhead)setOverview(false)}
 function lookAround(dx,dy,touchDrag){
  if(overhead){
@@ -1099,19 +1371,10 @@ function lookAround(dx,dy,touchDrag){
  }
  activity();
 }
-function project(x,y){
- const c=camera(),a=(2*x/innerWidth-1)*c.halfSize[0],b=(1-2*y/innerHeight)*c.halfSize[1];
- const offset=c.up.map((n,i)=>c.side[i]*a+n*b);
- const pos=overhead?c.eye.map((v,i)=>v+offset[i]):c.eye,dir=overhead?c.sight:c.sight.map((v,i)=>v+offset[i]);
- if(dir[2]>=-.057)return null;
- let d=-pos[2]/dir[2];
- let tx=pos[0]+d*dir[0],ty=pos[1]+d*dir[1];
- d=(floorAt(tx,ty)-pos[2])/dir[2];
- return [pos[0]+d*dir[0],pos[1]+d*dir[1]];
-}
 function clickFloor(x,y){
  if(viewing||!walkOK)return;
  const xy=project(x,y);quiet();
+ if(xy?.fan!==undefined){toggleFan(xy.fan);return}
  if(!xy||floorIndex(...xy)<0){note(overhead?'点房间内的地面进入':'请点地面行走，或打开户型图');return}
  if(overhead){
     const r=roomAt(...xy);
@@ -1152,8 +1415,15 @@ function drawPlan(full){
 }
 function updateHUD(){
  const r=roomAt(player.x,player.y);
- el('room').textContent=overhead?'全屋':spots[r][0];
- if(!overhead)drawPlan(false);
+ const title=overhead?'全屋':spots[r][0];
+ if(el('room').textContent!==title)el('room').textContent=title;
+ const zoom=overhead?orbit.zoom:viewZoom;
+ el('lens').hidden=Math.abs(zoom-1)<.006;
+ if(!el('lens').hidden){
+    const factor=zoom.toFixed(1)+'×';
+    if(el('factor').textContent!==factor)el('factor').textContent=factor;
+ }
+ if(!overhead&&!el('hud').hidden)drawPlan(false);
 }
 function clearInput(){
  keys.clear();pointers.clear();stickId=null;joystick.fill(0);el('thumb').style.transform='';
@@ -1183,9 +1453,16 @@ el('stop').onclick=()=>{cancelTour();change()};
 el('bird').onclick=()=>setOverview(!overhead);
 function helpOpen(){
  unlock();clearInput();quiet();
- const rows=viewing?[['环顾房间','拖动画面'],['放大与缩小',mobileUI()?'双指捏合':'滚动鼠标滚轮'],['切换房间','点击户型图'],['当前模式',walkOK?'全景 · 点自由走动可漫游':'全景 · 固定站位']]:mobileUI()?[['前后左右移动','拖动左下角摇杆'],['环顾与抬头低头','在画面上滑动'],['步行到指定位置','轻点空地'],['选择房间','点右下角户型图'],['在俯视图里缩放','双指捏合']]:[['前进、后退、横移','W A S D'],['环顾与抬头低头','按住鼠标拖动'],['转向或前后走','← → ↑ ↓'],['步行到指定位置','点击空地'],['快走 / 降低视线','Shift C'],['户型图 / 立体俯视','M T'],['全屏 / 隐藏界面','F H'],['停止 / 退出跟随','Esc']];
+ const rows=overhead?[
+    ['旋转与俯仰','拖动画面'],['放大与缩小',mobileUI()?'双指捏合':'滚动鼠标滚轮'],
+    ['放大后平移',mobileUI()?'双指一起拖动':'按住 Shift 拖动'],
+    ['恢复全屋视野','点击左上角倍数'],['进入房间','点击房间地面']
+ ]:viewing?[['环顾房间','拖动画面'],['放大与缩小',mobileUI()?'双指捏合':'滚动鼠标滚轮'],['切换房间','点击户型图'],['当前模式',walkOK?'全景 · 点自由走动可漫游':'全景 · 固定站位']]:mobileUI()?[['前后左右移动','拖动左下角摇杆'],['环顾与抬头低头','在画面上滑动'],['步行到指定位置','轻点空地'],['选择房间','点右下角户型图'],['放大细看','双指缩放，点倍数还原']]:[['前进、后退、横移','W A S D'],['环顾与抬头低头','按住鼠标拖动'],['转向或前后走','← → ↑ ↓'],['步行到指定位置','点击空地'],['放大细看','滚轮缩放，点倍数还原'],['快走 / 降低视线','Shift C'],['户型图 / 立体俯视','M T'],['全屏 / 隐藏界面','F H'],['停止 / 退出跟随','Esc']];
+ if(!viewing&&!overhead)rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
  el('tips').innerHTML=rows.map(([a,b])=>'<div>'+a+'<b>'+(/^[A-Za-z←→↑↓ ]+$/.test(b)?b.split(' ').map(v=>'<kbd>'+v+'</kbd>').join(' '):b)+'</b></div>').join('');
- el('look').hidden=touch||!surface.requestPointerLock;
+ el('look').hidden=touch||overhead||!surface.requestPointerLock;
+ el('low').hidden=viewing||overhead;
+ el('simple').hidden=viewing;
  helpDlg.showModal();
 }
 for(const d of [helpDlg,mapDlg]){
@@ -1224,7 +1501,7 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>note('无法锁定鼠标，可以按住拖动环顾'));
 document.addEventListener('mousemove',e=>{
  if(document.pointerLockElement!==surface)return;
- player.yaw+=e.movementX*.0024;player.pitch=clip(player.pitch-e.movementY*.0023,-1.36,1.29);guideTarget=null;
+ player.yaw+=e.movementX*.0024/viewZoom;player.pitch=clip(player.pitch-e.movementY*.0023/viewZoom,-1.36,1.29);guideTarget=null;
  if(auto)auto.aiming=false;activity();
 });
 async function fullscreen(){
@@ -1239,6 +1516,7 @@ document.addEventListener('fullscreenchange',()=>{
 });
 function hud(show){
  el('hud').hidden=!show;el('restore').hidden=show;
+ if(show)updateHUD();
  clearTimeout(hud.timer);
  if(!show)hud.timer=setTimeout(()=>el('restore').hidden=true,2300);
 }
@@ -1256,13 +1534,21 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();keys.add(k);cancelTour();activity();return;
  }
  if(e.repeat)return;
- if(k==='Escape'){cancelTour();hud(true);if(overhead)leaveOverview();unlock();change()}
+ if(k==='Escape'){viewZoom=1;cancelTour();hud(true);if(overhead)leaveOverview();unlock();change()}
+ else if(k==='KeyE'&&!overhead&&!viewing){
+    const room=roomAt(player.x,player.y);
+    if(room===0||room===8)toggleFan(room===0?0:1);
+    else note('客厅和主卧各有一台落地扇');
+ }
  else if(k==='KeyM')mapOpen();else if(k==='KeyF')fullscreen();
  else if(k==='KeyH')hud(el('hud').hidden);else if(k==='KeyT')setOverview(!overhead);
  else if(k==='KeyP')toggleView();else if(k==='KeyL')follow();else if(k==='KeyC')lower();
  else if(k==='KeyR')showPlace(0);else if(k==='Slash')helpOpen();
  else if(k==='Space'&&auto){e.preventDefault();cancelTour();change()}
- else if(overhead&&(k==='Equal'||k==='Minus'))zoomAt(orbit.zoom*(k==='Equal'?1.12:.89))
+ else if(k==='Equal'||k==='Minus'){
+    const z=k==='Equal'?1.15:1/1.15;
+    if(overhead)zoomAt(orbit.zoom*z);else zoomView(z);
+ }
 });
 document.addEventListener('keyup',e=>{if(keys.delete(e.code))change()});
 function stickUpdate(e){
@@ -1298,26 +1584,35 @@ surface.addEventListener('pointermove',e=>{
  if(!q.drag&&Math.hypot(q.sx-e.clientX,q.sy-e.clientY)<(e.pointerType==='touch'?6:3))return;
  q.x=e.clientX;q.y=e.clientY;q.drag=true;
  if(pointers.size>1){
-    if((overhead||viewing)&&pointers.size===2){
+    if(pointers.size===2){
        const current=fingerGap(),[a,b]=pointers.values();
-       if(viewing)zoomView(current/pinch);else zoomAt(orbit.zoom*current/pinch,(a.x+b.x)/2,(a.y+b.y)/2,dx/2,dy/2);
+       const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+       if(overhead)zoomAt(orbit.zoom*current/pinch,x,y,dx/2,dy/2);
+       else zoomView(current/pinch,x,y,dx/2,dy/2);
        pinch=current;
     }
- }else lookAround(dx,dy,e.pointerType==='touch');
+ }else if(overhead&&e.shiftKey&&e.pointerType==='mouse')zoomAt(orbit.zoom,e.clientX,e.clientY,dx,dy);
+ else lookAround(dx,dy,e.pointerType==='touch');
 });
+function releasePointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size===2)pinch=fingerGap();
+}
 surface.addEventListener('pointerup',e=>{
- const q=pointers.get(e.pointerId);pointers.delete(e.pointerId);if(!q)return;
+ const q=pointers.get(e.pointerId);if(!q)return;releasePointer(e);
  if(!q.drag&&performance.now()-q.time<620){
     if(el('hud').hidden)hud(true);
     else if(auto){cancelTour();change()}
     else clickFloor(e.clientX,e.clientY);
  }
 });
-for(let k of ['lostpointercapture','pointercancel'])surface.addEventListener(k,e=>pointers.delete(e.pointerId));
+for(let k of ['lostpointercapture','pointercancel'])surface.addEventListener(k,releasePointer);
 surface.addEventListener('wheel',e=>{
- if(!overhead&&!viewing)return;e.preventDefault();
- if(viewing){zoomView(Math.exp(-clip(e.deltaY,-110,110)*.002));return}
- zoomAt(orbit.zoom*Math.exp(-clip(e.deltaY,-110,110)*.002),e.clientX,e.clientY);
+ if(!ready)return;e.preventDefault();
+ const z=Math.exp(-clip(e.deltaY*(e.deltaMode?16:1),-110,110)*.002);
+ if(overhead)zoomAt(orbit.zoom*z,e.clientX,e.clientY);
+ else if(document.pointerLockElement)zoomView(z);
+ else zoomView(z,e.clientX,e.clientY);
 },{passive:false});
 function fail(msg){
  el('loading').hidden=false;el('message').textContent=msg;el('reload').hidden=false;
@@ -1343,7 +1638,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
  const $=id=>document.getElementById(id);
  const form=$('invitation'),input=$('code'),bar=$('launchBar'),initial=$('initial');
  const decoder=new TextDecoder(),encoder=new TextEncoder();
- let key;
+ let key,cache;
  function unpack(data){
     const offset=4+new DataView(data).getUint32(0,true);
     if(offset>data.byteLength||offset>32768)throw Error('Invalid asset metadata');
@@ -1361,27 +1656,50 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return new Promise((ok,fail)=>{
        const xhr=new XMLHttpRequest();
        xhr.open('GET',path);xhr.responseType='arraybuffer';
-       xhr.timeout=45000;
-       xhr.onprogress=e=>report(Math.min(count,e.loaded));
+       // A slow connection may still be making progress when the page goes into the background.
+       let idle;
+       function watch(){
+          clearTimeout(idle);
+          if(!document.hidden)idle=setTimeout(()=>xhr.abort(),45000);
+       }
+       document.addEventListener('visibilitychange',watch);
+       xhr.onloadend=()=>{clearTimeout(idle);document.removeEventListener('visibilitychange',watch)};
+       xhr.onprogress=e=>{watch();report(Math.min(count,e.loaded))};
        xhr.onerror=xhr.onabort=xhr.ontimeout=()=>fail(Error('Network'));
        xhr.onload=()=>{
           const a=xhr.response;
           if(xhr.status!==200||!a||a.byteLength!==count)return fail(Error('Network'));
           report(count);ok(a);
        };
-       xhr.send();
+       xhr.send();watch();
     });
  }
  async function get(name,entry,report){
     const [id,bytes]=entry;
     if(!/^[a-f0-9]{24}$/.test(id)||bytes<29||bytes>8e6)throw Error('Invalid package');
+    const path='assets/'+id+'.bin';
+    async function decode(data){
+       const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(data,0,12),additionalData:encoder.encode(name)},key,new Uint8Array(data,12));
+       return unpack(raw);
+    }
+    if(cache)try{
+       const saved=await cache.match(path);
+       if(saved){
+          const data=await saved.arrayBuffer();
+          if(data.byteLength===bytes){
+             const result=await decode(data);
+             report(bytes,true);return result;
+          }
+       }
+    }catch{} // A missing, evicted or damaged copy is fetched again.
     let data;
     for(let i=0;i<3;i++){
-       try{data=await request('assets/'+id+'.bin',bytes,report);break}
+       try{data=await request(path,bytes,report);break}
        catch(e){if(i===2)throw e;await new Promise(r=>setTimeout(r,450*(i+1)))}
     }
-    const a=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(data,0,12),additionalData:encoder.encode(name)},key,new Uint8Array(data,12));
-    return unpack(a);
+    const result=await decode(data);
+    if(cache)try{await cache.put(path,new Response(data))}catch{}
+    return result;
  }
  function ask(text){
     $('message').textContent=text;
@@ -1407,34 +1725,46 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["9fe636f9d2df7270cfaae8a4",325032,15772316],total=entry[2],loaded=new Map(),parts=new Map();
-    let info;
-    function tick(name,n){
+    const entry=["da1f388848f00f5b654560db",283183,18788436],total=entry[2],loaded=new Map(),parts=new Map();
+    let info,reused=0;
+    function tick(name,n,saved){
+       if(saved)reused+=n;
        loaded.set(name,Math.max(loaded.get(name)||0,n));
        let count=0;for(const b of loaded.values())count+=b;
        const fraction=Math.min(count/total,1);
        bar.value=fraction;
        $('launchPercent').textContent=Math.floor(fraction*100)+'%';
-       $('sizeHint').textContent=(count/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB';
+       $('sizeHint').textContent=(count/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB'+(reused?' · 缓存 '+(reused/1e6).toFixed(1)+' MB':'');
     }
     async function load(){
-       $('message').textContent='正在载入全屋素材…';
+       document.body.removeAttribute('data-ready');
+       $('message').textContent='进入前先下载全屋素材…';
        $('reload').hidden=true;tick('door',0);
        try{
           if(!info){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const first=await get('door',entry,b=>tick('door',b));
+             try{cache=await window.caches.open('sunroom-visit-encrypted')}catch{}
+             const first=await get('door',entry,(b,saved)=>tick('door',b,saved));
              info=JSON.parse(decoder.decode(first.info));
              const {plan,index,layout}=info;
              if(plan.spots.length!==14||!Object.keys(index).length||!Array.isArray(layout)||layout.length!==40||entry[1]+Object.values(index).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid data');
-             const cover=URL.createObjectURL(new Blob([first.cover],{type:'image/jpeg'}));
-             const picture=new Image();
-             picture.onload=()=>{
-                $('loading').style.setProperty('--cover','url("'+cover+'")');
-                $('loading').classList.add('picture');
+             const photo=bytes=>URL.createObjectURL(new Blob([bytes],{type:bytes[0]===255?'image/jpeg':'image/webp'}));
+             const cover=photo(first.cover),tall=first.portrait?photo(first.portrait):cover;
+             const picture=new Image(),loading=$('loading');
+             const release=()=>{
+                URL.revokeObjectURL(cover);
+                if(tall!==cover)URL.revokeObjectURL(tall);
+                loading.style.removeProperty('--cover');loading.style.removeProperty('--portrait');
              };
-             picture.src=cover;
-
+             picture.onerror=release;
+             picture.onload=()=>{
+                if(loading.hidden)return release();
+                $('enter').addEventListener('click',release,{once:true});
+                loading.style.setProperty('--cover','url("'+cover+'")');
+                loading.style.setProperty('--portrait','url("'+tall+'")');
+                loading.classList.add('picture');
+             };
+             picture.src=matchMedia('(orientation: portrait)').matches?tall:cover;
           }
           const queue=Object.keys(info.index).filter(name=>!parts.has(name));
           let failed=false;
@@ -1442,7 +1772,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
              while(queue.length&&!failed){
                 const name=queue.shift();
                 try{
-                   const data=await get(name,info.index[name],n=>tick(name,n));
+                   const data=await get(name,info.index[name],(n,saved)=>tick(name,n,saved));
                    parts.set(name,new Blob([data.slice]));
                 }catch{failed=true}
              }
@@ -1460,6 +1790,11 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
           }
           if(pos!==archive.size)throw Error('Incomplete model');
           parts.clear();bar.value=1;$('launchPercent').textContent='100%';
+          $('message').textContent='下载完成，正在核对素材…';
+          if(cache)try{
+             const current=new Set([entry,...Object.values(info.index)].map(([id])=>new URL('assets/'+id+'.bin',location.href).href));
+             for(const req of await cache.keys())if(!current.has(req.url))await cache.delete(req);
+          }catch{}
           runHome(info.db,info.plan,files,true);
        }catch(e){
           if(e.name==='OperationError'&&!info)return ask('邀请码与这个页面不匹配，请重新粘贴完整链接。');
