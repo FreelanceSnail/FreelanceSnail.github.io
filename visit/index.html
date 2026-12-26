@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-h5Qtcb5QJ2EXrX/lU9VB52jAjTj+YnP7m95Bc4dT7Cw='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/0a2523fea588440380131347ca045de5a4cd85e1/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-3TPruzPeyDWewqhHwDiKOB++TDjbfy0FLOJrXkiubQ4='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/0a2523fea588440380131347ca045de5a4cd85e1/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -1940,8 +1940,10 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     const mobile=navigator.maxTouchPoints>0||/iPhone|iPad|Android/i.test(navigator.userAgent);
     let recovered=false,timeout,stamp,opening=0;
     if(mobile)try{
-       const age=(performance.timeOrigin||Date.now()-performance.now())-Number(sessionStorage.getItem(marker));
-       recovered=age>=-100&&age<60000;
+       const previous=Number(sessionStorage.getItem(marker));
+       const age=(performance.timeOrigin||Date.now()-performance.now())-Math.abs(previous);
+       // A negative timestamp means the old page closed cleanly. Only recover an immediate navigation.
+       recovered=age>=-100&&age<(previous<0?1800:60000);
     }catch{}
     function clear(){
        clearTimeout(timeout);
@@ -1952,10 +1954,12 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        if(clicked)opening=Date.now();
        stamp=String(Date.now());
        try{sessionStorage.setItem(marker,stamp)}catch{}
-       clearTimeout(timeout);timeout=setTimeout(clear,15000);
+       clearTimeout(timeout);timeout=setTimeout(clear,clicked?60000:15000);
     }
     window.addEventListener('pagehide',()=>{
-       if(!opening||Date.now()-opening>1800)clear();
+       if(!opening)return clear();
+       // WebKit can postpone pagehide until the next HTML response arrives.
+       try{if(sessionStorage.getItem(marker)===stamp)sessionStorage.setItem(marker,String(-opening))}catch{}
     });
     const downloading=recovered?'上次打开中断，正在恢复全景…':'进入前先下载全屋素材…';
     let info,index,reused=0,received=0,started=0,idle,paused=false,volume='';
@@ -1995,7 +1999,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("6WVR/D+0tKQjh8gVCX/UHUmKDr20POw82EGHgUeg4iUaYyo6Nmgee1M9bGtb2VkfodbztoDRqxkjA0RFLnQqns8nXzijyAdBIvtwsiGvNU4MtsHEAhIJC473Vqww+rh1WWWzWqfJPTSoNB0nwvEDw5YP1p/F07DdCd8TCg867lUFiAFhiiUnQlU6iCHhZYcm3nrPOrMpcgw5gDUTWd94O9RvagZma9optKkejn7s6ug1ECDR7AyNJqVcIQ1rY+ULzwjoNricDvUssU+SpGdKewtDfrr8r0EYnE5EknX7HEQcbV4fntaZPG3dQwtLHnSq4v3V2UjQq2zJX4NsRi5o/SQa/MyJW6B48VsnzDiVHsVAiRsf/ORs3miS+bKhTXEr2H7SWfL9NBxQAeqH4NX/NI2D3z5HWCc//n7pAaBuN68dkP1mWaa200uuMBccGmk3IyuajmFnxpDB94VnPCvieqZu/IX1vwRLAf9qHlaPvN58NK27dGFgIuemAGJyiCMkPHSVI614CLqy7oK5NYkHUCa3Vq1ms/ulKCsU+zsAff03Qt4SGti04DUOfB/zIOmQn+k="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("77QVBqs9G2QtDz5Vi5A6H2WDKg9xaPQtwtcthRV/molIlS3kEqz/z2rp17Hxns3hi8P1y0OU9Q22ddMOIrSROeIjzdIXgPSuZU5oCU32rQcOIFCm1ZjR/UErqNmXkiPLXU8zmgn99U9I25kd4h9joqxak+suAD0JzIrHg0S45gar6nLAoXRYDziatUu9rvh6OwPIsERiyNmCtvhzrNEJohd/V4ewyjqeytHKTK6y6zoK1xbxLtYgdYCUbQ1ap4r1nAZqRSGv6H+gAo+bj1e3TX43sv/pHLERZMItd82VW+iMKoSn7vRUHGyldbYYoOaGXZey3pAw+W6/ofVkJAJiLNgIlVwt1bgjcqExzwoKqsFgspCuniHn+c6W6Gyi4WO1GCNMr8LqeLmodmApRFphLqGpQZYtMPB1UGYmRlCZBhEpiH0N+M0mUVcnZlwhmvuBA3JnzhntU2PuCHaHQD+U6KvEwN56QgHAdL0H8nG9hgx178CHHMzQMkZlfRIQNJvmWkFGx/KkgMME6vL7Sa5vhZ9242ts5izoaj+QtYVHMu7uGEU2B32/zY+QB5Syk+X0nro="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
