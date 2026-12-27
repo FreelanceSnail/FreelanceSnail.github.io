@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-GU+oIK0Q/nPgsSfZwO0oC0lDQqbYWRw0hnqNcbBr0l8='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/1bab9c2dc115042379f126003d821e66a45be79e/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-R7RqW6enb9JC7MgL4QG28RKRIcNt4HmoIyD1NfOhyq4='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/521c808a2bae2cbd99b37d2f07707ab3ce05ab77/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -180,6 +180,41 @@ body.online #message{font-size:15px}
  #pins button{font-size:10px;padding:3px 4px}
 }
 
+#cat svg{color:var(--accent);width:22px;height:22px}
+#cat[aria-pressed=true],.cat #hop{background:#ffe0a9;color:#24362e;box-shadow:inset 0 0 0 1px #fff6,0 3px 15px #0003}
+#cat[aria-pressed=true] svg,.cat #hop svg{color:inherit}
+#perch{position:absolute;bottom:calc(100% + 8px);padding:5px 11px;border-radius:20px;font-size:12px;color:#fff5e1;background:#21342ef0;pointer-events:auto;letter-spacing:.03em}
+#perch:empty{display:none}
+.cat #hint,.cat #autopilot,.cat #notice{bottom:auto;top:calc(var(--top) + 56px)}
+.cat #notice{top:calc(var(--top) + 108px)}
+@media(pointer:fine) and (min-width:701px) and (max-width:1130px){
+ .cat #mini{top:calc(var(--top) + 52px);bottom:auto;padding:8px}
+ .cat #minimap{width:96px}
+ .cat #hop{right:var(--right)}
+}
+@media(max-width:850px){
+ #cat{position:absolute;left:0;top:calc(100% + 9px);font-size:13px;padding:0 12px;gap:5px}
+ #cat:not([hidden])~#lens{top:calc(100% + 60px)}
+}
+@media(pointer:coarse),(max-width:700px){
+ .cat #hop{right:calc(var(--right) + 14px);bottom:calc(var(--bottom) + 26px);width:76px;height:76px}
+ .cat #stick{width:clamp(88px,25vw,108px);height:clamp(88px,25vw,108px);left:var(--left)}
+ .cat #mini{top:calc(var(--top) + 49px);bottom:auto;border-radius:15px}
+ .cat #minimap{width:68px}
+ .cat #mini span{font-size:10px}
+}
+@media(max-width:850px){
+ .cat #hint,.cat #notice,.cat #autopilot{top:auto;bottom:calc(var(--bottom) + 149px);font-size:12px}
+ .cat #notice{bottom:calc(var(--bottom) + 204px)}
+}
+@media(max-height:540px){
+ .cat #hint,.cat #notice,.cat #autopilot{top:calc(var(--top) + 50px);bottom:auto;left:50%!important}
+ .cat #notice{top:calc(var(--top) + 96px)}
+ .cat #mini{top:calc(var(--top) + 46px)}
+ .cat #minimap{width:55px}
+ .cat #hop{height:62px;width:62px;bottom:calc(var(--bottom) + 16px)}
+ .cat #hop kbd{display:none}
+}
 </style>
 </head>
 <body class="online">
@@ -188,6 +223,7 @@ body.online #message{font-size:15px}
 <canvas id="broadcast" width="192" height="108" aria-hidden="true" hidden></canvas>
 <div id="hud" hidden>
  <div id="placebar" class="bar">
+  <button id="cat" class="glass" title="切换猫咪模式（K）" aria-pressed="false" aria-keyshortcuts="K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.1 3.1 3.6q.04-.8.82-.4L9 6.6q3-.9 6 0l5.1-3.4q.8-.4.8.4l-.32 7.5C24.5 23.4-.5 23.4 3.4 11.1Z"/><path d="M8 12v.65m8-.65v.65M11 15h2l-1 .9Z"/></svg>猫咪模式</button>
   <button id="lens" class="glass" aria-label="恢复正常视野" title="恢复正常视野" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 7"/></svg><span id="factor"></span></button>
   <button id="where" class="glass" title="选择房间" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 10.5 12 3l10 7.5M5 9v11h5v-7h4v7h5V9"/></svg><span id="room">客厅</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
  </div>
@@ -201,7 +237,7 @@ body.online #message{font-size:15px}
  <div id="aim"></div>
  <button id="mini" class="glass" aria-label="打开户型图" title="打开户型图（M）"><canvas id="minimap" width="456" height="456"></canvas><span>户型图 <kbd>M</kbd></span></button>
  <div id="stick" aria-label="移动摇杆"><div id="thumb"></div></div>
- <button id="hop" class="glass" aria-label="跳跃" aria-keyshortcuts="Space" title="靠近家具跳上去（空格）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M12 15V4m-6 6 6-6 6 6"/></svg>跳跃<kbd>空格</kbd></button>
+ <button id="hop" class="glass" aria-label="跳跃" aria-keyshortcuts="Space" title="靠近家具跳上去（空格）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M12 15V4m-6 6 6-6 6 6"/></svg>跳跃<kbd>空格</kbd><span id="perch" aria-hidden="true"></span></button>
  <div id="hint" class="glass"></div>
  <div id="autopilot" class="glass" hidden><svg viewBox="0 0 24 24"><path d="M4 10 20 4l-6 16-2.5-8z"/></svg><span id="dest"></span><button id="stop">停止</button></div>
  <div id="notice" role="status" hidden></div>
@@ -359,7 +395,10 @@ void main(){
  if(pass==3){
     if(ortho==0.&&screenID!=0){result=vec4(1.,float(screenID+3)/255.,1.,1.);return;}
     if(ortho==0.&&mode>=19&&mode<=24){result=vec4(1.,float((mode-19)%3+1)/255.,1.,1.);return;}
-    if(ortho==0.&&(N.z<.90||P.z<-.055||P.z>.144)){result=vec4(0.);return;}
+    if(ortho==0.&&(N.z<.90||P.z<-.055||P.z>.144)){
+       // Reserved red channel. Quantized XYZ lets the cat pick a front edge from below.
+       result=vec4(255.,round((P.xy+vec2(2.,5.5))*19.),round(P.z*80.))/255.;return;
+    }
     vec2 p=round((P.xy+vec2(2.,5.5))*4800.);
     result=vec4(floor(p/256.),mod(p,256.))/255.;
     return;
@@ -853,6 +892,7 @@ function project(x,y){
  for(let i=0;i<100;i+=4)if(pixels[i]===255&&pixels[i+2]===255&&pixels[i+3]===255&&[1,2,3].includes(pixels[i+1]))return {fan:pixels[i+1]-1};
  const b=pixels.subarray(48,52);
  if(b[0]===255&&b[2]===255&&b[3]===255&&(b[1]===4||b[1]===5))return {screen:b[1]-4};
+ if(b[0]===255)return player.cat?{face:[b[1]/19-2,b[2]/19-5.5,b[3]/80]}:null;
  if(!b[0]&&!b[1]&&!b[2]&&!b[3])return null;
  return [(b[0]*256+b[2])/4800-2,(b[1]*256+b[3])/4800-5.5];
 }
@@ -886,6 +926,7 @@ function renderScene(c,reduced=false){
     panelMask|=1<<i;
  }
  draw(c,null,m?m[0]:-1,showFloor,panelMask);
+ if(player.cat&&!c.ortho)drawPaws(c);
 }
 
 const fixed=[...PLAN.walls,...PLAN.jamb],blocks=[...fixed,...PLAN.things],spots=PLAN.spots;
@@ -1037,6 +1078,8 @@ function eyeHeight(p,low,dt){
  }
  return Math.min(2.345,z);
 }
+// Each body has its own floor clearance and a lazily built walking grid.
+function makeRoute(allowed,radius){
 function line(a,b,r=radius+.001){
  const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.037));
  for(let i=1;i<n;i++)if(!allowed(a[0]+dx*i/n,a[1]+dy*i/n,r))return false;
@@ -1087,6 +1130,9 @@ function route(a,b){
  }
  return res;
 }
+return route;
+}
+const route=makeRoute(allowed,radius);
 function walkRoute(p,b){
  const start=[p.x,p.y];
  if(!p.on){
@@ -1116,6 +1162,459 @@ function walkRoute(p,b){
     }
  }
  return null;
+}
+
+// Cat volumes have both a top and a bottom. The same footprint can have several walkable levels.
+const felineRadius=.051, folded=.097,catWidth=.07;
+const catBoxes=PLAN.cat.boxes.concat(PLAN.walls.concat(PLAN.jamb.filter((q,i)=>!PLAN.cat.hung.includes(i))).map(q=>[...q,3,-.2]));
+function inside(x,y,b,r=0){
+ return x>=b[0]-r&&y>=b[1]-r&&x<=b[2]+r&&y<=b[3]+r;
+}
+function catFree(x,y,z,r=felineRadius){
+ if(floorIndex(x,y)<0)return false;
+ for(const b of catBoxes)if(b[4]>z+.0001&&b[5]<z+folded&&inside(x,y,b,r))return false;
+ return true;
+}
+const catGround=(x,y,r=catWidth)=>catFree(x,y,floorAt(x,y),r);
+const kittenRoute=makeRoute(catGround,catWidth);
+function shelter(p){
+ return !p.on&&!p.air&&PLAN.cat.gaps.find(b=>inside(p.x,p.y,b))?.[5]||'';
+}
+function catEye(p,dt=0){
+ // Lower the head before the nose reaches a low edge, including the rim of a light cove.
+ let rise=p.on&&p.feet>1.35?.352:.268,cap=2.69;
+ for(const b of catBoxes){
+    if(b[5]<p.feet+.09)continue;
+    const edge=Math.max(0,b[0]-p.x,p.x-b[2],b[1]-p.y,p.y-b[3]);
+    if(edge>.32)continue;
+    const h=b[5]-.046+Math.max(0,edge-.056)*1.18;
+    cap=Math.min(cap,h);rise=Math.min(rise,h-p.feet);
+ }
+ let z=p.feet+rise;
+ if(dt&&!p.air&&Math.abs(p.z-z)>.0002)z=p.z+(z-p.z)*(1-Math.exp(-20*dt));
+ return clip(z,p.feet+.048,cap);
+}
+// Clip a horizontal segment against the padded footprint and return entry/exit fractions.
+function crossing(x,y,dx,dy,b,r){
+ let a=0,d=1;
+ for(let i=0;i<2;i++){
+    const u=i?y:x,v=i?dy:dx,l=b[i]-r,h=b[i+2]+r;
+    if(Math.abs(v)<1e-8){if(u<l||u>h)return null;continue}
+    const t=(l-u)/v,s=(h-u)/v;
+    a=Math.max(a,Math.min(t,s));d=Math.min(d,Math.max(t,s));
+    if(a>d)return null;
+ }
+ return [a,d];
+}
+// Solve the vertical parabola first. Delay the horizontal push just enough to clear edges and rails.
+function catArc(p,x,y,top,drop=false){
+ const a=p.feet,h=top?top[4]:floorAt(x,y),dx=x-p.x,dy=y-p.y,len=Math.hypot(dx,dy);
+ if(!catFree(x,y,h,top?felineRadius:catWidth)||len>2.68||h-a>2.63)return null;
+ const high=Math.max(a,h),low=Math.min(a,h),over=[],free=!p.on&&!top&&!drop;
+ let limit=2.73,crest=high;
+ for(const b of catBoxes){
+    if(b[4]<=low+.0001||b[5]>high+1.55)continue;
+    const range=crossing(p.x,p.y,dx,dy,b,.049);
+    if(!range)continue;
+    const [enter,leave]=range;
+    if(b[5]>=high+folded){
+       limit=Math.min(limit,b[5]);continue;
+    }
+    if(b[4]>high+(drop?.024:.55)||enter===0&&b[4]>a+.0001||leave===1&&b[4]>h+.0001)return null;
+    crest=Math.max(crest,b[4]);over.push([enter,leave,b[4]]);
+ }
+ const peak=Math.min(limit-folded-.005,free?high+1.32:crest+(drop?.012:.17+Math.min(.20,len*.12)));
+ if(peak<crest+.004)return null;
+ const up=Math.sqrt(peak-a),down=Math.sqrt(peak-h),span=up+down;
+ // Gravity is 14 m/s². Horizontal motion can finish before a long vertical drop.
+ for(let travel=span;travel>=Math.max(span*.05,len*.47);travel*=.86){
+    let from=0,to=span-travel;
+    for(const [lo,hi,z] of over){
+       const half=Math.sqrt(peak-z);
+       from=Math.max(from,up-half-travel*lo);
+       to=Math.min(to,up+half-travel*hi);
+    }
+    if(from>to+1e-7)continue;
+    return {x:p.x,y:p.y,dx,dy,top,h,up,peak,span,from:(from+to)/2,travel,t:0,drop};
+ }
+ return null;
+}
+let footholds;
+function landingSamples(){
+ const samples=[];
+ for(const top of PLAN.cat.tops){
+    const [a,b,c,d,h]=top,w=c-a,l=d-b;
+    const wx=Math.max(0,w-.15),wy=Math.max(0,l-.15);
+    const nx=2*Math.ceil(wx/.32),ny=2*Math.ceil(wy/.32);
+    for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){
+       const x=(a+c)/2+(nx?i/nx-.5:0)*wx,y=(b+d)/2+(ny?j/ny-.5:0)*wy;
+       if(catFree(x,y,h))samples.push([x,y,top]);
+    }
+ }
+ return samples;
+}
+function catAim(p,dx,dy,hit=null){
+ if(p.air)return null;
+ const len=Math.hypot(dx,dy);
+ if(len){dx/=len;dy/=len}else{dx=Math.sin(p.yaw);dy=Math.cos(p.yaw)}
+ const choices=[];
+ if(!footholds)footholds=landingSamples();
+ for(const sample of footholds){
+    const [x,y,top]=sample,h=top[4];
+    if(top===p.on)continue;
+    const u=x-p.x,v=y-p.y,along=u*dx+v*dy,side=Math.abs(u*dy-v*dx);
+    const d=Math.hypot(u,v);
+    if(d>2.65||d<.055)continue;
+    let score;
+    if(hit){
+       if(!inside(hit[0],hit[1],top,.163)||hit[2]>h+.37)continue;
+       score=Math.hypot(x-hit[0],y-hit[1])+.85*Math.abs(h-hit[2])+.12*d;
+    }else{
+       if(along<.03||side>.155+.47*along||h>2.45&&p.pitch<.29&&p.feet<1.4)continue;
+       const angle=Math.atan2(h-p.z,d);
+       const look=p.pitch>.22?p.pitch+.35:p.pitch<-.36?p.pitch+.1:p.pitch+.31;
+       score=1.5*side+.47*d+1.12*Math.abs(angle-look)+.24*side/d;
+       if(h>1.4&&p.feet<1&&p.pitch>-.12)score-=.36+Math.min(.33,p.pitch*.45);
+       if(h<p.feet-.45&&p.pitch>-.3)score+=.5;
+       if(p.on&&Math.abs(p.feet-h)<.005&&d<.25)continue;
+    }
+    choices.push([score,sample]);
+ }
+ choices.sort((a,b)=>a[0]-b[0]);
+ for(const [,q] of choices){
+    const arc=catArc(p,...q);
+    if(arc)return arc;
+ }
+ return null;
+}
+function catExit(p,dx,dy,walking=false,far=false){
+ // Drop onto a lower cushion if one lies directly below the edge.
+ for(let i=0;i<(walking?6:17);i++){
+    const d=walking?.09+.04*i:(far?2.615:1.34)-i*.075,x=p.x+dx*d,y=p.y+dy*d;
+    let top=null;
+    if(walking)for(const b of PLAN.cat.tops){
+       if(b[4]<p.feet-.01&&(!top||top[4]<b[4])&&inside(x,y,b))top=b;
+    }
+    const arc=catArc(p,x,y,top,walking);
+    if(arc)return arc;
+ }
+ return null;
+}
+function catJump(p,dx,dy,hit=null){
+ if(!p.on||hit)return catAim(p,dx,dy,hit);
+ const l=Math.hypot(dx,dy),x=l?dx/l:Math.sin(p.yaw),y=l?dy/l:Math.cos(p.yaw);
+ const down=p.pitch<-.72;
+ if(!down){
+    const j=catAim(p,dx,dy);
+    if(j)return j;
+ }
+ for(const a of [0,.35,-.35,.7,-.7]){
+    const u=x*Math.cos(a)+y*Math.sin(a),v=y*Math.cos(a)-x*Math.sin(a);
+    const j=catExit(p,u,v)||catExit(p,u,v,false,true);
+    if(j)return j;
+ }
+ return down?catWalk(p,spots[roomAt(p.x,p.y)].slice(3,5))?.launch:null;
+}
+function catWalk(p,goal){
+ if(!catGround(...goal))return null;
+ if(!p.on){
+    const path=kittenRoute([p.x,p.y],goal);
+    if(path)return path;
+ }
+ const yaw=Math.atan2(goal[0]-p.x,goal[1]-p.y);
+ for(let i=0;i<64;i++){
+    const a=yaw+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/16;
+    const jump=catExit(p,Math.sin(a),Math.cos(a),false,i>=32);
+    if(!jump)continue;
+    const path=kittenRoute([p.x+jump.dx,p.y+jump.dy],goal);
+    if(path){path.launch=jump;return path}
+ }
+ return null;
+}
+function catMove(p,dx,dy,dt){
+ if(p.air){
+    const j=p.air;
+    j.t=Math.min(j.span,j.t+dt*Math.sqrt(7));
+    const d=clip((j.t-j.from)/j.travel,0,1);
+    p.x=j.x+d*j.dx;p.y=j.y+d*j.dy;p.feet=j.peak-(j.t-j.up)**2;
+    if(j.t===j.span){p.air=null;p.feet=j.h;p.on=j.top}
+    return;
+ }
+ const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.027));
+ dx/=n;dy/=n;
+ function move(u,v){
+    const x=p.x+u,y=p.y+v;
+    if(!p.on){
+       if(!catGround(x,y))return false;
+       p.feet=floorAt(x,y);
+    }else{
+       if(!catFree(x,y,p.feet))return false;
+       if(!inside(x,y,p.on)){
+          const next=PLAN.cat.tops.find(q=>q[4]===p.feet&&inside(x,y,q));
+          if(!next){
+             const len=Math.hypot(u,v);
+             const drop=catExit(p,u/len,v/len,true);
+             if(drop){p.air=drop;p.on=null}
+             return !!drop;
+          }
+          p.on=next;
+       }
+    }
+    p.x=x;p.y=y;return true;
+ }
+ for(let i=0;i<n&&!p.air;i++){
+    if(!move(dx,dy)&&!(dx&&move(dx,0))&&dy)move(0,dy);
+ }
+}
+
+// Camera-space forelegs share the room's WebGL context. Units in this mesh are paw widths.
+const paws={side:1,painted:0,wash:0,start:0,timer:0,step:0,stride:0,bounce:0,reach:0};
+function restPaws(active){
+ clearTimeout(paws.timer);
+ Object.assign(paws,{timer:0,wash:0,start:0,stride:0,bounce:0,reach:0,first:true});
+ if(!active)paws.step=0;
+}
+function pawStride(distance,dt,wasAir){
+ const p=paws;
+ if(!wasAir)p.step+=distance*11.7;
+ p.stride+=((distance>.0001&&!wasAir?1:0)-p.stride)*Math.min(1,14*dt);
+ p.reach+=((player.air?1:0)-p.reach)*Math.min(1,14*dt);
+ p.bounce=wasAir&&!player.air?1:p.bounce*Math.exp(-10*dt);
+}
+function animatePaws(t,busy){
+ const p=paws;
+ if(busy){
+    if(p.timer||p.start){clearTimeout(p.timer);p.timer=p.start=p.wash=0}
+    return false;
+ }
+ if(p.start){
+    p.wash=Math.max(0,t-p.start)*.001;
+    if(p.wash<3.4)return true;
+    p.wash=p.start=0;p.first=false;
+    dirty=true;
+ }
+ if(!prefersQuiet&&!p.timer){
+    // Sleeping cats don't need a render loop. Wake only for the next short grooming gesture.
+    p.timer=setTimeout(()=>{
+       p.timer=0;
+       if(!player.cat||overhead||viewing||document.hidden||mapDlg.open||helpDlg.open)return;
+       p.start=performance.now();p.side*=-1;change();
+    },p.first?4200:9200+Math.random()*6500);
+ }
+ if(Math.max(p.stride,p.bounce,p.reach)>.004)return true;
+ return false;
+}
+const pawVert=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in float kind;
+uniform vec3 angles;
+uniform vec4 frame;
+uniform float bend;
+out vec3 P,N;
+out float tuft;
+flat out float part;
+mat2 rot(float t){return mat2(cos(t),sin(t),-sin(t),cos(t));}
+void main(){
+ vec3 a=position,n=normal;
+ P=a;part=floor(kind);tuft=fract(kind);
+ float joint=smoothstep(-.61,-.11,a.y);
+ mat2 roll=rot(angles.y*smoothstep(-1.65,-.37,a.y));
+ a.xz=roll*a.xz;n.xz=roll*n.xz;
+ mat2 pitch=rot(angles.x*joint);
+ a.yz=pitch*(a.yz+vec2(.31,0.))-vec2(.31,0.);
+ n.yz=pitch*n.yz;
+ mat2 lean=rot(angles.z);
+ a.xy=lean*a.xy;n.xy=lean*n.xy;
+ float d=max(0.,-position.y-.19);
+ a.x+=bend*d*d;
+ n.y+=2.*bend*d*n.x;
+ N=n;
+ gl_Position=vec4(frame.xy+a.xy*frame.zw/(1.-.125*a.z),-.12*a.z,1.);
+}`;
+const pawFrag=`#version 300 es
+precision highp float;
+in vec3 P,N;
+in float tuft;
+flat in float part;
+uniform float light,hand;
+out vec4 result;
+float hash(vec2 p){
+ vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));a+=dot(a,a.yxz+33.33);
+ return fract((a.x+a.y)*a.z);
+}
+float fiber(vec2 p){
+ vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
+}
+void main(){
+ vec3 n=normalize(N);
+ float soft=clamp(.53+.48*dot(n,vec3(-.44,.54,.717)),.22,1.);
+ float rim=pow(1.-abs(n.z),2.);
+ vec3 color;
+ if(part>1.5){
+    bool tongue=part>2.5;
+    color=mix(vec3(.73,.243,.248),vec3(1.,.717,.697),soft);
+    if(tongue){
+       color=mix(vec3(.76,.23,.27),vec3(1.,.525,.539),soft);
+       color*=1.-.114*exp(-62.*abs(P.x))*(1.-smoothstep(.17,.47,P.y));
+    }
+    float spec=max(0.,dot(n,vec3(-.27,.36,.893)));
+    color+=.11*pow(spec,13.)+.21*smoothstep(.965,.994,spec);
+    color+=.027*(hash(floor(P.xy*200.))-.5);
+ }else{
+    // Two lengths of guard hair. Suppress subpixel variation on the moving phone canvas.
+    float y=P.y,x=P.x+P.z*.29+hand*.041;
+    vec2 dir=vec2(x+.019*sin(4.*y+x*8.)+.011*sin(10.*y+x*6.),y);
+    float f=fiber(dir*vec2(134.,17.))-.5;
+    float l=fiber(dir*vec2(45.,8.))-.5;
+    float grain=f*.061+l*.047;
+    float mark=cos(y*(13.+hand*.42)+x*1.8+1.3*sin(x*6.+y*2.8)+.53*l+hand*.65+f*.21);
+    float band=smoothstep(-.29,.84,mark+.38*sin(4.*x+y*5.));
+    vec3 coat=mix(vec3(1.,.718,.399),vec3(.83,.39,.132),band*.87);
+    coat=mix(coat,vec3(1.,.871,.675),smoothstep(.12,.44,-P.z-.5*hand*x)*.56);
+    float sock=smoothstep(-.37,-.11,y+.059*sin(7.*x+hand)+.11*l+.065*f);
+    color=mix(coat,vec3(1.,.945,.837),sock);
+    color*=.66+.34*soft;
+    color+=vec3(.115,.085,.047)*rim;
+    color*=1.+grain;
+    if(part>.5){
+       color*=.78+.22*smoothstep(-.045,.335,y+.23*abs(P.x));
+    }else{
+       // Shallow creases at the roots of the four toes.
+       float line=abs(sin(P.x*10.47));
+       float roots=smoothstep(.02,.27,y+.38*P.x*P.x);
+       color*=1.-.135*(1.-smoothstep(.0,.47,line))*roots;
+       if(P.z<-.04){
+          float pad=length((P.xy-vec2(0,-.139))*vec2(3.1,4.62));
+          color*=.80+.20*smoothstep(.82,1.21,pad);
+       }
+    }
+    color*=1.-.25*smoothstep(.5,2.48,-y);
+ }
+ float alpha=tuft>0.?.76*(1.-smoothstep(.14,1.,tuft)):1.;
+ result=vec4((color+.079*tuft)*light,alpha);
+}`;
+function makePaws(){
+ const vertices=[],indices=[],sh=pipeline(pawVert,pawFrag);
+ // Parametric surfaces share normals along the seams. Paw pads and toes have their own contours.
+ function mesh(m,n,part,point){
+    const start=vertices.length/7;
+    for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+       const t=j/m*TAU,y=i/n,a=point(t,y),b=point(t+.0008,y),c=point(t,y+.0002);
+       const [u,v,w]=b.map((x,k)=>x-a[k]),[r,s,h]=c.map((x,k)=>x-a[k]);
+       const normal=[w*s-v*h,u*h-w*r,v*r-u*s],l=Math.hypot(...normal)||1;
+       vertices.push(...a,...normal.map(x=>x/l),part);
+       if(i&&j){const k=start+i*(m+1)+j;indices.push(k-m-2,k-m-1,k,k-m-2,k,k-1)}
+    }
+ }
+ // A rounded wrist flows straight into the mitten. Fur is combed back towards the elbow.
+ const rings=[[-6,.64,.5,-.17],[-2.5,.57,.49,-.09],[-1.5,.51,.436,-.05],[-.89,.474,.414,-.022],[-.57,.455,.403,-.009],[-.34,.472,.41,-.002],[-.19,.512,.411,0],[-.045,.542,.378,0],[.106,.507,.31,-.012],[.194,.459,.255,-.017],[.311,.258,.151,0],[.33,.036,.034,0]];
+ function foreleg(t,f){
+    const v=f*(rings.length-1),i=clip(Math.floor(v),0,rings.length-2),s=v-i;
+    const [y,a,b,z]=rings[i].map((l,j)=>l+(rings[i+1][j]-l)*s);
+    return [a*Math.cos(t),y,z+b*Math.sin(t)];
+ }
+ mesh(44,55,0,foreleg);
+ const toes=[];
+ function oval(x,y,z,a,b,c,r,part,shape=false){
+    const cs=Math.cos(r),sn=Math.sin(r);
+    function point(t,f){
+       const v=(f-.5)*3.14,k=Math.cos(v),l=Math.sin(v);
+       const u=a*k*Math.cos(t);
+       let h=b*l;
+       if(shape){
+          const w=Math.abs(u)/a;
+          h+=l>0?l*(.029-.042*Math.exp(-40*w*w)-.122*w*w):l*(.009-.047*Math.exp(-58*(w-.41)**2)+.025*w);
+       }
+       return [x+cs*u-sn*h,y+cs*h+sn*u,z+c*k*Math.sin(t)];
+    }
+    if(part===1)toes.push(point);
+    mesh(shape?48:24,18,part,point);
+ }
+ for(const s of [-1,1]){
+    oval(s*.406,.152,.005,.186,.231,.245,-s*.30,1);
+    oval(s*.15,.234,.018,.19,.265,.278,-s*.13,1);
+    oval(s*.422,.197,-.203,.108,.123,.087,-s*.32,2);
+    oval(s*.158,.278,-.228,.121,.137,.086,-s*.135,2);
+ }
+ oval(0,-.137,-.373,.30,.198,.105,0,2,true);
+ oval(0,-.756,-.426,.123,.092,.046,0,2);
+ const count=indices.length;
+ // Tapered tufts extend the silhouette and turn with the toes. The fractional part encodes root to tip.
+ let seed=97857;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)>>>8)/16777216;
+ function tufts(shape,qty,toe){
+    for(let i=0;i<qty;i++){
+       const t=rand()*TAU,f=toe?.13+.85*rand():.12+.671*rand();
+       const [x,y,z]=shape(t,f),ny=toe?Math.sin((f-.5)*3.14):.065,flat=Math.sqrt(1-ny*ny);
+       const nx=flat*Math.cos(t),nz=flat*Math.sin(t);
+       if(z<0&&toe&&Math.abs(nz)>.72)continue;
+       if(!toe&&z<-.29&&Math.abs(x)<.33&&y>-.315)continue;
+       const l=(toe?.47:1)*(.045+.062*rand()),w=(toe?.68:1)*(.004+.020*rand());
+       const tx=l*(nx+.32*(rand()-.5)),ty=l*(ny-(toe?.45:.90)-rand()*.64),tz=l*(nz+.21*(rand()-.5));
+       const k=vertices.length/7;
+       for(const side of [-1,1]){
+          vertices.push(x+side*w*Math.sin(t),y,z-side*w*Math.cos(t),nx,ny,nz,toe+.014);
+       }
+       vertices.push(x+tx,y+ty,z+tz,nx,ny,nz,toe+.986);indices.push(k,k+1,k+2);
+    }
+ }
+ tufts(foreleg,7400,0);for(const toe of toes)tufts(toe,850,1);
+ const fur=indices.length-count;
+ oval(0,0,0,.223,.58,.164,0,3);
+ const tip=indices.length-count-fur;
+ if(vertices.length/7>65535)throw Error('Paw mesh too large');
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+ for(let i=0;i<3;i++){gl.vertexAttribPointer(i,i===2?1:3,gl.FLOAT,false,28,12*i);gl.enableVertexAttribArray(i)}
+ return {vao,sh,count,fur,tip};
+}
+function drawPaws(c){
+ const p=paws;
+ if(!p.mesh)p.mesh=makePaws();
+ const {vao,sh,count,fur,tip}=p.mesh,t=p.wash;
+ gl.useProgram(sh.p);gl.bindVertexArray(vao);
+ gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);
+ gl.clear(gl.DEPTH_BUFFER_BIT);
+ const w=canvasW,h=canvasH,k=Math.min(w*.137,h*.145);
+ const flat=clip((player.z-player.feet-.054)/.215,0,1);
+ gl.uniform1f(sh.u('light'),(.67+.305*flat)*(shelter(player)?.83:1));
+ const ramp=(a,b)=>{const f=clip((t-a)/(b-a),0,1);return f*f*(3-2*f)};
+ const lap=ramp(.04,.48)-ramp(1.29,1.76),sweep=ramp(1.36,1.99)-ramp(2.87,3.4);
+ const lick=(ramp(.49,.68)-ramp(.71,.89))+(ramp(.91,1.1)-ramp(1.15,1.34));
+ const wipe=sweep*Math.sin((t-1.92)*11.8);
+ for(const s of [-1,1]){
+    const arm=s===p.side,licking=arm?lap:0,rubbing=arm?sweep:0;
+    const stride=s*Math.sin(p.step)*p.stride;
+    const scale=k*(1+.34*licking+.91*rubbing+.036*stride+.105*p.reach);
+    const home=Math.min(.103*w,1.31*k);
+    const cheek=.5*w-Math.min(.19*w,1.24*k);
+    // Fold the elbow towards the cheek first. Only the short mitten enters the centre of the view.
+    const across=rubbing*(2-rubbing),lift=rubbing*rubbing;
+    const x=s*((home*(1-licking)+.135*k*licking)*(1-across)+across*(cheek+.34*k*wipe)+.08*k*p.reach);
+    const y=k*(.543-.129*c.sight[2]+stride*.19+p.reach*.408-.126*p.bounce+.20*licking-.071*lick)
+            +h*(.393*lift+.073*wipe*(arm?1:0));
+    const tilt=s*(.16+.05*stride+.415*licking+.93*across+.17*wipe*(arm?1:0));
+    gl.uniform4f(sh.u('frame'),x*2/w,y*2/h-1,scale*2/w,scale*2/h);
+    gl.uniform3f(sh.u('angles'),-.178-.132*stride+.225*p.reach+.25*rubbing,-s*(.09+.38*licking+2.85*rubbing),tilt);
+    gl.uniform1f(sh.u('bend'),s*(-.018+.054*rubbing));
+    gl.uniform1f(sh.u('hand'),s);
+    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
+    gl.enable(gl.BLEND);gl.depthMask(false);
+    gl.drawElements(gl.TRIANGLES,fur,gl.UNSIGNED_SHORT,count*2);
+    gl.disable(gl.BLEND);gl.depthMask(true);
+ }
+ if(lick>.01){
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.uniform4f(sh.u('frame'),-.053*p.side*k/w,-1+k/h*(1.84*lick-1.20),2*k/w,2.03*k/h);
+    gl.uniform3f(sh.u('angles'),0,0,-p.side*.09);
+    gl.uniform1f(sh.u('bend'),0);
+    gl.drawElements(gl.TRIANGLES,tip,gl.UNSIGNED_SHORT,(count+fur)*2);
+ }
+ gl.bindVertexArray(null);
 }
 
 // Cube order follows the Blender axes: +Y, +X, -Y, -X, +Z and -Z.
@@ -1164,7 +1663,7 @@ function showControls(){
  el('view').setAttribute('aria-pressed',String(viewing));
  el('view').setAttribute('aria-label',el('viewText').textContent);
  el('view').title=el('viewText').textContent+'（P）';
- el('hop').hidden=el('stick').hidden=viewing||overhead;
+ el('hop').hidden=el('stick').hidden=viewing||overhead;catControls();
  surface.setAttribute('aria-label',viewing?'房间全景，拖动环顾，点击户型图切换房间':'室内三维漫游，拖动环顾，点地面行走');
 }
 function installView(img){
@@ -1259,7 +1758,7 @@ function viewAt(i,keepAngle=false,previous=null){
  if(overhead)leaveOverview();
  unlock();clearInput();cancelTour();
  const {yaw,pitch}=player;
- setPose(i);
+ setPose(i,true);
  if(keepAngle)Object.assign(player,{yaw,pitch});
  viewZoom=1;viewing=true;
  if(i!==viewSlot||(!walkOK&&!viewPixels))installView(rooms[i]);
@@ -1271,6 +1770,7 @@ function walkView(){
  clearInput();cancelTour();
  viewing=false;viewZoom=1;viewSlot=-1;viewPixels=null;
  if(returnPose){Object.assign(player,returnPose);returnPose=null}
+ else if(player.cat){player.z=catEye(player);player.pitch=.055}
  if(viewTexture){gl.deleteTexture(viewTexture);viewTexture=null}
  showControls();renderScene(camera());updateHUD();intro();change();
 }
@@ -1279,7 +1779,7 @@ function toggleView(){
  if(viewing){walkView();return}
  const room=roomAt(player.x,player.y),q=spots[room];
  const away=!overhead&&Math.hypot(q[3]-player.x,q[4]-player.y)>=.16;
- const previous=away?{...player}:null;
+ const previous=away||player.cat?{...player}:null;
  viewAt(room,!overhead&&!away,previous);
 }
 el('view').onclick=toggleView;
@@ -1629,7 +2129,7 @@ function screenArt(g){
 }
 
 const prefersQuiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const player={x:0,y:0,z:1.61,yaw:0,pitch:0},orbit={yaw:.594,pitch:-.746,zoom:1,focus:null};
+const player={cat:false,x:0,y:0,z:1.61,yaw:0,pitch:0},orbit={yaw:.594,pitch:-.746,zoom:1,focus:null};
 const keys=new Set(),joystick=[0,0],pointers=new Map();
 const mapDlg=el('mapDialog'),helpDlg=el('helpDialog');
 let overhead=false,low=false,goByFoot=false,auto=null,guideTarget=null;
@@ -1643,10 +2143,10 @@ function note(s,ms=2250){
 }
 function intro(){
  const h=el('hint');clearTimeout(hintTimer);
- const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):(mobileUI()?['摇杆移动','拖动环顾','靠近家具点跳跃']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
+ const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):player.cat?['抬头跳高处','向前钻桌底','点家具跳上去']:(mobileUI()?['摇杆移动','拖动环顾','靠近家具点跳跃']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
  h.innerHTML=items.map(x=>'<span>'+x+'</span>').join('<em></em>');
  h.classList.remove('fade');
- hintTimer=setTimeout(()=>h.classList.add('fade'),7800);
+ hintTimer=setTimeout(()=>h.classList.add('fade'),player.cat&&!overhead&&!viewing?3550:7800);
 }
 function quiet(){el('hint').classList.add('fade')}
 function change(){dirty=true;if(ready&&!requested)requested=requestAnimationFrame(frame)}
@@ -1657,11 +2157,13 @@ function showPlace(i){
  if(viewing){viewAt(i);return}
  leaveOverview();setPose(i);
 }
-function setPose(i){
+function setPose(i,photo=false){
  cancelTour();
  const [name,,,x,y,f,g,t]=spots[i];
  player.x=x;player.y=y;player.z=floorAt(x,y)+(low?1.11:1.61);player.yaw=Math.atan2(f,g);player.pitch=t;
- stand(player);el('hop').classList.remove('air');el('notice').hidden=true;
+ stand(player);
+ if(player.cat&&!photo){player.z=catEye(player);player.pitch=.055}
+ el('hop').classList.remove('air');el('notice').hidden=true;
  walked=0;bob=0;guideTarget=null;viewZoom=1;
  change();
 }
@@ -1670,9 +2172,9 @@ function cancelTour(){
 }
 function goTo(x,y,room=-1){
  cancelTour();
- const path=player.air?[[x,y]]:walkRoute(player,[x,y]);
+ const path=player.air?[[x,y]]:(player.cat?catWalk:walkRoute)(player,[x,y]);
  if(!path){note('这里无法落脚，请点开阔的地面');return}
- if(path.launch)launch(player,path.launch);
+ if(path.launch)jumpStart(path.launch);
  el('notice').hidden=true;
  viewZoom=1;auto={path,room,aiming:true,time:0,waiting:!!player.air};
  el('dest').textContent=room>=0?'前往'+spots[room][0]:'步行中';
@@ -1689,15 +2191,65 @@ function direction(){
  const ahead=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')+joystick[1];
  return [side,ahead];
 }
-function hop(){
- if(!ready||!walkOK||viewing||overhead||player.air)return;
+function catControls(){
+ const active=player.cat&&!viewing&&!overhead;
+ document.body.classList.toggle('cat',!!active);
+ const btn=el('cat');
+ btn.hidden=!walkOK||viewing||overhead;btn.setAttribute('aria-pressed',String(!!player.cat));
+ btn.title=active?'切回人类视角（K）':'切换猫咪模式（K）';
+ el('perch').textContent='';
+ restPaws(active);
+}
+function toggleCat(){
+ if(!ready||!walkOK||viewing||overhead)return;
+ const p=player;
+ if(p.air){note('落地后就能切换视角',950);return}
+ cancelTour();clearInput();quiet();viewZoom=1;bob=walked=0;el('notice').hidden=true;
+ const room=roomAt(p.x,p.y);
+ p.cat=!p.cat;
+ if(p.cat){
+    if(p.on)p.on=PLAN.cat.tops.find(b=>inside(p.x,p.y,b)&&Math.abs(b[4]-p.feet)<.1&&catFree(p.x,p.y,b[4]))||null;
+    if(p.on)p.feet=p.on[4];
+    else if(catGround(p.x,p.y))stand(p);
+    else setPose(room);
+    p.pitch=p.on?-.32:.055;
+    p.z=catEye(p);
+ }else{
+    if(p.on)p.on=tops.find(b=>inside(p.x,p.y,b)&&Math.abs(b[4]-p.feet)<.1&&allowed(p.x,p.y,radius,b[4]))||null;
+    if(p.on)p.feet=p.on[4];
+    else if(allowed(p.x,p.y))stand(p);
+    else setPose(room);
+    p.pitch=-.17;p.z=eyeHeight(p,low);
+ }
+ catControls();updateHUD();intro();change();
+}
+el('cat').onclick=toggleCat;
+function jumpVector(){
  const [side,ahead]=direction(),c=Math.cos(player.yaw),s=Math.sin(player.yaw);
- takeOff(player,side*c+ahead*s,ahead*c-side*s);
+ return [side*c+ahead*s,ahead*c-side*s];
+}
+function jumpStart(j){
+ if(player.cat){player.air=j;player.on=null}
+ else launch(player,j);
+}
+function hop(hit=null){
+ const p=player;
+ if(!ready||!walkOK||viewing||overhead||p.air)return;
+ const [vx,vy]=jumpVector();
+ if(p.cat){
+    let j=catJump(p,vx,vy,hit);
+    if(!j&&hit){note('离近一点，或换个方向试试',1300);return}
+    const l=Math.hypot(vx,vy),dx=l?vx/l:Math.sin(p.yaw),dy=l?vy/l:Math.cos(p.yaw);
+    if(!j)j=catExit(p,dx,dy)||catArc(p,p.x,p.y,p.on);
+    if(!j||j.peak-p.feet<.06&&j.h===p.feet){note('这里太矮，先钻出去吧',1200);return}
+    jumpStart(j);
+ }else takeOff(p,vx,vy);
  cancelTour();viewZoom=1;el('notice').hidden=true;activity();
 }
 function advance(dt){
  let distance=0,turn=false;
- const p=player,wasAir=!!p.air,wasOn=p.on,down=k=>+keys.has(k);
+ const p=player,wasAir=p.air,wasOn=p.on,down=k=>+keys.has(k);
+ const move=p.cat?catMove:moveBody,under=p.cat&&shelter(p);
  const [side,ahead]=direction();
  const spin=down('ArrowRight')-down('ArrowLeft'),tilt=down('PageUp')-down('PageDown');
  if(viewing){
@@ -1706,7 +2258,7 @@ function advance(dt){
     }
     return false;
  }
- const speed=down('ShiftLeft')||down('ShiftRight')?2.28:low?.85:1.36;
+ const speed=down('ShiftLeft')||down('ShiftRight')?(p.cat?2.95:2.28):p.cat?1.42:low?.85:1.36;
  if(overhead){
     if(side||spin||ahead||tilt){
       orbit.yaw+=(side+spin)*dt*1.28;orbit.pitch=clip(orbit.pitch-(ahead+tilt)*dt*.74,-1.54,-.34);
@@ -1716,27 +2268,28 @@ function advance(dt){
  }
  if(side||ahead||spin||tilt||p.air&&(!auto||auto.waiting)){
     if(side||ahead||spin||tilt)cancelTour();
+    if(p.cat&&p.air&&(spin||tilt))p.air.turned=true;
     if(side||ahead)viewZoom=1;
     p.yaw+=spin*dt*1.92/viewZoom;p.pitch=clip(p.pitch+tilt*dt*1.29/viewZoom,-1.36,1.29);turn=!!(spin||tilt);
     const dist=speed*dt/Math.max(1,Math.hypot(side,ahead));
     const c=Math.cos(p.yaw),s=Math.sin(p.yaw);
     let x=p.x,y=p.y;
-    moveBody(p,(side*c+ahead*s)*dist,(ahead*c-side*s)*dist,dt);
+    move(p,(side*c+ahead*s)*dist,(ahead*c-side*s)*dist,dt);
     distance=Math.hypot(p.x-x,p.y-y);
     if(!p.air&&auto?.waiting){
        if(auto.path.launch)auto.waiting=false;
        else goTo(...auto.path[0],auto.room);
     }
  }else if(auto){
-    let [x,y]=auto.path[0],dx=x-p.x,dy=y-p.y,l=Math.hypot(dx,dy),rate=Math.min(l,dt*(low?1.04:1.47));
+    let [x,y]=auto.path[0],dx=x-p.x,dy=y-p.y,l=Math.hypot(dx,dy),rate=Math.min(l,dt*(!p.cat&&low?1.04:1.47));
     if(l>.0001){
        let a=p.x,b=p.y;
-       moveBody(p,dx/l*rate,dy/l*rate,dt);
+       move(p,dx/l*rate,dy/l*rate,dt);
        distance=Math.hypot(p.x-a,p.y-b);
        if(auto.aiming){
           const ease=1-Math.exp(-6.3*dt);
           p.yaw=mixAngle(p.yaw,Math.atan2(dx,dy),ease);
-          if(auto.room>=0)p.pitch+=(-.135-p.pitch)*ease;
+          if(auto.room>=0)p.pitch+=((p.cat?.035:-.135)-p.pitch)*ease;
        }
     }
     auto.time=distance<.00005?auto.time+dt:0;
@@ -1744,23 +2297,41 @@ function advance(dt){
        p.x=x;p.y=y;auto.path.shift();
        if(!auto.path.length){
           const {room,aiming}=auto;cancelTour();
-          if(room>=0&&aiming){const q=spots[room];guideTarget=[Math.atan2(q[5],q[6]),q[7]]}
+          if(room>=0&&aiming){const q=spots[room];guideTarget=[Math.atan2(q[5],q[6]),p.cat?.055:q[7]]}
        }
     }else if(auto.time>.65){cancelTour();note('已停在可通行的位置')}
  }else if(guideTarget){
     const ease=1-Math.exp(-6.4*dt),[yaw,pitch]=guideTarget;
-    p.yaw=mixAngle(p.yaw,yaw,ease);p.pitch+=(pitch-p.pitch)*ease;turn=true;
+    if(guideTarget.turn){
+       const start=guideTarget.turn,t=Math.min(1,start[2]+=dt/.68),k=t*t*(3-2*t);
+       p.yaw=mixAngle(start[0],yaw,k);p.pitch=start[1]+(pitch-start[1])*k;
+    }else{p.yaw=mixAngle(p.yaw,yaw,ease);p.pitch+=(pitch-p.pitch)*ease}
+    turn=true;
     if(Math.abs(Math.sin((p.yaw-yaw)*.5))<.0009&&Math.abs(p.pitch-pitch)<.001)guideTarget=null;
  }
  const old=p.z,oldBob=bob;
  walked+=distance;
  if(!p.air&&!p.on)p.feet=floorAt(p.x,p.y);
- if(wasAir&&p.on&&!auto)note('跳上了'+p.on[5],1150);
+ if(wasAir&&!p.air&&p.cat&&!auto&&!side&&!ahead&&!spin&&!tilt&&!wasAir.turned){
+    let yaw=p.yaw;
+    if(p.on&&p.feet>1.35&&!prefersQuiet){
+       const home=spots[roomAt(p.x,p.y)];
+       if(Math.hypot(wasAir.dx,wasAir.dy)>.01)yaw=Math.atan2(home[3]-p.x,home[4]-p.y);
+    }
+    guideTarget=[yaw,p.on?(p.feet>1.35?-.435:-.34):.05];
+    if(yaw!==p.yaw)guideTarget.turn=[p.yaw,p.pitch,0];
+ }
+ if(wasAir&&p.on&&!auto)note((wasAir.drop?'落在了':'跳上了')+p.on[5],1150);
  else if(wasOn&&!p.on)el('notice').hidden=true;
- p.z=eyeHeight(p,low,dt);
- const target=distance>0&&!p.air&&!prefersQuiet?.011*Math.sin(walked*10.2):0;
+ if(p.cat){
+    const now=shelter(p);
+    if(now&&now!==under&&!auto)note('钻进了'+now,1000);
+    pawStride(distance,dt,wasAir);
+ }
+ p.z=p.cat?catEye(p,dt):eyeHeight(p,low,dt);
+ const target=distance>0&&!p.air&&!prefersQuiet?(p.cat?.004*Math.sin(walked*17):.011*Math.sin(walked*10.2)):0;
  bob+=(target-bob)*Math.min(1,dt*15);if(Math.abs(bob)<.0002&&!distance)bob=0;
- return wasAir||!!p.air||turn||distance>0||old!==p.z||oldBob!==bob;
+ return !!wasAir||!!p.air||turn||distance>0||old!==p.z||oldBob!==bob;
 }
 function camera(){
  const aspect=surface.clientWidth/surface.clientHeight;
@@ -1920,6 +2491,7 @@ function frame(t){
  if(!ready||document.hidden||mapDlg.open||helpDlg.open)return;
  const ms=last?t-last:16.67;last=t;
  const changed=advance(Math.min(.092,Math.max(.001,ms*.001)));
+ const grooming=player.cat&&!viewing&&!overhead&&animatePaws(t,changed||moving||auto);
  const live=changed||moving,spinning=moveFans(t),watching=updateFilm(t,dirty||changed);
  if((live||spinning)&&ms>54&&ms<1200)slowCount++;else if(ms<31)slowCount=Math.max(0,slowCount-1);
  if(!autoLow&&slowCount>=4){autoLow=true;slowCount=0}
@@ -1931,13 +2503,15 @@ function frame(t){
  const reduce=live&&(autoLow||slowMode||touch)||spinning&&autoLow;
  const newScale=slowMode ? .71 : reduce ? (autoLow||smallGPU ? .68 : .81) : 1;
  if(newScale!==scale){scale=newScale;needsResize=true}
- if(changed||dirty||needsResize||needFull&&!live){
+ // Limit quiet grooming to 30 fps without lowering scene resolution or allocating another phone framebuffer.
+ if(changed||dirty||grooming&&t-paws.painted>=31||needsResize||needFull&&!live){
+    if(grooming)paws.painted=t;
     const c=camera();
     renderScene(c,reduce||slowMode);
-    updateHUD();
+    if(changed||dirty||!grooming)updateHUD();
     dirty=false;needFull=live;
  }
- if(changed||spinning||watching||keys.size||auto||guideTarget||needFull||joystick[0]||joystick[1])requested=requestAnimationFrame(frame);
+ if(grooming||changed||spinning||watching||keys.size||auto||guideTarget||needFull||joystick[0]||joystick[1])requested=requestAnimationFrame(frame);
  else last=0;
 }
 function setOverview(on){
@@ -1946,7 +2520,7 @@ function setOverview(on){
  cancelTour();clearInput();quiet();el('notice').hidden=true;
  overhead=on;viewZoom=1;
  el('bird').setAttribute('aria-pressed',String(on));el('birdText').textContent=on?'进入室内':'立体俯视';
- el('hop').hidden=el('stick').hidden=on;el('mini').hidden=on;
+ el('hop').hidden=el('stick').hidden=on;el('mini').hidden=on;catControls();
  if(on){unlock();orbit.zoom=1;orbit.focus=null;orbit.yaw=.594;orbit.pitch=-.746}
  renderScene(camera());updateHUD();intro();change();
 }
@@ -1984,7 +2558,7 @@ function zoomView(r,x=innerWidth/2,y=innerHeight/2,dx=0,dy=0){
     player.yaw+=Math.atan2(u,f)-Math.atan2(a,forward);
     player.pitch=clip(p,viewing?-1.51:-1.36,viewing?1.51:1.29);
  }
- if(auto)cancelTour();guideTarget=null;viewZoom=next;activity();
+ if(auto)cancelTour();if(player.cat&&player.air)player.air.turned=true;guideTarget=null;viewZoom=next;activity();
 }
 el('lens').onclick=()=>{if(overhead){orbit.zoom=1;orbit.focus=null}else viewZoom=1;change();surface.focus({preventScroll:true})};
 function leaveOverview(){if(overhead)setOverview(false)}
@@ -1992,7 +2566,7 @@ function lookAround(dx,dy,touchDrag){
  if(overhead){
     orbit.yaw-=dx*.0065;orbit.pitch=clip(orbit.pitch-dy*.0042,-1.545,-.32);
  }else{
-    guideTarget=null;if(auto)auto.aiming=false;
+    guideTarget=null;if(player.cat&&player.air)player.air.turned=true;if(auto)auto.aiming=false;
     const speed=(touchDrag?2.04/Math.min(565,innerWidth):.0043)/viewZoom;
     player.yaw-=dx*speed;player.pitch=clip(player.pitch+dy*speed*.91,-1.36,1.29);
  }
@@ -2008,12 +2582,13 @@ function clickFloor(x,y){
  const xy=project(x,y);quiet();
  if(xy?.screen!==undefined){toggleScreen(xy.screen);return}
  if(xy?.fan!==undefined){toggleFan(xy.fan);return}
+ if(xy?.face){hop(xy.face);return}
  if(!xy||floorIndex(...xy)<0){note(overhead?'点房间内的地面进入':'请点地面行走，或打开户型图');return}
  if(overhead){
     const r=roomAt(...xy);
     if(!allowed(...xy)){showPlace(r);return}
     const yaw=orbit.yaw;
-    leaveOverview();player.x=xy[0];player.y=xy[1];stand(player);player.z=player.feet+(low?1.11:1.61);player.yaw=yaw;player.pitch=-.17;change();
+    leaveOverview();player.x=xy[0];player.y=xy[1];stand(player);player.z=player.cat?catEye(player):player.feet+(low?1.11:1.61);player.yaw=yaw;player.pitch=player.cat?.05:-.17;change();
  }else goTo(...xy);
 }
 function mapXY(x,y){return [(.5+(x-4.64)/13.67),.5-(y-1.035)/13.67]}
@@ -2057,6 +2632,11 @@ function updateHUD(){
     if(el('factor').textContent!==factor)el('factor').textContent=factor;
  }
  el('hop').classList.toggle('air',!!player.air);
+ if(player.cat&&!overhead&&!viewing){
+    const jump=player.air||auto?null:catJump(player,...jumpVector());
+    const target=jump?(jump.top?.[5]||'地面'):'';
+    if(el('perch').textContent!==target)el('perch').textContent=target;
+ }
  if(!overhead&&!el('hud').hidden)drawPlan(false);
 }
 function clearInput(){
@@ -2094,12 +2674,13 @@ function helpOpen(){
  ]:viewing?[['环顾房间','拖动画面'],['放大与缩小',mobileUI()?'双指捏合':'滚动鼠标滚轮'],['切换房间','点击户型图'],['当前模式',walkOK?'全景 · 点自由走动可漫游':'全景 · 固定站位']]:mobileUI()?[['前后左右移动','拖动左下角摇杆'],['环顾与抬头低头','在画面上滑动'],['步行到指定位置','轻点空地'],['选择房间','点右下角户型图'],['放大细看','双指缩放，点倍数还原']]:[['前进、后退、横移','W A S D'],['环顾与抬头低头','按住鼠标拖动'],['转向或前后走','← → ↑ ↓'],['步行到指定位置','点击空地'],['放大细看','滚轮缩放，点倍数还原'],['快走 / 降低视线','Shift C'],['户型图 / 立体俯视','M T'],['全屏 / 隐藏界面','F H'],['停止 / 退出跟随','Esc']];
  if(!viewing&&!overhead){
     rows.splice(1,0,['跳上家具',mobileUI()?'靠近并朝向家具，点跳跃':'靠近并朝向家具，按空格']);
+    rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['猫咪跳高或跳下','抬头找高处，低头跳下'],['钻进桌底、床底','靠近时自动伏低']);
     rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
  }
  if(!overhead)rows.push(['电视和电脑',mobileUI()?'轻点屏幕开关':'点击屏幕或对准后按 V']);
  el('tips').innerHTML=rows.map(([a,b])=>'<div>'+a+'<b>'+(/^[A-Za-z←→↑↓ ]+$/.test(b)?b.split(' ').map(v=>'<kbd>'+v+'</kbd>').join(' '):b)+'</b></div>').join('');
  el('look').hidden=touch||overhead||!surface.requestPointerLock;
- el('low').hidden=viewing||overhead;
+ el('low').hidden=viewing||overhead||player.cat;
  el('simple').hidden=viewing;
  helpDlg.showModal();
 }
@@ -2115,7 +2696,7 @@ for(const d of [helpDlg,mapDlg]){
 }
 el('help').onclick=helpOpen;
 el('reset').onclick=()=>{helpDlg.close();showPlace(0)};
-function lower(){if(viewing)return;leaveOverview();low=!low;el('low').textContent=low?'站起来':'降低视线';change()}
+function lower(){if(viewing||player.cat)return;leaveOverview();low=!low;el('low').textContent=low?'站起来':'降低视线';change()}
 el('low').onclick=()=>{helpDlg.close();lower()};
 el('simple').onclick=()=>{
  slowMode=!slowMode;el('simple').textContent=slowMode?'切换到细致画质':'切换到流畅画质';
@@ -2139,6 +2720,7 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>note('无法锁定鼠标，可以按住拖动环顾'));
 document.addEventListener('mousemove',e=>{
  if(document.pointerLockElement!==surface)return;
+ if(player.cat&&player.air)player.air.turned=true;
  player.yaw+=e.movementX*.0024/viewZoom;player.pitch=clip(player.pitch-e.movementY*.0023/viewZoom,-1.36,1.29);guideTarget=null;
  if(auto)auto.aiming=false;activity();
 });
@@ -2176,6 +2758,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.repeat)return;
  if(k==='Escape'){viewZoom=1;cancelTour();hud(true);if(overhead)leaveOverview();unlock();change()}
+ else if(k==='KeyK')toggleCat();
  else if(k==='KeyV'&&!overhead){
     const i=screenHit(innerWidth/2,innerHeight/2);
     if(i!==undefined)toggleScreen(i);
@@ -2302,7 +2885,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/1bab9c2dc115042379f126003d821e66a45be79e/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='1bab9c2dc115042379f126003d821e66a45be79e';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/521c808a2bae2cbd99b37d2f07707ab3ce05ab77/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='521c808a2bae2cbd99b37d2f07707ab3ce05ab77';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -2521,7 +3104,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["8c2ec09adb7f6e329b34e6bf",326905,19335744],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["3bfbbd49787a9e70f3986619",341269,19350108],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -2587,7 +3170,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("TbbQ6DMLOT5hJpl/JUuWWJcbXDtBRfMXyYNqDHdYGie+ASNHoeEW3NqefLdS/0oQ5idRJyj0j4iwxlSfKFpt4s97VwhxsJb7977JiyrdRoPcdIlS0wEvD007Ho/iO9OHomhsixUJEJl3dzZDrcnvmJkWY9liSSV4GM7h+FRQEvF3VT0x0Z/4e+CPaA7URKYJfYadfancN/OaZZGXqawWJhluXuTE3C+EYWo/ZccWhwu6sjr3Lp9/0yuPvqdXdGAdyGVGLLeXcvRWS20Glqv4vfwOgsOiROGUTcWfAhCf4Jso+SJOWfDJzvkY3R51+LUrn+6KqAtiAYNFvQmi2bsx4MDSH1qGwypw8nlEE3adZDVw/8633A5OvooRi6HGFsgP/oILk/DDeaKS7HmAaYrJq+fvQ8nfBXC4apoGKhs198jKj8G+0JwdDybHAz3VDnGjnXdfc7B2TmxVjJMwlyWzVC0oZMExY1LcvpvRcC9j4cssdfkld6rvG1zz7Oof7uivtUtEWKjOzAXV4UaoXoprR3hcqlj1mXjdgGjSQCJb0mQ0EXqmXHMBAZDd9loKJcvlnukcT6PK5bB/orKxgjfGNuMw946CJ9ZCcBcoX9BahGPFID+iV/IwpIhuZDK5Fw=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("KjbPpepd02a4sDQMma87nWl8K8Dj530gidXIX7JO8lEFuWga16CQeGp4/GEgdDHt1c15k+i+Vc8H/b9zxNiVJ69ayZXrUvstNxpKsCbVTMfnu/gfWni7QBgyaJwzv2h5X7fktqpKoTf7RLXeFUGj4UJ1gK1n7AUcmyjJPU4fovqOtAqMU1TlP92mVVGTInZUOGT507sR6UfH+mPw1Ne6X8kZNBntYUNPo92Yt9U9B4Lj97Y1RwwaU36+YovF9yas9C+W6UzahG+HZpgSNulKy9NxQwJAMTiM8ILAuArO79zhfTvB7XrD0U9xEWyTz0PIsQ1agB8avMnXY7ZWDlJz5NZq9KB9e8dN/Bq1WzdGOSpm6UAKZK8lo2dDoE9vJo6RHThS5f+PGuGFnRNXf59myUAmH7PDa6qkN1dwcAjgllbvWhQZ3kODrivI/reG/AXi7bjRffaZhZIdzlfk8UzjGf383Xj9w0ERdhl9WrsE6mfDF0HPDAauuLKItNsAU/n1G0BvjGjS9/cODqDf+QQcdGrIZ3K1yGVrnDiIV2QXCGJuLf8jle678Gfo8L4TUHriCqq78XB/29q88zxOGMyvcHAhNmuLmPVPICW61SdbRoTiXFnSThDlyCnKwezypg=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
