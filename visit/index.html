@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-QHOrrqhx9hc2nCSIDtRfrQ3wLbSrdD3xjIIJKMvIEEQ='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/0a2523fea588440380131347ca045de5a4cd85e1/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-FKHLjjCPGwA8c1B7pgH8yJQULCIn1Px88m3ujd4FdxA='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/7557cb609af0b917056e4274f39c1bfb504a6516/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -1716,7 +1716,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/0a2523fea588440380131347ca045de5a4cd85e1/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='0a2523fea588440380131347ca045de5a4cd85e1';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/7557cb609af0b917056e4274f39c1bfb504a6516/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='7557cb609af0b917056e4274f39c1bfb504a6516';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -1935,7 +1935,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["b6c73cb0dfb2a6fad3911c7b",283246,18788504],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["e7ff00b403347e7b3b96f278",283245,18805060],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -2001,7 +2001,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("/iWxssyiaEKvKsXuVm9+5xcBTIxqvnfXxHzwijVSrzrAWBXeZuLTOsveaVupuD8BMwDZc7XQ/Pjqy/HiisxymOTPmHiytNhzty0NToiFsmwJ//ftuiQ9+uwaXOvn1KtC9K2ZmFzM+ZvkhFB//bHzWrl/KyQx1MyOOVfmh/6jpapzr9TrlBSu1KK6Obj4xvR/J0ZUtLOMxYv0m8+M5E9nhkLdHRt7bbA7g117HkiZSBw+JgQwVXRx4ZtoGTGI9o7q4jXl8ng47u1uKHeDLThmgRRQzSdAxpsHdEGXraLvyEMU9QLSxa7Ehxn5tNNfX6jX/6GvI1FJJjO81pX+8iCTTlLNbl9OvjPe645Al9tCNTmpTyDDzentvbJPwXzvzhWHNfBCEZIoj8ZuE+ZxthKy/xOxAvqhaj/8fEtGrSGr/ELlejU4QGW9Y5DL0ABmNEajbzETr5/5MuF6BGkAgOXscArEjJJYrXrgYngqKADYVcoqMbsLX/9wDlHMlh0lN9G86xBrLeuQaGudazIGdeuPQ+ly9OEfmqdMFGFVH2Wh8BVNF2bC2VtGv2Ki6bO3b/il//8="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("/rAp6lJDhyz8s5FrWy2WKRHH59rQt7idcjUDleIksQLgYlHJMiib1XTGk93qVJreIz3vMcv6v4afvp1FlAATvaLX0r+rL5hOUnTvvf5KjN+emG2voJmb3HfXsucvCX0bjWeIPoCWfUrGFfm/NFi7rYHTkdDKH6yVw0O1L50nthajUvyf54Rgscjo5h+SwrGxX05yINeILUFalvxpA6M4F/ksLz0kaKHhoOB5gISb+uxAEScP+CvuXmz57G9n3/UaiAS4unuPH3zSdWH66iffWb6kU24fprCqZpR6+Co74QaYgIC5Wq5JrPAf9UGrcpI+JF976WTSBmUrnqNnB8rovcwmgfC2S7wfim9R3wk8j/P+ahgtQlajNjl9F1xk+Jln4vOtMphTtuFXi/4tcOXWWr1BVY9JF4Kg3qjRXZv+0TDPxdtjxwkV0NhCl6DNL1fRzx/mJciG72XUaT/aa/NScbS/4kGDNTQfTD9wLA1e/22hpQVaQGHlH8lG8SKnNX7xwFmFNeWyCSwYxSple4vfkRzUt5qogMGySVO54A8gUuaCiRzAYGgUOkiiIRSefIl0+vU="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
