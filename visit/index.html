@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-R7RqW6enb9JC7MgL4QG28RKRIcNt4HmoIyD1NfOhyq4='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/521c808a2bae2cbd99b37d2f07707ab3ce05ab77/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-/8IQIWZgM6GzTlPTuzDWIjN2z1KS0ZdBpOhHXnlbTdY='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/16e27c903aa1731bbfc070a0ff661d1ff3727fce/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -183,6 +183,8 @@ body.online #message{font-size:15px}
 #cat svg{color:var(--accent);width:22px;height:22px}
 #cat[aria-pressed=true],.cat #hop{background:#ffe0a9;color:#24362e;box-shadow:inset 0 0 0 1px #fff6,0 3px 15px #0003}
 #cat[aria-pressed=true] svg,.cat #hop svg{color:inherit}
+#chase{gap:6px}
+#chase svg{width:20px;color:var(--accent)}
 #perch{position:absolute;bottom:calc(100% + 8px);padding:5px 11px;border-radius:20px;font-size:12px;color:#fff5e1;background:#21342ef0;pointer-events:auto;letter-spacing:.03em}
 #perch:empty{display:none}
 .cat #hint,.cat #autopilot,.cat #notice{bottom:auto;top:calc(var(--top) + 56px)}
@@ -192,8 +194,9 @@ body.online #message{font-size:15px}
  .cat #minimap{width:96px}
  .cat #hop{right:var(--right)}
 }
-@media(max-width:850px){
+@media(max-width:950px){
  #cat{position:absolute;left:0;top:calc(100% + 9px);font-size:13px;padding:0 12px;gap:5px}
+ #chase{position:absolute;top:calc(100% + 9px);left:111px;font-size:13px;padding:0 12px}
  #cat:not([hidden])~#lens{top:calc(100% + 60px)}
 }
 @media(pointer:coarse),(max-width:700px){
@@ -203,7 +206,7 @@ body.online #message{font-size:15px}
  .cat #minimap{width:68px}
  .cat #mini span{font-size:10px}
 }
-@media(max-width:850px){
+@media(max-width:950px){
  .cat #hint,.cat #notice,.cat #autopilot{top:auto;bottom:calc(var(--bottom) + 149px);font-size:12px}
  .cat #notice{bottom:calc(var(--bottom) + 204px)}
 }
@@ -215,6 +218,18 @@ body.online #message{font-size:15px}
  .cat #hop{height:62px;width:62px;bottom:calc(var(--bottom) + 16px)}
  .cat #hop kbd{display:none}
 }
+@media(max-width:360px){#chase{padding:0 9px}#chase svg{display:none}}
+@media(max-height:540px) and (max-width:950px){
+ .cat #hint,.cat #notice,.cat #autopilot{top:calc(var(--top) + 99px)}
+}
+@media(max-height:370px){
+ .cat #hint{display:none}
+ .cat #notice,.cat #autopilot{padding:6px 12px}
+}
+body.chase #hint,body.chase #notice,body.chase #autopilot{bottom:auto;top:calc(var(--top) + 106px)}
+@media(min-width:951px){body.chase #hint,body.chase #notice,body.chase #autopilot{top:calc(var(--top) + 58px)}}
+@media(max-width:460px){body.chase #hint,body.chase #notice,body.chase #autopilot{top:calc(var(--top) + 154px)}}
+body.chase #hint.fade{visibility:hidden}
 </style>
 </head>
 <body class="online">
@@ -224,6 +239,7 @@ body.online #message{font-size:15px}
 <div id="hud" hidden>
  <div id="placebar" class="bar">
   <button id="cat" class="glass" title="切换猫咪模式（K）" aria-pressed="false" aria-keyshortcuts="K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.1 3.1 3.6q.04-.8.82-.4L9 6.6q3-.9 6 0l5.1-3.4q.8-.4.8.4l-.32 7.5C24.5 23.4-.5 23.4 3.4 11.1Z"/><path d="M8 12v.65m8-.65v.65M11 15h2l-1 .9Z"/></svg>猫咪模式</button>
+  <button id="chase" class="glass" title="切换猫咪视角（Q）" aria-keyshortcuts="Q" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7H7l1.8-3h6.4L17 7h3.5A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-10A1.5 1.5 0 0 1 3.5 7Z"/><circle cx="12" cy="13" r="3.7"/></svg><span id="chaseText">第三人称</span></button>
   <button id="lens" class="glass" aria-label="恢复正常视野" title="恢复正常视野" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 7"/></svg><span id="factor"></span></button>
   <button id="where" class="glass" title="选择房间" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 10.5 12 3l10 7.5M5 9v11h5v-7h4v7h5V9"/></svg><span id="room">客厅</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
  </div>
@@ -875,6 +891,7 @@ function draw(c,target,mirrorID,hasFloor,panelMask=0){
     gl.drawElements(gl.TRIANGLES,b[3],gl.UNSIGNED_INT,b[2]*4);
  }
  gl.depthMask(true);gl.disable(gl.BLEND);
+ if(!picking&&!c.ortho&&chasing()&&kitten.arm>.26)drawKitten(c);
  if(reflection){
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);bindTex(target.slot,target.tex);gl.generateMipmap(gl.TEXTURE_2D);
  }
@@ -898,6 +915,7 @@ function project(x,y){
 }
 function renderScene(c,reduced=false){
  if(needsResize)resize();
+ if(chasing())poseKitten();
  const ref=reflectionOn&&!c.ortho&&!reduced;
  const showFloor=ref&&c.sight[2]<.36;
  if(showFloor){
@@ -926,7 +944,7 @@ function renderScene(c,reduced=false){
     panelMask|=1<<i;
  }
  draw(c,null,m?m[0]:-1,showFloor,panelMask);
- if(player.cat&&!c.ortho)drawPaws(c);
+ if(player.cat&&!c.ortho&&(!chasing()||kitten.arm<=.26))drawPaws(c);
 }
 
 const fixed=[...PLAN.walls,...PLAN.jamb],blocks=[...fixed,...PLAN.things],spots=PLAN.spots;
@@ -1209,7 +1227,13 @@ function crossing(x,y,dx,dy,b,r){
 // Solve the vertical parabola first. Delay the horizontal push just enough to clear edges and rails.
 function catArc(p,x,y,top,drop=false){
  const a=p.feet,h=top?top[4]:floorAt(x,y),dx=x-p.x,dy=y-p.y,len=Math.hypot(dx,dy);
- if(!catFree(x,y,h,top?felineRadius:catWidth)||len>2.68||h-a>2.63)return null;
+ if(!catFree(x,y,h,top?felineRadius:catWidth)||len>2.68)return null;
+ const fanStep=top?.[5]==='壁挂空调'&&p.on?.[5]==='风扇上沿';
+ if(top&&h>a){
+    // Only solid footholds count. Jump height is measured from the paws, never the camera.
+    if(h-a>(fanStep?1.49:p.on?1.18:1.10)||!p.on&&h>1.10)return null;
+    if(top[5]==='吊顶灯槽'&&p.on?.[5]!=='柜式空调')return null;
+ }
  const high=Math.max(a,h),low=Math.min(a,h),over=[],free=!p.on&&!top&&!drop;
  let limit=2.73,crest=high;
  for(const b of catBoxes){
@@ -1223,7 +1247,7 @@ function catArc(p,x,y,top,drop=false){
     if(b[4]>high+(drop?.024:.55)||enter===0&&b[4]>a+.0001||leave===1&&b[4]>h+.0001)return null;
     crest=Math.max(crest,b[4]);over.push([enter,leave,b[4]]);
  }
- const peak=Math.min(limit-folded-.005,free?high+1.32:crest+(drop?.012:.17+Math.min(.20,len*.12)));
+ const peak=Math.min(limit-folded-.005,high>=a?a+(fanStep?1.55:1.30):Infinity,free?high+.72:crest+(drop?.012:.17+Math.min(.20,len*.12)));
  if(peak<crest+.004)return null;
  const up=Math.sqrt(peak-a),down=Math.sqrt(peak-h),span=up+down;
  // Gravity is 14 m/s². Horizontal motion can finish before a long vertical drop.
@@ -1243,15 +1267,51 @@ let footholds;
 function landingSamples(){
  const samples=[];
  for(const top of PLAN.cat.tops){
+    if(top[5]==='柜式空调'){
+       // The back half sits under the light cove. Launch from the curved front edge.
+       samples.push([.482,.467,top]);continue;
+    }
     const [a,b,c,d,h]=top,w=c-a,l=d-b;
     const wx=Math.max(0,w-.15),wy=Math.max(0,l-.15);
     const nx=2*Math.ceil(wx/.32),ny=2*Math.ceil(wy/.32);
     for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){
        const x=(a+c)/2+(nx?i/nx-.5:0)*wx,y=(b+d)/2+(ny?j/ny-.5:0)*wy;
+       if(top[5]==='洗衣机'&&x<-.45)continue; // Keep clear of the low wall cabinet.
        if(catFree(x,y,h))samples.push([x,y,top]);
     }
  }
  return samples;
+}
+// One ticket per reachable surface, not one per sample on a large bed.
+const lastHint=new Map();
+function catHint(p,previous){
+ if(!p.on)return null;
+ if(!footholds)footholds=landingSamples();
+ const choices=new Map();
+ for(const [x,y,top] of footholds){
+    if(top===p.on||top===previous||top[4]<p.feet-.13)continue;
+    const d=Math.hypot(x-p.x,y-p.y);
+    if(d<.08||d>2.65)continue;
+    const cost=Math.hypot(x-(top[0]+top[2])/2,y-(top[1]+top[3])/2)+.19*d;
+    const arc=catArc(p,x,y,top);
+    if(!arc)continue;
+    if(!choices.has(top))choices.set(top,[]);
+    choices.get(top).push({x,y,arc,cost});
+ }
+ if(!choices.size)return null;
+ const all=[...choices.keys()],up=all.filter(t=>t[4]>p.feet+.1);
+ // Level rails can lead to another jump, even when no higher ledge is in reach yet.
+ let pool=up.length?up:all;
+ if(pool.length>1)pool=pool.filter(t=>t!==lastHint.get(p.on));
+ const next=pool[Math.floor(Math.random()*pool.length)];
+ lastHint.set(p.on,next);
+ // Prefer a spot that also leaves the next climb open, e.g. the end of the bookcase.
+ const landings=choices.get(next).sort((a,b)=>a.cost-b.cost);
+ const onward=landings.find(({x,y})=>{
+    const q={x,y,on:next,feet:next[4]};
+    return footholds.some(([u,v,t])=>t!==p.on&&t[4]>q.feet+.1&&Math.hypot(u-x,v-y)<=2.65&&catArc(q,u,v,t));
+ });
+ return (onward||landings[0]).arc;
 }
 function catAim(p,dx,dy,hit=null){
  if(p.air)return null;
@@ -1270,12 +1330,14 @@ function catAim(p,dx,dy,hit=null){
        if(!inside(hit[0],hit[1],top,.163)||hit[2]>h+.37)continue;
        score=Math.hypot(x-hit[0],y-hit[1])+.85*Math.abs(h-hit[2])+.12*d;
     }else{
-       if(along<.03||side>.155+.47*along||h>2.45&&p.pitch<.29&&p.feet<1.4)continue;
+       const overhead=p.on&&p.pitch>.39&&d<.43&&h>p.feet+.58;
+       if(!overhead&&(along<.03||side>.155+.47*along)||h>2.45&&p.pitch<.29&&p.feet<1.4)continue;
        const angle=Math.atan2(h-p.z,d);
        const look=p.pitch>.22?p.pitch+.35:p.pitch<-.36?p.pitch+.1:p.pitch+.31;
        score=1.5*side+.47*d+1.12*Math.abs(angle-look)+.24*side/d;
        if(h>1.4&&p.feet<1&&p.pitch>-.12)score-=.36+Math.min(.33,p.pitch*.45);
        if(h<p.feet-.45&&p.pitch>-.3)score+=.5;
+       if(p.on&&p.pitch>.25&&h>p.feet+.28)score-=.78;
        if(p.on&&Math.abs(p.feet-h)<.005&&d<.25)continue;
     }
     choices.push([score,sample]);
@@ -1301,12 +1363,15 @@ function catExit(p,dx,dy,walking=false,far=false){
  return null;
 }
 function catJump(p,dx,dy,hit=null){
+ if(p.air)return null;
  if(!p.on||hit)return catAim(p,dx,dy,hit);
+ if(!dx&&!dy&&p.guide&&p.guide.x===p.x&&p.guide.y===p.y)return p.guide;
  const l=Math.hypot(dx,dy),x=l?dx/l:Math.sin(p.yaw),y=l?dy/l:Math.cos(p.yaw);
  const down=p.pitch<-.72;
  if(!down){
     const j=catAim(p,dx,dy);
     if(j)return j;
+    if(p.pitch>.39)return null;
  }
  for(const a of [0,.35,-.35,.7,-.7]){
     const u=x*Math.cos(a)+y*Math.sin(a),v=y*Math.cos(a)-x*Math.sin(a);
@@ -1343,6 +1408,11 @@ function catMove(p,dx,dy,dt){
  const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.027));
  dx/=n;dy/=n;
  function move(u,v){
+    if(p.on){
+       const [a,b,c,d]=p.on;
+       if(d-b<.16&&Math.abs(u)>Math.abs(v))v=0;
+       if(c-a<.16&&Math.abs(v)>Math.abs(u))u=0;
+    }
     const x=p.x+u,y=p.y+v;
     if(!p.on){
        if(!catGround(x,y))return false;
@@ -1615,6 +1685,455 @@ function drawPaws(c){
     gl.drawElements(gl.TRIANGLES,tip,gl.UNSIGNED_SHORT,(count+fur)*2);
  }
  gl.bindVertexArray(null);
+}
+
+// Yaw belongs to the camera. A stationary kitten can be seen from every side.
+const kitten={on:false,cam:null,heading:0,turn:0,look:0,tilt:0,offset:0,arm:0,fit:1};
+function chasing(){return player.cat&&kitten.on&&!viewing&&!overhead}
+function kittenHeight(p){
+ let h=2.716-p.feet;
+ for(const b of catBoxes){
+    if(b[5]<p.feet+.089||b[5]>p.feet+.37)continue;
+    const gap=Math.max(0,b[0]-p.x,p.x-b[2],b[1]-p.y,p.y-b[3]);
+    h=Math.min(h,b[5]-p.feet+Math.max(0,gap-.185)*1.2);
+ }
+ return clip((h-.004)/.353,.26,1);
+}
+function kittenView(p,aspect,dt){
+ const k=kitten,first=!k.cam||!dt,ease=first||prefersQuiet?1:1-Math.exp(-15*dt);
+ const height=kittenHeight(p);
+ k.fit=Math.min(height,k.fit+(height-k.fit)*ease);
+ if(height-k.fit<.001)k.fit=height;
+ const z=p.feet+.152*k.fit;
+ const h=clip(.633/aspect,.535,1.04),w=h*aspect;
+ const reach=(.54+.36/h)*(.74+.26*k.fit)/Math.sqrt(viewZoom);
+ const down=floorAt(p.x,p.y)+.045-z,up=2.677-z;
+ const low=Math.asin(clip(down/reach,-.996,0)),high=Math.asin(clip(up/reach,0,.996));
+ const want=clip((.369-p.pitch*.72)*k.fit,low,high);
+ // Measure the available boom lengths for one vertical fan of rays. Leave room for the near plane.
+ const spans=[];
+ function section(offset){
+    spans.length=0;
+    sweep(offset,p.x,p.y,z);
+    // Start clearing the landing a fifth of a second before the paws touch.
+    const j=p.air;
+    if(j&&j.span-j.t<.51)sweep(offset,j.x+j.dx,j.y+j.dy,j.h+.152*k.fit);
+ }
+ function sweep(offset,x,y,z){
+    const dx=-Math.sin(p.yaw+offset)*reach,dy=-Math.cos(p.yaw+offset)*reach;
+    for(const b of catBoxes){
+       if(b[4]<z-reach-.04||b[5]>z+reach+.04)continue;
+       const r=crossing(x,y,dx,dy,b,.035);
+       if(r)spans.push(r[0]*reach,r[1]*reach,b[5]-.032-z,b[4]+.032-z);
+    }
+ }
+ function length(a){
+    const c=Math.cos(a),s=Math.sin(a);
+    let d=Math.min(reach,s>.0001?Math.max(0,up/s):s<-.0001?Math.max(0,down/s):reach);
+    for(let i=0;i<spans.length;i+=4){
+       let lo=spans[i]/c,hi=spans[i+1]/c;
+       if(lo>=d)continue;
+       const b=spans[i+2],t=spans[i+3];
+       if(s>1e-6){lo=Math.max(lo,b/s);hi=Math.min(hi,t/s)}
+       else if(s< -1e-6){lo=Math.max(lo,t/s);hi=Math.min(hi,b/s)}
+       else if(b>0||t<0)continue;
+       if(lo<=hi)d=Math.min(d,lo);
+    }
+    return d;
+ }
+ let score=Infinity,tilt=want,offset=0,dist=0;
+ function tryAngle(a,yaw){
+    if(Math.abs(a)>1.562)return;
+    const l=length(a);
+    const cost=Math.abs(a-want)*.36+Math.abs(yaw)*.3+(reach-l)*.53+Math.max(0,.57-l)*4.1+
+       (first?0:.22*(Math.abs(k.tilt-a)+Math.abs(k.offset-yaw)));
+    if(cost<score){score=cost;dist=l;tilt=a;offset=yaw}
+ }
+ section(0);tryAngle(want,0);
+ if(dist<reach*.97){
+    const angles=[want,0,want+.14,want+.31,want+.54,want+.86,1.26,1.47,1.56,want-.23,want-.51,-.84,-1.27,-1.54];
+    for(const a of angles)tryAngle(a,0);
+    // At a corner the wall behind the kitten may be too close even for a vertical view.
+    if(dist<.7||Math.abs(tilt-want)>.37){
+       for(const yaw of [.39,-.39,.84,-.84,1.31,-1.31,1.62,-1.62,2.03,-2.03,2.55,-2.55,PI]){
+          if(Math.abs(yaw)*.3>score)break;
+          section(yaw);for(const a of angles)tryAngle(a,yaw);
+       }
+    }
+ }
+ k.tilt+=(tilt-k.tilt)*ease;
+ k.offset=first?offset:k.offset+clip((offset-k.offset)*ease,-9*dt,9*dt);
+ if(Math.abs(k.tilt-tilt)<.001)k.tilt=tilt;
+ if(Math.abs(k.offset-offset)<.001)k.offset=offset;
+ let limit=dist;
+ if(p.air||k.tilt!==tilt||k.offset!==offset){
+    spans.length=0;sweep(k.offset,p.x,p.y,z);limit=length(k.tilt);
+    // Interpolation around an edge can cross the very object the two end poses avoid.
+    if(limit<Math.min(dist,.28)){k.tilt=tilt;k.offset=offset;limit=dist}
+ }
+ k.arm=Math.min(limit,k.arm+(limit-k.arm)*ease);
+ if(limit-k.arm<.001)k.arm=limit;
+ k.settling=k.tilt!==tilt||k.offset!==offset||k.arm!==limit||height!==k.fit;
+ const r=k.arm*Math.cos(k.tilt),yaw=p.yaw+k.offset;
+ const eye=[p.x-r*Math.sin(yaw),p.y-r*Math.cos(yaw),z+k.arm*Math.sin(k.tilt)];
+ const zoom=clip(reach/Math.max(.28,k.arm),1,2)/Math.sqrt(viewZoom);
+ const lift=Math.atan(.275*h*zoom*k.fit)+Math.max(0,p.pitch-.6)*.26;
+ return basis(eye,yaw,lift-k.tilt,[w*zoom,h*zoom]);
+}
+function perchHeading(p){
+ const [a,b,c,d,,name]=p.on;
+ if(name==='电视上沿')return -PI/2;
+ if(name==='风扇上沿')return 1.27;
+ if(d-b<.17&&c-a>.27)return Math.sin(kitten.goal)<0?-PI/2:PI/2;
+ if(c-a<.17&&d-b>.27)return Math.cos(kitten.goal)<0?PI:0;
+ if(name==='壁挂空调'||name==='阳台柜顶'||name==='冰箱顶'||name==='书柜顶'){
+    const q=spots[roomAt(p.x,p.y)];return Math.atan2(q[3]-p.x,q[4]-p.y);
+ }
+ return kitten.goal;
+}
+function stepKitten(p,dt,dx,dy){
+ const k=kitten;
+ if(!k.cam){k.heading=k.goal=p.heading??p.yaw;k.turn=k.look=0}
+ const old=k.heading;
+ if(p.air&&Math.hypot(p.air.dx,p.air.dy)>.02)k.goal=Math.atan2(p.air.dx,p.air.dy);
+ else if(Math.hypot(dx,dy)>.0001)k.goal=Math.atan2(dx,dy);
+ let look=0;
+ if(p.guide){
+    const {dx,dy,h}=p.guide;
+    k.goal=Math.atan2(dx,dy);
+    look=clip(Math.atan2(h-p.feet-.19,Math.hypot(dx,dy)),-.39,.77);
+ }else if(p.on&&(!k.cam||k.support!==p.on))k.goal=perchHeading(p);
+ k.look+=(look-k.look)*(1-Math.exp(-8*dt));
+ if(Math.abs(look-k.look)<.001)k.look=look;
+ k.support=p.on;
+ k.heading=mixAngle(k.heading,k.goal,1-Math.exp(-(p.air?20:p.guide?7:11)*dt));
+ if(Math.abs(Math.sin((k.goal-k.heading)/2))<.001)k.heading=k.goal;
+ p.heading=k.heading;
+ const turn=clip(Math.sin(k.heading-old)/dt,-5,5);
+ k.turn+=(turn-k.turn)*Math.min(1,dt*11);if(Math.abs(k.turn)<.01)k.turn=0;
+ k.cam=kittenView(p,surface.clientWidth/surface.clientHeight,dt);
+ return k.settling||k.turn!==0||k.heading!==k.goal||k.look!==look;
+}
+
+// All parts share a small, articulated mesh. Model coordinates are in centimetres.
+const kittenVertex=`#version 300 es
+${common}
+layout(location=0) in vec3 point;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec2 tag;
+uniform mat4 pose[32];
+uniform vec4 shade;
+out vec3 P,N,L;
+out float tuft;
+flat out int part;
+void main(){
+ mat4 m=pose[int(tag.x)];
+ part=int(tag.y);tuft=fract(tag.x);
+ L=point;
+ if(part==16)L.z=fract(tag.y);
+ P=(m*vec4(point,1.)).xyz;
+ if(part==17)P.z=shade.x;
+ N=mat3(m)*normal;
+ vec3 d=P-eye;
+ float w=dot(d,sight);
+ gl_Position=vec4(vec2(dot(d,side),dot(d,up))/halfSize,w*1.0012-.048,w);
+}`;
+const kittenFragment=`#version 300 es
+${common}
+in vec3 P,N,L;
+in float tuft;
+flat in int part;
+uniform vec4 shade,edge;
+out vec4 result;
+const vec3 milk=vec3(1.,.961,.874),ginger=vec3(1.,.673,.316),tabby=vec3(.795,.319,.087);
+float noise(vec3 a){
+ a=fract(a*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);
+}
+float band(float x,float width){
+ return 1.-smoothstep(width*.62,width,abs(x));
+}
+void main(){
+ if(pass!=0&&dot(P,cut.xyz)<cut.w+.001)discard;
+ if(part==17){
+    if(any(lessThan(P.xy,edge.xy))||any(greaterThan(P.xy,edge.zw)))discard;
+    vec2 q=L.xy*vec2(.066,.045);
+    float a=.32*exp(-2.1*dot(q,q))+.19*exp(-.83*dot(q,q));
+    vec2 feet=(abs(L.xy)-vec2(6.1,10.3))*vec2(.21,.169);
+    result=vec4(.137,.070,.047,(a+.36*exp(-dot(feet,feet)))*shade.y);
+    return;
+ }
+ vec3 n=normalize(N),V=normalize(eye-P);
+ float light=dot(n,normalize(vec3(-.47,.32,.91)));
+ float rim=pow(max(0.,1.-abs(dot(n,V))),2.6);
+ float key=.799+.176*light+.063*n.z;
+ float x=abs(L.x),y=L.y,z=L.z;
+ float grain=noise(floor(L*6.1))-.5;
+ vec3 col=ginger;
+ bool fur=part<=6||part==16;
+ if(part==0){
+    float a=y+.032*x*x+.59*cos(.41*x+.19*y)+.085*L.x+.47*grain;
+    float stripe=max(band(a+8.6,1.91),max(band(a+1.85,1.63),band(a-5.65,1.87)));
+    stripe*=smoothstep(-5.,6.,z-1.72*sin(.64*y));
+    col=mix(ginger,tabby,.69*stripe+.13*smoothstep(7.,11.,z));
+    col=mix(col,milk,smoothstep(9.,13.,y-1.04*z+.49*grain));
+ }else if(part==1){
+    // The three forehead strokes fan into the crown. The cheek stripes curve away from the muzzle.
+    float crown=band(x,1.07)*smoothstep(2.2,5.,z-y*.045);
+    crown=max(crown,band(x-3.18+.29*sin(y*.45)+.12*y,1.09)*smoothstep(3.3,6.3,z));
+    float sides=band(z-2.55-.12*y,1.21)+band(z+.14+.19*y,1.16);
+    float stripes=max(crown,sides*smoothstep(7.25,10.7,x)*smoothstep(-9.8,-5.,y));
+    float back=band(x-4.56+.23*z+.41*sin(z*.55)+.32*grain,1.56)+band(x,1.56);
+    stripes=max(stripes,back*smoothstep(.5,7.4,-y)*smoothstep(-6.,3.,z));
+    col=mix(ginger,tabby,.74*min(1.,stripes));
+    float chin=-z-.37*x+max(0.,y)*.22-1.66;
+    float blaze=.89-max(0.,z+.27)*.75-x+.21*sin(1.26*z);
+    col=mix(col,milk,smoothstep(-.61,.41,max(chin,blaze)*smoothstep(-7.,1.,y)+.5*grain-2.*(1.-smoothstep(-7.,1.,y))));
+    float blush=length((vec2(x,z)-vec2(7.9,-2.15))*vec2(.43,.892));
+    col=mix(col,vec3(1.,.51,.415),.64*(1.-smoothstep(.21,1.3,blush))*smoothstep(3.,6.,y));
+ }else if(part==2||part==3){
+    col=mix(ginger,tabby,.75*band(z+.20*y-(part==2?1.1:-.5),1.12));
+    col=mix(col,milk,1.-smoothstep(-4.25,-3.4,z+.27*sin(x)));
+ }else if(part==4||part==5){
+    col=milk;
+    if(part==4)col*=.94+.06*smoothstep(.6,2.25,y);
+ }else if(part==6){
+    col=mix(ginger,tabby,.68*smoothstep(3.6,8.6,z));
+    col=mix(col,milk,.49*(1.-smoothstep(0.,3.,z)));
+ }else if(part==7){
+    col=mix(vec3(.88,.331,.302),vec3(1.,.727,.65),smoothstep(.12,6.1,z));
+ }else if(part==8||part==13||part==15){
+    col=part==15?vec3(1.,.48,.51):vec3(1.,.54,.543);
+    key+=.35*pow(max(0.,dot(n,normalize(V+vec3(-.6,.4,1.)))),24.);
+ }else if(part==9){
+    vec2 q=vec2(L.x/2.50,L.z/2.70);
+    float iris=smoothstep(.75,.92,length(q-vec2(.025,.17)))*(1.-smoothstep(.89,1.,length(q)));
+    col=mix(vec3(.113,.061,.046),vec3(.40,.232,.116),smoothstep(-.22,.93,q.y)*.58);
+    col=mix(col,vec3(.92,.554,.159),iris*.97);
+    col+=vec3(.122,.166,.18)*smoothstep(.16,.84,q.y);
+    col=mix(col,vec3(1.,.996,.96),1.-smoothstep(.196,.255,length(q-vec2(.29,.41))));
+    col+=.94*(1.-smoothstep(.075,.127,length(q+vec2(.242,.29))));
+    key=1.;
+ }else if(part==10){
+    col=vec3(.21,.089,.043);
+ }else if(part==11){
+    col=vec3(.477,.163,.119);
+ }else if(part==12){
+    col=vec3(1.,.94,.82);key=1.;
+ }else if(part==16){
+    float stripe=smoothstep(-.25,.72,cos(z*26.-.31+.17*grain));
+    col=mix(ginger,tabby,.79*stripe);
+    col=mix(col,milk,smoothstep(.775,.827,z+.019*grain));
+ }
+ if(fur){
+    float ao=smoothstep(0.,.146,(P.z-shade.z)/shade.w);
+    col*=.83+.17*ao;
+    col+=vec3(.124,.079,.038)*rim;
+    col+=.048*grain+.098*tuft;
+ }
+ float alpha=tuft>0.?.84*(1.-smoothstep(.2,1.,tuft)):1.;
+ result=vec4(col*key*mix(.69,1.,shade.w),alpha);
+}`;
+
+function makeKitten(){
+ const sh=pipeline(kittenVertex,kittenFragment);
+ const data=[],solid=[],fur=[];
+ let seed=7961;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)>>>8)/16777216;
+ const add=(p,n,b,m)=>{data.push(...p,...n,b,m);return data.length/8-1};
+ function patch(nx,ny,point){
+    for(let i=0;i<=ny;i++)for(let j=0;j<=nx;j++){
+       const k=point(j/nx,i/ny);
+       if(i&&j)solid.push(k-nx-2,k-nx-1,k,k-nx-2,k,k-1);
+    }
+ }
+ // Blades share the underlying surface normal. Comb the coat back and the cheeks out.
+ function strand(b,m,p,n,len,comb){
+    const [x,y,z]=p,[u,v,w]=n,t=rand()*TAU;
+    const r=(.047+.105*rand())*len;
+    const s=[r*Math.cos(t),r*Math.sin(t),r*Math.sin(2.71*t)];
+    const k=add([x-s[0],y-s[1],z-s[2]],n,b+.01,m);
+    add([x+s[0],y+s[1],z+s[2]],n,b+.01,m);
+    const l=len*(.42+.78*rand());
+    add([x+l*(u+comb[0]+.44*(rand()-.5)),y+l*(v+comb[1]+.44*(rand()-.5)),z+l*(w+comb[2]+.44*(rand()-.5))],n,b+.98,m);
+    fur.push(k,k+1,k+2);
+ }
+ function skin(b,m,nx,ny,fn,hairs=0,len=1){
+    function sample(t,f,hair){
+       const p=fn(t,f),a=fn(t+.0006,f),d=fn(t,f+.0002);
+       const u=a[0]-p[0],v=a[1]-p[1],w=a[2]-p[2],x=d[0]-p[0],y=d[1]-p[1],z=d[2]-p[2];
+       const n=[v*z-w*y,w*x-u*z,u*y-v*x],mag=Math.hypot(...n)||1;
+       for(let i=0;i<3;i++)n[i]/=mag;
+       if(!hair)return add(p,n,b,m);
+       if(m===1&&p[1]>3.3&&Math.abs(p[0])<8.3)return;
+       if(m===6&&p[1]>0)return;
+       const flow=m===1?[p[0]*.037,-.29,-.52]:m===0?[0,-.54,-.26]:m===6?[0,0,.63]:[0,-.18,-.53];
+       strand(b,m,p,n,len,flow);
+    }
+    patch(nx,ny,(t,f)=>sample(t*TAU,f,false));
+    for(let i=0;i<hairs*(smallGPU?.64:1);i++)sample(TAU*rand(),.5+Math.asin(rand()*2-1)/PI,true);
+ }
+ function oval(b,m,x,y,z,a,d,h,hairs=0,len=1){
+    const big=hairs>1200;
+    skin(b,m,big?42:20,big?26:13,(t,f)=>{
+       const v=(f-.5)*3.14,r=Math.cos(v);
+       let u=r*Math.cos(t),w=r*Math.sin(t),l=Math.sin(v);
+       if(m===1)u*=1+.092*Math.exp(-((l+.29)**2)*10);
+       if(m===8)u*=.83+.30*l;
+       if(m===0)u*=1-.118*w;
+       if(m===4&&l<-.45)l=-.45+.75*(l+.45);
+       return [x+a*u,y+d*w,z+h*l];
+    },hairs,len);
+ }
+ function line(b,m,r,point){
+    patch(5,10,(t,f)=>{
+       const p=point(f),a=point(f+.001),dx=a[0]-p[0],dz=a[2]-p[2],l=Math.hypot(dx,dz)||1;
+       const n=[-dz/l*Math.cos(TAU*t),Math.sin(TAU*t),dx/l*Math.cos(TAU*t)];
+       return add(p.map((x,i)=>x+(m===12?1-.78*f:1)*n[i]*r),n,b,m);
+    });
+ }
+ // Plump rump, white bib and broad cheeks.
+ oval(1,0,0,0,0,10.65,16.65,10.34,5400,1.05);
+ oval(1,5,0,11.1,-1.11,7.83,6.13,7.8,680,.72);
+ oval(2,1,0,0,0,11.6,10.27,10.1,6900,.91);
+ for(let i=0;i<2;i++){
+    const s=i?1:-1;
+    // A rounded triangle curving outwards at the tip, with a recessed pink shell.
+    for(const inner of [false,true]){
+       skin(3+i,inner?7:6,27,17,(t,f)=>{
+          const r=Math.pow(1-f*.999,.62),z=inner?.93+5.93*f:8.35*f;
+          const x=s*.228*z+(inner?3.26:4.49)*r*Math.cos(t);
+          const y=inner?2.34*r+.35+(.52*r+.08)*Math.sin(t):3.05*r*Math.sin(t);
+          return [x,y-.081*z,z];
+       },inner?0:700,.63);
+    }
+    oval(5+i,10,0,-.33,.04,2.73,1.36,2.97);
+    oval(5+i,9,0,.095,0,2.53,1.34,2.72);
+    oval(2,5,s*1.72,9.40,-2.48,2.54,1.24,1.85,185,.39);
+    line(2,10,.15,f=>[s*2.64*f,10.69-.35*(f-.44)**2,-2.61-.618*Math.sin(f*PI)]);
+    for(let j=0;j<3;j++){
+       const x=s*(3.45+j*.97);
+       oval(2,11,x,9.97-j*.415,-2.03-(j%2)*.61,.153,.108,.15);
+       line(2,12,.115,f=>[s*(5.3+10.4*f),8.89-4.02*f,-2.1-j*.64+(1.81-j*1.7)*f-.85*f*f]);
+    }
+ }
+ oval(2,8,0,10.57,-1.96,1.298,.645,.795);
+ oval(7,15,0,0,0,.946,.41,1.107);
+ for(let i=0;i<4;i++){
+    const back=i>1;
+    oval(8+i,back?2:3,0,0,0,back?5.66:4.45,back?6.74:4.24,back?7.34:6.45,720,.77);
+    oval(12+i,4,0,0,0,4.29,4.89,3.45,525,.56);
+    for(let j=-1;j<=1;j++){
+       oval(12+i,4,j*2.20,3.26-.54*j*j,-.68,1.87,2.45,2.34);
+       oval(12+i,13,j*2.23,3.34-.54*j*j,-2.37,.928,1.10,.46);
+    }
+    oval(12+i,13,0,.41,-2.86,2.08,1.50,.48);
+ }
+ // A single tapered tube bends with the tail. Its stripes follow arc length.
+ const width=f=>(3.47+1.03*Math.sin(PI*f))*Math.sqrt(Math.max(.0002,1-(Math.max(0,f-.866)/.134)**2));
+ patch(20,15,(u,f)=>{
+    const x=Math.cos(u*TAU),y=Math.sin(u*TAU),w=width(f);
+    return add([w*x,w*y,0],[x,y,Math.max(0,f-.85)*14],16+Math.round(f*15),16+f*.999);
+ });
+ for(let i=0;i<(smallGPU?1480:2410);i++){
+    const t=rand()*TAU,x=Math.cos(t),y=Math.sin(t),f=rand()*.968,w=width(f),k=Math.round(f*15);
+    strand(16+k,16+.999*f,[w*x,w*y,32*(f-k/15)],[x,y,Math.max(0,f-.85)*14],.95,[0,0,.56]);
+ }
+ const count=solid.length;
+ patch(1,1,(u,v)=>add([(u-.5)*66,(v-.5)*94,0],[0,0,1],0,17));
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(solid.concat(fur)),gl.STATIC_DRAW);
+ for(let i=0;i<3;i++){gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,12*i);gl.enableVertexAttribArray(i)}
+ return {vao,sh,count,fur:fur.length};
+}
+
+const bones=new Float32Array(32*16);
+function joint(id,parent,x,y,z,pitch=0,roll=0,yaw=0,sx=1,sy=1,sz=1){
+ const a=Math.cos(pitch),b=Math.sin(pitch),c=Math.cos(roll),d=Math.sin(roll),u=Math.cos(yaw),v=Math.sin(yaw);
+ const t=id*16,k=parent*16;
+ const m=[(u*c+v*b*d)*sx,(-v*c+u*b*d)*sx,-a*d*sx,0,
+          v*a*sy,u*a*sy,b*sy,0,
+          (u*d-v*b*c)*sz,(-v*d-u*b*c)*sz,a*c*sz,0,x,y,z,1];
+ if(parent<0)bones.set(m,t);
+ else for(let r=0;r<4;r++)for(let i=0;i<16;i+=4){
+    bones[t+i+r]=bones[k+r]*m[i]+bones[k+r+4]*m[i+1]+bones[k+r+8]*m[i+2]+bones[k+r+12]*m[i+3];
+ }
+}
+function poseKitten(){
+ const k=kitten,p=player,a=p.air,walk=paws.step*1.24,t=paws.wash,side=paws.side;
+ const stride=paws.stride,land=paws.bounce,fold=clip((1-k.fit)*1.67,0,1);
+ const phase=a?a.t/a.span:0;
+ const fly=a?Math.sin(PI*phase):0,launch=a?Math.sin(2*PI*phase):0;
+ const ramp=(l,r)=>{const q=clip((t-l)/(r-l),0,1);return q*q*(3-2*q)};
+ const lap=ramp(.06,.48)-ramp(1.29,1.76),rub=ramp(1.36,1.87)-ramp(2.88,3.4);
+ const groom=(lap+rub)*(1-fold),wipe=rub*Math.sin((t-1.91)*11.8),lick=ramp(.49,.68)-ramp(.71,.89)+ramp(.91,1.1)-ramp(1.15,1.34);
+ const bounce=Math.cos(walk*2)*.64*stride-2.7*land+.7*fly;
+ const flex=(launch*.31+.025*Math.cos(walk*2)*stride)*(1-.78*fold);
+ const lean=clip(k.turn*.037,-.195,.195);
+ const glance=clip(Math.sin(p.guide?k.goal-k.heading:k.heading-p.yaw-k.offset)*.51,-.44,.44)*(1-stride)*(1-fly);
+ const eyeOpen=1-.955*Math.max(lap*.86,rub);
+ const nod=(.11+.16*p.pitch+.13*launch+k.look*(1-groom))*(1-fold)-.44*groom+.106*wipe;
+ const size=.01*(1-.236*fold);
+ const height=.01*k.fit*(1+.48*fold);
+ const hips=13.7+bounce*(1-.57*fold)-3.65*fold;
+ joint(0,-1,p.x,p.y,p.feet,0,0,k.heading,size,size,height);
+ joint(1,0,0,-1.66,hips,flex,lean,0,1+.069*land,1+.09*fly,1-.053*land-.07*fold);
+ joint(2,0,0,11.37+2.98*fold+fly,19.24-8.2*fold+.78*bounce+9*flex-2.4*groom,nod,lean+.21*side*rub,glance-.24*side*groom);
+ for(let i=0;i<2;i++){
+    const s=i?1:-1;
+    joint(3+i,2,s*7.48,-.72,5.58,-.093-.23*fly+.76*fold,(.094+.22*rub+fold)*s,s*.36);
+    joint(5+i,2,s*4.75,8.87,.29,0,0,.39*s,1,1,eyeOpen);
+ }
+ joint(7,2,0,10.32,-3.45-1.1*lick,-.36,0,0,lick,lick,lick);
+ // On a rail the paws line up one in front of the other.
+ const rail=p.on&&Math.min(p.on[2]-p.on[0],p.on[3]-p.on[1])<.12;
+ for(let i=0;i<4;i++){
+    const s=i%2?1:-1,front=i<2,hand=front&&s===side,sign=front?1:-1;
+    const cycle=walk+(front?0:PI+.19)+(s>0?PI:0);
+    const lift=Math.max(0,Math.sin(cycle))*stride;
+    const balance=rail?3.85*s:0;
+    let x=6.05*s-balance,y=sign*(10.03+fold*3.26+balance)-7.6*Math.cos(cycle)*stride,z=3.03+4.31*lift;
+    y+=sign*fly*(front?7.6:5.13)+6.2*launch;
+    z+=fly*3.0+(front?1:-1)*2.58*launch;
+    let raised=0;
+    if(hand){
+       raised=groom;
+       x+=(side*(lap*-2.19+rub*1.01))*(1-fold);
+       y+=groom*(10.45-.79*wipe);
+       z+=groom*(11.22+rub*2.64+2.75*wipe);
+    }
+    const hip=sign*9.31,drop=hips+sign*6.56*flex;
+    joint(8+i,0,s*6.33-balance*.5,(hip+y)/2,(z+drop)/2,Math.atan2(y-hip,drop-z),balance*.09,0,1,1,Math.hypot(y-hip,drop-z,balance)/(front?10.6:11.6));
+    joint(12+i,0,x,y,z,raised*1.0-lift*.45+sign*.51*fly,raised*side*.57,s*.058);
+ }
+ // Bend from the rump to the tip. The tail trails during a leap, then curls back up.
+ let x=0,y=-14.1,z=hips+.8;
+ for(let i=0;i<16;i++){
+    const f=i/15;
+    const angle=(1.27-1.52*f-.13*Math.sin(PI*f)+.76*fly+.26*stride+.09*land)*(1-fold)+1.59*fold;
+    const curl=.12+1.04*Math.sin((f+.08)*PI)-.49*f*f;
+    const wave=.226*Math.sin(walk*.49-2.8*f)*stride+.48*Math.sin(2.64*t-1.64*f)*groom-k.turn*.10;
+    const bend=curl*(1-.63*fly)+wave;
+    joint(16+i,0,x,y,z,angle,bend);
+    x+=2.12*Math.sin(bend);y-=2.12*Math.sin(angle)*Math.cos(bend);z+=2.12*Math.cos(angle)*Math.cos(bend);
+ }
+}
+function drawKitten(c){
+ const k=kitten,p=player;
+ if(!k.mesh)k.mesh=makeKitten();
+ const {sh,vao,count,fur}=k.mesh;
+ setView(sh,c);
+ gl.uniformMatrix4fv(sh.u('pose[0]'),false,bones);
+ gl.uniform4fv(sh.u('cut'),c.cut);gl.uniform1i(sh.u('pass'),c.pass);
+ const support=p.on||PLAN.cat.tops.find(b=>p.feet>=b[4]&&p.feet-b[4]<.35&&inside(p.x,p.y,b));
+ const floor=support?support[4]:floorAt(p.x,p.y);
+ gl.uniform4f(sh.u('shade'),floor+.002,Math.exp(-6*Math.max(0,p.feet-floor)),p.feet,k.fit);
+ gl.uniform4fv(sh.u('edge'),support?support.slice(0,4):[-2,-6,12,8]);
+ gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
+ gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
+ gl.enable(gl.BLEND);gl.depthMask(false);
+ if(!c.pass)gl.drawElements(gl.TRIANGLES,6+fur,gl.UNSIGNED_INT,count*4);
+ gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);
 }
 
 // Cube order follows the Blender axes: +Y, +X, -Y, -X, +Z and -Z.
@@ -2144,6 +2663,7 @@ function note(s,ms=2250){
 function intro(){
  const h=el('hint');clearTimeout(hintTimer);
  const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):player.cat?['抬头跳高处','向前钻桌底','点家具跳上去']:(mobileUI()?['摇杆移动','拖动环顾','靠近家具点跳跃']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
+ if(chasing())items.splice(0,3,'拖动看小猫',mobileUI()?'摇杆跑动':'WASD 移动','看它朝哪儿跳');
  h.innerHTML=items.map(x=>'<span>'+x+'</span>').join('<em></em>');
  h.classList.remove('fade');
  hintTimer=setTimeout(()=>h.classList.add('fade'),player.cat&&!overhead&&!viewing?3550:7800);
@@ -2163,12 +2683,16 @@ function setPose(i,photo=false){
  player.x=x;player.y=y;player.z=floorAt(x,y)+(low?1.11:1.61);player.yaw=Math.atan2(f,g);player.pitch=t;
  stand(player);
  if(player.cat&&!photo){player.z=catEye(player);player.pitch=.055}
+ kitten.cam=null;player.heading=player.yaw;
  el('hop').classList.remove('air');el('notice').hidden=true;
  walked=0;bob=0;guideTarget=null;viewZoom=1;
  change();
 }
+function cancelGuide(){
+ guideTarget=null;player.guide=null;
+}
 function cancelTour(){
- auto=null;guideTarget=null;el('autopilot').hidden=true;
+ auto=null;cancelGuide();el('autopilot').hidden=true;
 }
 function goTo(x,y,room=-1){
  cancelTour();
@@ -2194,6 +2718,10 @@ function direction(){
 function catControls(){
  const active=player.cat&&!viewing&&!overhead;
  document.body.classList.toggle('cat',!!active);
+ el('chase').hidden=!active;
+ document.body.classList.toggle('chase',chasing());
+ el('chaseText').textContent=kitten.on?'第一人称':'第三人称';
+ kitten.cam=null;
  const btn=el('cat');
  btn.hidden=!walkOK||viewing||overhead;btn.setAttribute('aria-pressed',String(!!player.cat));
  btn.title=active?'切回人类视角（K）':'切换猫咪模式（K）';
@@ -2208,6 +2736,7 @@ function toggleCat(){
  const room=roomAt(p.x,p.y);
  p.cat=!p.cat;
  if(p.cat){
+    p.heading=p.yaw;
     if(p.on)p.on=PLAN.cat.tops.find(b=>inside(p.x,p.y,b)&&Math.abs(b[4]-p.feet)<.1&&catFree(p.x,p.y,b[4]))||null;
     if(p.on)p.feet=p.on[4];
     else if(catGround(p.x,p.y))stand(p);
@@ -2224,13 +2753,35 @@ function toggleCat(){
  catControls();updateHUD();intro();change();
 }
 el('cat').onclick=toggleCat;
+function changePerspective(){
+ if(!ready||!player.cat||viewing||overhead)return;
+ kitten.on=!kitten.on;viewZoom=1;el('notice').hidden=true;
+ if(player.on)lookToPerch(player);
+ catControls();updateHUD();intro();change();
+}
+el('chase').onclick=changePerspective;
 function jumpVector(){
  const [side,ahead]=direction(),c=Math.cos(player.yaw),s=Math.sin(player.yaw);
  return [side*c+ahead*s,ahead*c-side*s];
 }
 function jumpStart(j){
- if(player.cat){player.air=j;player.on=null}
+ if(player.cat){j.origin=player.on;player.air=j;player.on=null;player.guide=null}
  else launch(player,j);
+}
+function lookToPerch(p){
+ const j=p.guide;
+ let yaw=p.yaw,pitch=p.on?(p.feet>1.35?-.435:-.34):.05;
+ if(!chasing()&&!prefersQuiet){
+    if(j){
+       yaw=Math.atan2(j.dx,j.dy);
+       pitch=clip(Math.atan2(j.h-catEye(p),Math.hypot(j.dx,j.dy)),-.58,1.23);
+    }else if(p.on&&p.feet>1.35){
+       const home=spots[roomAt(p.x,p.y)];
+       yaw=Math.atan2(home[3]-p.x,home[4]-p.y);
+    }
+ }
+ guideTarget=[yaw,pitch];
+ if(yaw!==p.yaw||j&&!chasing())guideTarget.turn=[p.yaw,p.pitch,-.14];
 }
 function hop(hit=null){
  const p=player;
@@ -2238,7 +2789,8 @@ function hop(hit=null){
  const [vx,vy]=jumpVector();
  if(p.cat){
     let j=catJump(p,vx,vy,hit);
-    if(!j&&hit){note('离近一点，或换个方向试试',1300);return}
+    if(!j&&hit){note(hit[2]>p.feet+1.1?'太高啦，先找个矮一点的落脚处':'离近一点，或换个方向试试',1500);return}
+    if(!j&&p.on&&p.pitch>.39){note('换个角度找落脚处，低头可以跳下',1650);return}
     const l=Math.hypot(vx,vy),dx=l?vx/l:Math.sin(p.yaw),dy=l?vy/l:Math.cos(p.yaw);
     if(!j)j=catExit(p,dx,dy)||catArc(p,p.x,p.y,p.on);
     if(!j||j.peak-p.feet<.06&&j.h===p.feet){note('这里太矮，先钻出去吧',1200);return}
@@ -2248,7 +2800,7 @@ function hop(hit=null){
 }
 function advance(dt){
  let distance=0,turn=false;
- const p=player,wasAir=p.air,wasOn=p.on,down=k=>+keys.has(k);
+ const p=player,wasAir=p.air,wasOn=p.on,down=k=>+keys.has(k),prevX=p.x,prevY=p.y;
  const move=p.cat?catMove:moveBody,under=p.cat&&shelter(p);
  const [side,ahead]=direction();
  const spin=down('ArrowRight')-down('ArrowLeft'),tilt=down('PageUp')-down('PageDown');
@@ -2303,7 +2855,7 @@ function advance(dt){
  }else if(guideTarget){
     const ease=1-Math.exp(-6.4*dt),[yaw,pitch]=guideTarget;
     if(guideTarget.turn){
-       const start=guideTarget.turn,t=Math.min(1,start[2]+=dt/.68),k=t*t*(3-2*t);
+       const start=guideTarget.turn,t=clip(start[2]+=dt/.76,0,1),k=t*t*(3-2*t);
        p.yaw=mixAngle(start[0],yaw,k);p.pitch=start[1]+(pitch-start[1])*k;
     }else{p.yaw=mixAngle(p.yaw,yaw,ease);p.pitch+=(pitch-p.pitch)*ease}
     turn=true;
@@ -2313,13 +2865,8 @@ function advance(dt){
  walked+=distance;
  if(!p.air&&!p.on)p.feet=floorAt(p.x,p.y);
  if(wasAir&&!p.air&&p.cat&&!auto&&!side&&!ahead&&!spin&&!tilt&&!wasAir.turned){
-    let yaw=p.yaw;
-    if(p.on&&p.feet>1.35&&!prefersQuiet){
-       const home=spots[roomAt(p.x,p.y)];
-       if(Math.hypot(wasAir.dx,wasAir.dy)>.01)yaw=Math.atan2(home[3]-p.x,home[4]-p.y);
-    }
-    guideTarget=[yaw,p.on?(p.feet>1.35?-.435:-.34):.05];
-    if(yaw!==p.yaw)guideTarget.turn=[p.yaw,p.pitch,0];
+    p.guide=wasAir.drop?null:catHint(p,wasAir.origin);
+    lookToPerch(p);
  }
  if(wasAir&&p.on&&!auto)note((wasAir.drop?'落在了':'跳上了')+p.on[5],1150);
  else if(wasOn&&!p.on)el('notice').hidden=true;
@@ -2331,6 +2878,7 @@ function advance(dt){
  p.z=p.cat?catEye(p,dt):eyeHeight(p,low,dt);
  const target=distance>0&&!p.air&&!prefersQuiet?(p.cat?.004*Math.sin(walked*17):.011*Math.sin(walked*10.2)):0;
  bob+=(target-bob)*Math.min(1,dt*15);if(Math.abs(bob)<.0002&&!distance)bob=0;
+ if(chasing()&&stepKitten(p,dt,p.x-prevX,p.y-prevY))return true;
  return !!wasAir||!!p.air||turn||distance>0||old!==p.z||oldBob!==bob;
 }
 function camera(){
@@ -2355,6 +2903,7 @@ function camera(){
     c.eye=c.sight.map((d,i)=>cx*c.side[i]+cy*c.up[i]-28*d);
     return c;
  }
+ if(chasing())return kitten.cam||(kitten.cam=kittenView(player,aspect,0));
  const h=Math.min(1.21,Math.max(.573,.651/aspect)),w=Math.min(1.32,h*aspect)/viewZoom;
  return basis([player.x,player.y,player.z+bob],player.yaw,player.pitch,[w,w/aspect]);
 }
@@ -2544,8 +3093,9 @@ function zoomAt(next,x=innerWidth/2,y=innerHeight/2,dx=0,dy=0){
 }
 // Keep the point under the fingers in place when the perspective lens changes.
 function zoomView(r,x=innerWidth/2,y=innerHeight/2,dx=0,dy=0){
- const next=clip(viewZoom*r,viewing?.83:1,viewing?2.2:2.5);
+ const next=clip(viewZoom*r,viewing?.83:1,viewing?2.2:chasing()?1.68:2.5);
  if(next===viewZoom&&!dx&&!dy)return;
+ if(chasing()){viewZoom=next;activity();return}
  const [w,h]=camera().halfSize,k=viewZoom/next;
  const u=(2*(x-dx)/innerWidth-1)*w,v=(1-2*(y-dy)/innerHeight)*h;
  const a=(2*x/innerWidth-1)*w*k,b=(1-2*y/innerHeight)*h*k;
@@ -2558,7 +3108,7 @@ function zoomView(r,x=innerWidth/2,y=innerHeight/2,dx=0,dy=0){
     player.yaw+=Math.atan2(u,f)-Math.atan2(a,forward);
     player.pitch=clip(p,viewing?-1.51:-1.36,viewing?1.51:1.29);
  }
- if(auto)cancelTour();if(player.cat&&player.air)player.air.turned=true;guideTarget=null;viewZoom=next;activity();
+ if(auto)cancelTour();if(player.cat&&player.air)player.air.turned=true;cancelGuide();viewZoom=next;activity();
 }
 el('lens').onclick=()=>{if(overhead){orbit.zoom=1;orbit.focus=null}else viewZoom=1;change();surface.focus({preventScroll:true})};
 function leaveOverview(){if(overhead)setOverview(false)}
@@ -2566,7 +3116,7 @@ function lookAround(dx,dy,touchDrag){
  if(overhead){
     orbit.yaw-=dx*.0065;orbit.pitch=clip(orbit.pitch-dy*.0042,-1.545,-.32);
  }else{
-    guideTarget=null;if(player.cat&&player.air)player.air.turned=true;if(auto)auto.aiming=false;
+    cancelGuide();if(player.cat&&player.air)player.air.turned=true;if(auto)auto.aiming=false;
     const speed=(touchDrag?2.04/Math.min(565,innerWidth):.0043)/viewZoom;
     player.yaw-=dx*speed;player.pitch=clip(player.pitch+dy*speed*.91,-1.36,1.29);
  }
@@ -2588,7 +3138,7 @@ function clickFloor(x,y){
     const r=roomAt(...xy);
     if(!allowed(...xy)){showPlace(r);return}
     const yaw=orbit.yaw;
-    leaveOverview();player.x=xy[0];player.y=xy[1];stand(player);player.z=player.cat?catEye(player):player.feet+(low?1.11:1.61);player.yaw=yaw;player.pitch=player.cat?.05:-.17;change();
+    leaveOverview();player.x=xy[0];player.y=xy[1];stand(player);player.z=player.cat?catEye(player):player.feet+(low?1.11:1.61);player.yaw=yaw;player.pitch=player.cat?.05:-.17;kitten.cam=null;change();
  }else goTo(...xy);
 }
 function mapXY(x,y){return [(.5+(x-4.64)/13.67),.5-(y-1.035)/13.67]}
@@ -2674,7 +3224,7 @@ function helpOpen(){
  ]:viewing?[['环顾房间','拖动画面'],['放大与缩小',mobileUI()?'双指捏合':'滚动鼠标滚轮'],['切换房间','点击户型图'],['当前模式',walkOK?'全景 · 点自由走动可漫游':'全景 · 固定站位']]:mobileUI()?[['前后左右移动','拖动左下角摇杆'],['环顾与抬头低头','在画面上滑动'],['步行到指定位置','轻点空地'],['选择房间','点右下角户型图'],['放大细看','双指缩放，点倍数还原']]:[['前进、后退、横移','W A S D'],['环顾与抬头低头','按住鼠标拖动'],['转向或前后走','← → ↑ ↓'],['步行到指定位置','点击空地'],['放大细看','滚轮缩放，点倍数还原'],['快走 / 降低视线','Shift C'],['户型图 / 立体俯视','M T'],['全屏 / 隐藏界面','F H'],['停止 / 退出跟随','Esc']];
  if(!viewing&&!overhead){
     rows.splice(1,0,['跳上家具',mobileUI()?'靠近并朝向家具，点跳跃':'靠近并朝向家具，按空格']);
-    rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['猫咪跳高或跳下','抬头找高处，低头跳下'],['钻进桌底、床底','靠近时自动伏低']);
+    rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['切换猫咪视角',mobileUI()?'点第三人称或第一人称':'Q'],['猫咪跳高或跳下','借家具逐级跳高，低头跳下'],['钻进桌底、床底','靠近时自动伏低']);
     rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
  }
  if(!overhead)rows.push(['电视和电脑',mobileUI()?'轻点屏幕开关':'点击屏幕或对准后按 V']);
@@ -2721,7 +3271,7 @@ document.addEventListener('pointerlockerror',()=>note('无法锁定鼠标，可�
 document.addEventListener('mousemove',e=>{
  if(document.pointerLockElement!==surface)return;
  if(player.cat&&player.air)player.air.turned=true;
- player.yaw+=e.movementX*.0024/viewZoom;player.pitch=clip(player.pitch-e.movementY*.0023/viewZoom,-1.36,1.29);guideTarget=null;
+ player.yaw+=e.movementX*.0024/viewZoom;player.pitch=clip(player.pitch-e.movementY*.0023/viewZoom,-1.36,1.29);cancelGuide();
  if(auto)auto.aiming=false;activity();
 });
 async function fullscreen(){
@@ -2759,6 +3309,7 @@ document.addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(k==='Escape'){viewZoom=1;cancelTour();hud(true);if(overhead)leaveOverview();unlock();change()}
  else if(k==='KeyK')toggleCat();
+ else if(k==='KeyQ')changePerspective();
  else if(k==='KeyV'&&!overhead){
     const i=screenHit(innerWidth/2,innerHeight/2);
     if(i!==undefined)toggleScreen(i);
@@ -2885,7 +3436,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/521c808a2bae2cbd99b37d2f07707ab3ce05ab77/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='521c808a2bae2cbd99b37d2f07707ab3ce05ab77';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/16e27c903aa1731bbfc070a0ff661d1ff3727fce/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='16e27c903aa1731bbfc070a0ff661d1ff3727fce';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -3104,7 +3655,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["3bfbbd49787a9e70f3986619",341269,19350108],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["e644ed9db4c135864b637eff",341968,19350807],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -3170,7 +3721,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("KjbPpepd02a4sDQMma87nWl8K8Dj530gidXIX7JO8lEFuWga16CQeGp4/GEgdDHt1c15k+i+Vc8H/b9zxNiVJ69ayZXrUvstNxpKsCbVTMfnu/gfWni7QBgyaJwzv2h5X7fktqpKoTf7RLXeFUGj4UJ1gK1n7AUcmyjJPU4fovqOtAqMU1TlP92mVVGTInZUOGT507sR6UfH+mPw1Ne6X8kZNBntYUNPo92Yt9U9B4Lj97Y1RwwaU36+YovF9yas9C+W6UzahG+HZpgSNulKy9NxQwJAMTiM8ILAuArO79zhfTvB7XrD0U9xEWyTz0PIsQ1agB8avMnXY7ZWDlJz5NZq9KB9e8dN/Bq1WzdGOSpm6UAKZK8lo2dDoE9vJo6RHThS5f+PGuGFnRNXf59myUAmH7PDa6qkN1dwcAjgllbvWhQZ3kODrivI/reG/AXi7bjRffaZhZIdzlfk8UzjGf383Xj9w0ERdhl9WrsE6mfDF0HPDAauuLKItNsAU/n1G0BvjGjS9/cODqDf+QQcdGrIZ3K1yGVrnDiIV2QXCGJuLf8jle678Gfo8L4TUHriCqq78XB/29q88zxOGMyvcHAhNmuLmPVPICW61SdbRoTiXFnSThDlyCnKwezypg=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("NdiHPEESW5ysMlMYzbxR1GNccFZF/1Xm+Pm+13VrTMC0OXC2OUFnpTiv/VVEXigPfzDNOun5kxYjM5SQ8oD0vTiZTN192To1xUGmSH7td05ozw1nSFNZ1IIrnI4MQj8IjyIFm54so9J85I5/r9DelIfm8kH/HAmjcSZ1zlEVJ1luP6PhLmHOxZBRK4sn1HKOyJ2AEwvgv8bPERczZCpkaxbwcQ2cY4KDFJJSUVyVNAzlNju6jydZbHHNzLnXm027L5osC8UZ57HG4SbBg//MEclgCWaXkUtcrdunh9jkLVOvm5qnVke5bGczfGhpzfG6rgbQ8eiXFUmQEkf/3P0AK0m3UFU2q479jmbEJpQ/fualL6X6NCxrurWXwMOAW0SrQxQNHHElB8+2BcrX5P59S+uOYOTaBYkbq3cCKp3cuVBpbqXuDnCYNoqkiNiSyBxGd8w+PCh/knlBFiGq604PIvNXRwjiEny9PpgxPrG4kA6SkWPfRak7OirMNsy1YjKgupXbjAAQcWJGddSQPyBkuqylK3EA+be/a3u3418DafbmBJOap0jTwiURLzjyRjFuFisd1/3NA01b2xqDoivlVkP2tdTYMWNHqSWO7awB0kbCU/rfvbMcODz2Ojy0tw=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
