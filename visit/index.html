@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-1zIYeYQ6wU/EI3/axOVHhvgWJHpo5LD3zbroLo/mnE8='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/69b7c190d4e13feee7e2f043184dca21d4931226/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-GU+oIK0Q/nPgsSfZwO0oC0lDQqbYWRw0hnqNcbBr0l8='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/1bab9c2dc115042379f126003d821e66a45be79e/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -48,6 +48,10 @@ body.lock #aim{display:block}
 #stick{display:none;position:absolute;bottom:calc(var(--bottom) + 10px);left:calc(var(--left) + 9px);height:108px;width:108px;place-items:center;border-radius:50%;background:#1b2b274a;border:1px solid #ffffff82;box-shadow:0 1px 6px #14272024;touch-action:none}
 #stick:before{content:"";position:absolute;width:76%;height:76%;border:1.5px dashed #fff6;border-radius:50%}
 #thumb{width:43px;height:43px;background:#fffdf2e8;border-radius:50%;box-shadow:0 2px 6px #15272245}
+#hop{position:absolute;right:calc(var(--right) + clamp(123px,11.8vw,177px) + 34px);bottom:var(--bottom);height:44px;padding:0 14px;border-radius:24px;touch-action:none;font-size:14px;font-weight:550;transition:transform .11s,background .15s}
+#hop svg{color:var(--accent);stroke-width:2.1;transition:transform .14s}
+#hop.air svg{transform:translateY(-3px)}
+#hop:active{transform:scale(.92);background:#29473e}
 dialog{margin:auto;border:1px solid #ffffff2c;border-radius:25px;color:var(--text);background:#192b27f5;padding:23px 25px 25px;width:min(94vw,540px);max-height:calc(100dvh - 26px);box-shadow:0 20px 85px #050e0c48;overscroll-behavior:contain}
 dialog::backdrop{background:#101a1947;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .dialogTop{display:flex;align-items:center;justify-content:space-between;gap:13px}h2{font-size:21px;font-weight:590;letter-spacing:.075em;margin:0}
@@ -81,6 +85,14 @@ summary{cursor:pointer}details p{font-size:12px;margin:8px 0 0;line-height:1.72}
 @media(max-height:540px){:root{--gap:11px}#minimap{width:99px}#stick{height:92px;width:92px}#hint{bottom:var(--bottom);gap:10px;font-size:12px}#autopilot{bottom:var(--bottom)}#notice{bottom:calc(var(--bottom) + 55px)}#board{width:min(63vw,62vh);min-width:232px;margin:3px auto}#pins button{font-size:11px;padding:3px 5px}#mapDialog{padding:12px 20px}#mapBottom{margin:3px auto}#hint kbd{font-size:10px}#hint svg{display:none}.bar button{height:38px}.bar button.round{width:38px;height:38px}}
 @media(max-width:680px) and (max-height:500px){#hint{font-size:11px;gap:6px}}
 #hud:has(#bird[aria-pressed=true]) #hint{bottom:var(--bottom)}
+@media(pointer:coarse),(max-width:700px){
+ #hop{right:calc(var(--right) + 128px);bottom:calc(var(--bottom) + 24px);width:66px;height:66px;border-radius:50%;padding:0;flex-direction:column;gap:0;font-size:13px;letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px #ffdda398,0 3px 15px #0002}
+ #hop svg{width:26px;height:26px}#hop kbd{display:none}
+}
+@media(max-width:420px){#hop{right:calc(var(--right) + 118px)}}
+@media(max-width:350px){#hop{width:56px;height:56px;right:calc(var(--right) + 111px);font-size:12px}#stick{height:96px;width:96px;left:var(--left)}}
+@media(max-height:540px) and (max-width:720px){#hop:not([hidden])~#hint,#hop:not([hidden])~#autopilot{left:43%}}
+@media(min-width:701px) and (max-width:1080px) and (pointer:fine){#hop:not([hidden])~:is(#hint,#autopilot){left:calc(50% - 143px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #broadcast{position:fixed;pointer-events:none;image-rendering:pixelated}
 #sphere{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;background:#1a2822}
@@ -189,6 +201,7 @@ body.online #message{font-size:15px}
  <div id="aim"></div>
  <button id="mini" class="glass" aria-label="打开户型图" title="打开户型图（M）"><canvas id="minimap" width="456" height="456"></canvas><span>户型图 <kbd>M</kbd></span></button>
  <div id="stick" aria-label="移动摇杆"><div id="thumb"></div></div>
+ <button id="hop" class="glass" aria-label="跳跃" aria-keyshortcuts="Space" title="靠近家具跳上去（空格）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M12 15V4m-6 6 6-6 6 6"/></svg>跳跃<kbd>空格</kbd></button>
  <div id="hint" class="glass"></div>
  <div id="autopilot" class="glass" hidden><svg viewBox="0 0 24 24"><path d="M4 10 20 4l-6 16-2.5-8z"/></svg><span id="dest"></span><button id="stop">停止</button></div>
  <div id="notice" role="status" hidden></div>
@@ -875,7 +888,9 @@ function renderScene(c,reduced=false){
  draw(c,null,m?m[0]:-1,showFloor,panelMask);
 }
 
-const blocks=[...PLAN.walls,...PLAN.jamb,...PLAN.things],spots=PLAN.spots;
+const fixed=[...PLAN.walls,...PLAN.jamb],blocks=[...fixed,...PLAN.things],spots=PLAN.spots;
+const tops=Object.values(PLAN.tops);
+const elevated=[...fixed,...PLAN.things.map((q,i)=>PLAN.tops[i]||[...q,Infinity]),...PLAN.guards.map(([a,b,c,d,h=Infinity])=>[a,b,c,d,h,.035])];
 const radius=.182;
 const floorNames=[0,2,7,3,1,5,6,8,8,9,10,11,12,13];
 function floorIndex(x,y){return PLAN.floors.findIndex(q=>x>=q[0]&&x<=q[2]&&y>=q[1]&&y<=q[3])}
@@ -884,28 +899,143 @@ function roomAt(x,y){
  let i=floorIndex(x,y);
  return i===0&&x>4.52?4:(floorNames[i]??0);
 }
-function allowed(x,y,r=radius){
+// Feet can clear a rim before the rest of the body. Keep full clearance at walls and tall furniture.
+function clearance(h,z,r,pad){
+ if(h===undefined)return r;
+ if(typeof pad==='number')return pad;
+ if(h===Infinity)return Math.min(r,.085+Math.max(0,.19-z));
+ return Math.min(r,.045+(h-z)*.66,.075+Math.max(0,.19-z));
+}
+function allowed(x,y,width=radius,z=-Infinity){
  if(floorIndex(x,y)<0)return false;
- for(const [a,b,c,d] of blocks){
-    if(x<=a-r||y<=b-r||x>=c+r||y>=d+r)continue;
+ for(const [a,b,c,d,h,pad] of z===-Infinity?blocks:elevated){
+    if(h<=z||x<=a-width||y<=b-width||x>=c+width||y>=d+width)continue;
+    const r=clearance(h,z,width,pad);
     const dx=x<a?a-x:x>c?x-c:0,dy=y<b?b-y:y>d?y-d:0;
     if(dx*dx+dy*dy<r*r-1e-10)return false;
  }
  return true;
 }
-function step(p,dx,dy){
+function step(p,dx,dy,z=-Infinity){
  const count=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.034));dx/=count;dy/=count;
  for(let k=0;k<count;k++){
     let x=p.x+dx,y=p.y+dy;
-    for(const [a,b,c,d]of blocks){
-       if(x<=a-radius||x>=c+radius||y<=b-radius||y>=d+radius)continue;
+    for(const [a,b,c,d,h,pad]of z===-Infinity?blocks:elevated){
+       if(h<=z||x<=a-radius||x>=c+radius||y<=b-radius||y>=d+radius)continue;
+       const r=clearance(h,z,radius,pad);
        const vx=x-clip(x,a,c),vy=y-clip(y,b,d),dist=Math.hypot(vx,vy);
-       if(dist>0&&dist<radius){const push=radius/dist-1;x+=vx*push;y+=vy*push}
+       if(dist>0&&dist<r){const push=r/dist-1;x+=vx*push;y+=vy*push}
     }
-    if(allowed(x,y)){p.x=x;p.y=y}
-    else if(allowed(x,p.y))p.x=x;
-    else if(allowed(p.x,y))p.y=y;
+    if(allowed(x,y,radius,z)){p.x=x;p.y=y}
+    else if(allowed(x,p.y,radius,z))p.x=x;
+    else if(allowed(p.x,y,radius,z))p.y=y;
  }
+}
+function stand(p){
+ p.feet=floorAt(p.x,p.y);p.vz=0;p.on=null;p.aim=null;p.air=null;
+}
+function launch(p,aim){
+ p.air=[p.x,p.y,p.on];p.vz=5.95;p.on=null;p.aim=aim;
+}
+function takeOff(p,dx,dy){
+ if(p.air)return false;
+ const len=Math.hypot(dx,dy);
+ if(len){dx/=len;dy/=len}else{dx=Math.sin(p.yaw);dy=Math.cos(p.yaw)}
+ // Aim at the first clear patch ahead. A single tap works even when the other thumb is idle.
+ let best=Infinity,aim=null;
+ for(const top of tops){
+    if(top===p.on)continue;
+    const [a,b,c,d,h]=top;
+    const x=clip(p.x,a+.08,c-.08),y=clip(p.y,b+.08,d-.08);
+    const ahead=(x-p.x)*dx+(y-p.y)*dy,side=Math.abs((x-p.x)*dy-(y-p.y)*dx);
+    if(ahead<.04||ahead>1.04||side>.20+.32*ahead||ahead+side>=best)continue;
+    // Try a small sideways correction if the centre is occupied by a prop or an adjacent chair.
+    patch:for(const offset of [0,.10,-.10,.19,-.19])for(let j=4;j>=0;j--){
+       const s=.04*j;
+       const u=clip(x+s*dx+offset*dy,a+.055,c-.055),v=clip(y+s*dy-offset*dx,b+.055,d-.055);
+       const cost=ahead+side+(offset?2:0);
+       if(cost>=best||!allowed(u,v,radius,h))continue;
+       const probe={x:p.x,y:p.y};
+       step(probe,u-p.x,v-p.y,2);
+       if(Math.hypot(probe.x-u,probe.y-v)>.45)continue;
+       best=cost;aim=[u,v,dx,dy];break patch;
+    }
+ }
+ launch(p,aim);
+ return true;
+}
+function underFoot(p){
+ let seat=null;
+ for(const top of tops){
+    const [a,b,c,d,h]=top;
+    if(h>p.feet||seat&&h<=seat[4])continue;
+    if(Math.hypot(p.x-clip(p.x,a,c),p.y-clip(p.y,b,d))<=.045)seat=top;
+ }
+ return seat;
+}
+function moveBody(p,dx,dy,dt){
+ if(!p.air&&!p.on){
+    if(dx||dy)step(p,dx,dy);
+    p.feet=floorAt(p.x,p.y);return;
+ }
+ const n=Math.ceil(dt*100),t=dt/n;
+ for(let k=0;k<n;k++){
+    if(!p.air&&!p.on){step(p,dx*(n-k)/n,dy*(n-k)/n);p.feet=floorAt(p.x,p.y);return}
+    let u=dx/n,v=dy/n;
+    if(p.aim){
+       const [x,y,fx,fy]=p.aim;
+       if(u*fx+v*fy<.55*Math.hypot(u,v))p.aim=null;
+       else{
+          const f=Math.min(1,2.35*t/Math.max(.001,Math.hypot(x-p.x,y-p.y)));
+          u=(x-p.x)*f;v=(y-p.y)*f;
+       }
+    }
+    const x0=p.x,y0=p.y;
+    step(p,u,v,p.feet);
+    const next=p.feet+(p.vz-8*t)*t;
+    p.vz-=16*t;
+    let seat=underFoot(p);
+    const landing=seat?seat[4]:-Infinity;
+    if(p.air&&allowed(p.x,p.y,radius,landing))p.air=[p.x,p.y,seat];
+    else if(p.air&&!p.aim){
+       // Stop free steering before an impassable gap, instead of snapping back on touchdown.
+       const q={x:p.x,y:p.y};
+       step(q,0,0,landing);
+       if(!allowed(q.x,q.y,radius,landing)){
+          p.x=x0;p.y=y0;seat=underFoot(p);
+       }
+    }
+    const base=seat?seat[4]:floorAt(p.x,p.y);
+    if(p.on&&p.on[4]>base){
+       // Check space beyond the seat, including any legs or base protruding below it.
+       const [a,b,c,d]=p.on;
+       const q={x:p.x+3*(p.x-clip(p.x,a,c)),y:p.y+3*(p.y-clip(p.y,b,d))};
+       step(q,0,0,seat?base:-Infinity);
+       if(!allowed(q.x,q.y,radius,seat?base:-Infinity)){
+          p.x=x0;p.y=y0;p.vz=0;continue;
+       }
+       p.air=seat?[x0,y0,p.on]:[q.x,q.y,null];
+    }
+    if(next<=base&&p.vz<0){
+       const z=seat?base:-Infinity;
+       if(!allowed(p.x,p.y,radius,z)){
+          step(p,0,0,z);
+          // A crevice can admit the feet but not a standing player. Keep the last stable foothold.
+          if(!allowed(p.x,p.y,radius,z))[p.x,p.y,seat]=p.air;
+       }
+       p.feet=seat?seat[4]:floorAt(p.x,p.y);p.on=seat;p.vz=0;p.aim=p.air=null;
+    }else{p.feet=next;p.on=null}
+ }
+}
+function eyeHeight(p,low,dt){
+ const base=floorAt(p.x,p.y),rise=p.feet-base;
+ let z=base+(low?1.11+rise/(1+.36*rise):1.61+rise/(1+.76*rise));
+ if(dt&&Math.abs(p.z-z)>=.0003)z=p.z+(z-p.z)*(1-Math.exp(-13*dt));
+ for(const [a,b,c,d,h] of PLAN.headroom){
+    const edge=Math.max(a-p.x,p.x-c,b-p.y,p.y-d,0);
+    z=Math.min(z,h-.105+Math.max(0,edge-.055)*2.65);
+ }
+ return Math.min(2.345,z);
 }
 function line(a,b,r=radius+.001){
  const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.037));
@@ -957,6 +1087,36 @@ function route(a,b){
  }
  return res;
 }
+function walkRoute(p,b){
+ const start=[p.x,p.y];
+ if(!p.on){
+    const path=route(start,b);
+    if(path||!allowed(...b))return path;
+ }
+ // First try stepping off an edge. For a seat surrounded by furniture, test a short leap instead.
+ const yaw=Math.atan2(b[0]-p.x,b[1]-p.y);
+ for(let i=p.on?0:24;i<48;i++){
+    const a=yaw+(i%2?-1:1)*Math.ceil(i/2)*Math.PI/12;
+    const dx=Math.sin(a),dy=Math.cos(a),q={...p};
+    if(i>=24){
+       const aim=[p.x+1.62*dx,p.y+1.62*dy,0,0];
+       launch(q,aim);
+       while(q.air)moveBody(q,0,0,.04);
+       if(q.on||!allowed(q.x,q.y,radius+.002))continue;
+       const path=route([q.x,q.y],b);
+       if(path){path.launch=aim;return path}
+       continue;
+    }
+    for(let n=1;n<=40;n++){
+       moveBody(q,dx*.058,dy*.058,.04);
+       if(Math.hypot(q.x-p.x-dx*n*.058,q.y-p.y-dy*n*.058)>.05)break;
+       if(q.air||q.on||!allowed(q.x,q.y,radius+.025))continue;
+       const exit=[q.x,q.y],path=route(exit,b);
+       if(path)return [exit,...path];
+    }
+ }
+ return null;
+}
 
 // Cube order follows the Blender axes: +Y, +X, -Y, -X, +Z and -Z.
 const sphere=el('sphere'),rooms=[];
@@ -1004,7 +1164,7 @@ function showControls(){
  el('view').setAttribute('aria-pressed',String(viewing));
  el('view').setAttribute('aria-label',el('viewText').textContent);
  el('view').title=el('viewText').textContent+'（P）';
- el('stick').hidden=viewing||overhead;
+ el('hop').hidden=el('stick').hidden=viewing||overhead;
  surface.setAttribute('aria-label',viewing?'房间全景，拖动环顾，点击户型图切换房间':'室内三维漫游，拖动环顾，点地面行走');
 }
 function installView(img){
@@ -1483,7 +1643,7 @@ function note(s,ms=2250){
 }
 function intro(){
  const h=el('hint');clearTimeout(hintTimer);
- const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):(mobileUI()?['左侧摇杆移动','拖动环顾','点地面行走']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
+ const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):(mobileUI()?['摇杆移动','拖动环顾','靠近家具点跳跃']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
  h.innerHTML=items.map(x=>'<span>'+x+'</span>').join('<em></em>');
  h.classList.remove('fade');
  hintTimer=setTimeout(()=>h.classList.add('fade'),7800);
@@ -1501,6 +1661,7 @@ function setPose(i){
  cancelTour();
  const [name,,,x,y,f,g,t]=spots[i];
  player.x=x;player.y=y;player.z=floorAt(x,y)+(low?1.11:1.61);player.yaw=Math.atan2(f,g);player.pitch=t;
+ stand(player);el('hop').classList.remove('air');el('notice').hidden=true;
  walked=0;bob=0;guideTarget=null;viewZoom=1;
  change();
 }
@@ -1509,10 +1670,11 @@ function cancelTour(){
 }
 function goTo(x,y,room=-1){
  cancelTour();
- const path=route([player.x,player.y],[x,y]);
+ const path=player.air?[[x,y]]:walkRoute(player,[x,y]);
  if(!path){note('这里无法落脚，请点开阔的地面');return}
+ if(path.launch)launch(player,path.launch);
  el('notice').hidden=true;
- viewZoom=1;auto={path,room,aiming:true,time:0};
+ viewZoom=1;auto={path,room,aiming:true,time:0,waiting:!!player.air};
  el('dest').textContent=room>=0?'前往'+spots[room][0]:'步行中';
  el('autopilot').hidden=false;activity();
 }
@@ -1521,12 +1683,22 @@ function pickSpot(i){
  if(goByFoot&&!viewing){leaveOverview();goTo(spots[i][3],spots[i][4],i)}
  else showPlace(i);
 }
-function advance(dt){
- let distance=0,turn=false;
- const p=player;
+function direction(){
  const down=k=>+keys.has(k);
  const side=down('KeyD')-down('KeyA')+joystick[0];
  const ahead=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')+joystick[1];
+ return [side,ahead];
+}
+function hop(){
+ if(!ready||!walkOK||viewing||overhead||player.air)return;
+ const [side,ahead]=direction(),c=Math.cos(player.yaw),s=Math.sin(player.yaw);
+ takeOff(player,side*c+ahead*s,ahead*c-side*s);
+ cancelTour();viewZoom=1;el('notice').hidden=true;activity();
+}
+function advance(dt){
+ let distance=0,turn=false;
+ const p=player,wasAir=!!p.air,wasOn=p.on,down=k=>+keys.has(k);
+ const [side,ahead]=direction();
  const spin=down('ArrowRight')-down('ArrowLeft'),tilt=down('PageUp')-down('PageDown');
  if(viewing){
     if(side||spin||ahead||tilt){
@@ -1542,20 +1714,24 @@ function advance(dt){
     }
     return false;
  }
- if(side||ahead||spin||tilt){
-    cancelTour();
+ if(side||ahead||spin||tilt||p.air&&(!auto||auto.waiting)){
+    if(side||ahead||spin||tilt)cancelTour();
     if(side||ahead)viewZoom=1;
     p.yaw+=spin*dt*1.92/viewZoom;p.pitch=clip(p.pitch+tilt*dt*1.29/viewZoom,-1.36,1.29);turn=!!(spin||tilt);
     const dist=speed*dt/Math.max(1,Math.hypot(side,ahead));
     const c=Math.cos(p.yaw),s=Math.sin(p.yaw);
     let x=p.x,y=p.y;
-    step(p,(side*c+ahead*s)*dist,(ahead*c-side*s)*dist);
+    moveBody(p,(side*c+ahead*s)*dist,(ahead*c-side*s)*dist,dt);
     distance=Math.hypot(p.x-x,p.y-y);
+    if(!p.air&&auto?.waiting){
+       if(auto.path.launch)auto.waiting=false;
+       else goTo(...auto.path[0],auto.room);
+    }
  }else if(auto){
     let [x,y]=auto.path[0],dx=x-p.x,dy=y-p.y,l=Math.hypot(dx,dy),rate=Math.min(l,dt*(low?1.04:1.47));
     if(l>.0001){
        let a=p.x,b=p.y;
-       step(p,dx/l*rate,dy/l*rate);
+       moveBody(p,dx/l*rate,dy/l*rate,dt);
        distance=Math.hypot(p.x-a,p.y-b);
        if(auto.aiming){
           const ease=1-Math.exp(-6.3*dt);
@@ -1578,12 +1754,13 @@ function advance(dt){
  }
  const old=p.z,oldBob=bob;
  walked+=distance;
- const z=floorAt(p.x,p.y)+(low?1.11:1.61);
- p.z+=(z-p.z)*(1-Math.exp(-13*dt));
- if(Math.abs(p.z-z)<.0003)p.z=z;
- const target=distance>0&&!prefersQuiet?.011*Math.sin(walked*10.2):0;
+ if(!p.air&&!p.on)p.feet=floorAt(p.x,p.y);
+ if(wasAir&&p.on&&!auto)note('跳上了'+p.on[5],1150);
+ else if(wasOn&&!p.on)el('notice').hidden=true;
+ p.z=eyeHeight(p,low,dt);
+ const target=distance>0&&!p.air&&!prefersQuiet?.011*Math.sin(walked*10.2):0;
  bob+=(target-bob)*Math.min(1,dt*15);if(Math.abs(bob)<.0002&&!distance)bob=0;
- return turn||distance>0||old!==p.z||oldBob!==bob;
+ return wasAir||!!p.air||turn||distance>0||old!==p.z||oldBob!==bob;
 }
 function camera(){
  const aspect=surface.clientWidth/surface.clientHeight;
@@ -1766,10 +1943,10 @@ function frame(t){
 function setOverview(on){
  if(!walkOK||on===overhead)return;
  if(viewing)walkView();
- cancelTour();clearInput();quiet();
+ cancelTour();clearInput();quiet();el('notice').hidden=true;
  overhead=on;viewZoom=1;
  el('bird').setAttribute('aria-pressed',String(on));el('birdText').textContent=on?'进入室内':'立体俯视';
- el('stick').hidden=on;el('mini').hidden=on;
+ el('hop').hidden=el('stick').hidden=on;el('mini').hidden=on;
  if(on){unlock();orbit.zoom=1;orbit.focus=null;orbit.yaw=.594;orbit.pitch=-.746}
  renderScene(camera());updateHUD();intro();change();
 }
@@ -1836,7 +2013,7 @@ function clickFloor(x,y){
     const r=roomAt(...xy);
     if(!allowed(...xy)){showPlace(r);return}
     const yaw=orbit.yaw;
-    leaveOverview();player.x=xy[0];player.y=xy[1];player.z=floorAt(...xy)+(low?1.11:1.61);player.yaw=yaw;player.pitch=-.17;change();
+    leaveOverview();player.x=xy[0];player.y=xy[1];stand(player);player.z=player.feet+(low?1.11:1.61);player.yaw=yaw;player.pitch=-.17;change();
  }else goTo(...xy);
 }
 function mapXY(x,y){return [(.5+(x-4.64)/13.67),.5-(y-1.035)/13.67]}
@@ -1879,6 +2056,7 @@ function updateHUD(){
     const factor=zoom.toFixed(1)+'×';
     if(el('factor').textContent!==factor)el('factor').textContent=factor;
  }
+ el('hop').classList.toggle('air',!!player.air);
  if(!overhead&&!el('hud').hidden)drawPlan(false);
 }
 function clearInput(){
@@ -1914,7 +2092,10 @@ function helpOpen(){
     ['放大后平移',mobileUI()?'双指一起拖动':'按住 Shift 拖动'],
     ['恢复全屋视野','点击左上角倍数'],['进入房间','点击房间地面']
  ]:viewing?[['环顾房间','拖动画面'],['放大与缩小',mobileUI()?'双指捏合':'滚动鼠标滚轮'],['切换房间','点击户型图'],['当前模式',walkOK?'全景 · 点自由走动可漫游':'全景 · 固定站位']]:mobileUI()?[['前后左右移动','拖动左下角摇杆'],['环顾与抬头低头','在画面上滑动'],['步行到指定位置','轻点空地'],['选择房间','点右下角户型图'],['放大细看','双指缩放，点倍数还原']]:[['前进、后退、横移','W A S D'],['环顾与抬头低头','按住鼠标拖动'],['转向或前后走','← → ↑ ↓'],['步行到指定位置','点击空地'],['放大细看','滚轮缩放，点倍数还原'],['快走 / 降低视线','Shift C'],['户型图 / 立体俯视','M T'],['全屏 / 隐藏界面','F H'],['停止 / 退出跟随','Esc']];
- if(!viewing&&!overhead)rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
+ if(!viewing&&!overhead){
+    rows.splice(1,0,['跳上家具',mobileUI()?'靠近并朝向家具，点跳跃':'靠近并朝向家具，按空格']);
+    rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
+ }
  if(!overhead)rows.push(['电视和电脑',mobileUI()?'轻点屏幕开关':'点击屏幕或对准后按 V']);
  el('tips').innerHTML=rows.map(([a,b])=>'<div>'+a+'<b>'+(/^[A-Za-z←→↑↓ ]+$/.test(b)?b.split(' ').map(v=>'<kbd>'+v+'</kbd>').join(' '):b)+'</b></div>').join('');
  el('look').hidden=touch||overhead||!surface.requestPointerLock;
@@ -1990,6 +2171,9 @@ document.addEventListener('keydown',e=>{
  if(moveKeys.includes(k)){
     e.preventDefault();keys.add(k);cancelTour();activity();return;
  }
+ if(k==='Space'&&!overhead&&!viewing){
+    e.preventDefault();if(!e.repeat)hop();return;
+ }
  if(e.repeat)return;
  if(k==='Escape'){viewZoom=1;cancelTour();hud(true);if(overhead)leaveOverview();unlock();change()}
  else if(k==='KeyV'&&!overhead){
@@ -2006,13 +2190,16 @@ document.addEventListener('keydown',e=>{
  else if(k==='KeyH')hud(el('hud').hidden);else if(k==='KeyT')setOverview(!overhead);
  else if(k==='KeyP')toggleView();else if(k==='KeyL')follow();else if(k==='KeyC')lower();
  else if(k==='KeyR')showPlace(0);else if(k==='Slash')helpOpen();
- else if(k==='Space'&&auto){e.preventDefault();cancelTour();change()}
  else if(k==='Equal'||k==='Minus'){
     const z=k==='Equal'?1.15:1/1.15;
     if(overhead)zoomAt(orbit.zoom*z);else zoomView(z);
  }
 });
 document.addEventListener('keyup',e=>{if(keys.delete(e.code))change()});
+el('hop').addEventListener('pointerdown',e=>{
+ if(e.button===0){e.preventDefault();hop()}
+});
+el('hop').onclick=e=>{if(e.detail===0)hop()};
 function stickUpdate(e){
  const r=el('stick').getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2;
  const norm=Math.hypot(x,y),len=r.width*.316;
@@ -2115,7 +2302,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/69b7c190d4e13feee7e2f043184dca21d4931226/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='69b7c190d4e13feee7e2f043184dca21d4931226';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/1bab9c2dc115042379f126003d821e66a45be79e/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='1bab9c2dc115042379f126003d821e66a45be79e';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -2334,7 +2521,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["28cad98ce2d4127e2d5e5f70",322752,19331591],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["8c2ec09adb7f6e329b34e6bf",326905,19335744],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -2400,7 +2587,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("gDorJZnW6GM+CAvFtHrBNWXTYDUrZ1K+b9hu/4BRap1z+6iaypARTEqb7c52YAQZnPdQHhEv1Ci3crsKM5MMbSLoxxo0kDHaN0zxKaq7uSdQ/ef15HPYCDM2uckswIKTj5lCQcVopXp9L08gxmvFS1F2fsMCl7UZbrIJiFCvIEGU7rnAhkgYYfRvwQ/U2TAE1Tkor9rK4804r2dCI+q/BpdoTdCXd6E316/HKFm2uoGbgD6U1Mowv3ZhSNQcdFCzIgScgfaLXJu+F/v28Cn3mPUVe5GGr0/nSC7NPU6ZwQ9M1fg0GRUn5MXUtSHK6Txb5Xor8JRBBcfopj8rTIV0xOanA4xyXPJdoDxlt2W5QvXAI6CFUjyQ2VQgpUYeVmXKk067D9Syh9mrg8OIpjXp8RghUCCNuvm1uuzymn4hXPjtdnYkIc1yTARVtB+WVgeilpxjlID4zKkZeBuS+Vo6+t8sTaEXW9TlmG8Ugii1bkhf6VCvyqu3xq5QaT+8NT+ZBlmmpub/0NWgHfQlmkBeTqbIn0e9/Ky842PyKEIDLgYvZNQNvvLaR/iURhR0t2KViumYawCz6nPXfKmTixjYeBCYPuAcToeo1R9gq43hPNdZ3aqEGFBTSTxdfAeOPg=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("TbbQ6DMLOT5hJpl/JUuWWJcbXDtBRfMXyYNqDHdYGie+ASNHoeEW3NqefLdS/0oQ5idRJyj0j4iwxlSfKFpt4s97VwhxsJb7977JiyrdRoPcdIlS0wEvD007Ho/iO9OHomhsixUJEJl3dzZDrcnvmJkWY9liSSV4GM7h+FRQEvF3VT0x0Z/4e+CPaA7URKYJfYadfancN/OaZZGXqawWJhluXuTE3C+EYWo/ZccWhwu6sjr3Lp9/0yuPvqdXdGAdyGVGLLeXcvRWS20Glqv4vfwOgsOiROGUTcWfAhCf4Jso+SJOWfDJzvkY3R51+LUrn+6KqAtiAYNFvQmi2bsx4MDSH1qGwypw8nlEE3adZDVw/8633A5OvooRi6HGFsgP/oILk/DDeaKS7HmAaYrJq+fvQ8nfBXC4apoGKhs198jKj8G+0JwdDybHAz3VDnGjnXdfc7B2TmxVjJMwlyWzVC0oZMExY1LcvpvRcC9j4cssdfkld6rvG1zz7Oof7uivtUtEWKjOzAXV4UaoXoprR3hcqlj1mXjdgGjSQCJb0mQ0EXqmXHMBAZDd9loKJcvlnukcT6PK5bB/orKxgjfGNuMw946CJ9ZCcBcoX9BahGPFID+iV/IwpIhuZDK5Fw=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
