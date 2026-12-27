@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-6j3mxwYgRQBqIkFE3SceXhplOQ0YjHoSCjmrW9jc5Uo='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/f1df142e41291a462d65dc3ef843a6e5bbf36b64/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-1zIYeYQ6wU/EI3/axOVHhvgWJHpo5LD3zbroLo/mnE8='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/69b7c190d4e13feee7e2f043184dca21d4931226/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -318,13 +318,13 @@ vec3 tone(vec3 x){
 const frag=`#version 300 es
 ${common}
 precision highp sampler2DArray;
-uniform sampler2D irradiance,album,ground,mirror,details,film;
+uniform sampler2D irradiance,album,ground,mirror,details,film,tvGlass,pcGlass;
 uniform int playing;
 uniform vec4 screenUV[2];
 uniform sampler2DArray scans,env;
 uniform vec3 probes[13];
 uniform vec2 size,destination;
-uniform int reflectID;
+uniform int reflectID,panelMask;
 uniform bool reflected;
 in vec3 P,N,E;
 in vec2 uv,st;
@@ -445,13 +445,19 @@ void main(){
        float sparkle=pow(max(0.,dot(R,normalize(vec3(-1.,-.218,.579)))),380.);
        color+=vec3(1.22,1.04,.855)*sparkle*smoothstep(.78,1.54,shade.r);
     }
-    if(mode>=6&&mode<=9&&mode==reflectID&&pass==0){
-       vec3 z=textureLod(mirror,gl_FragCoord.xy/size,mode==9?1.49:0.).rgb;
-       if(mode!=9){result=vec4(z*vec3(.94,.962,.968),1.);return;}
-       refl=linear(z)*1.22;
+    if(mode>=6&&mode<=8){
+       if(mode==reflectID&&pass==0)result=vec4(textureLod(mirror,gl_FragCoord.xy/size,0.).rgb*vec3(.94,.962,.968),1.);
+       else result=vec4(sqrt(max(vec3(0.),refl*.907)),1.);
+       return;
     }
-    if(mode>=6&&mode<=8){result=vec4(sqrt(max(vec3(0.),refl*.907)),1.);return;}
-    if(mode==9)fr=vec3(.115+.36*rim);
+    if(mode==9||mode==28){
+       if(pass==0&&(screenID&panelMask)!=0){
+          vec2 q=gl_FragCoord.xy/size;
+          vec3 reflectedRoom=mode==9?textureLod(tvGlass,q,1.49).rgb:textureLod(pcGlass,q,1.49).rgb;
+          refl=linear(reflectedRoom)*1.22;
+       }
+       fr=vec3(.115+.36*rim);
+    }
     if(mode==13)fr=vec3(.172+.33*rim);
     if(mode==14||mode==18){
        if(pass==0&&mode==reflectID&&n.z>.985){
@@ -639,8 +645,8 @@ async function upload(slot,keys,repeat,mip=true){
  }catch(e){gl.deleteTexture(tex);throw e}
  finally{discard(image);if(shrink)shrink.width=shrink.height=1}
 }
-function target(slot){
- const frame=gl.createFramebuffer(),tex=gl.createTexture(),depth=gl.createRenderbuffer();
+function target(slot,sharedDepth){
+ const frame=gl.createFramebuffer(),tex=gl.createTexture(),depth=sharedDepth||gl.createRenderbuffer();
  bindTex(slot,tex);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -650,12 +656,15 @@ function target(slot){
  gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
  let width=0,height=0;
- return {tex,slot,frame,resize(w,h){
+ return {tex,slot,frame,depth,resize(w,h){
       if(width===w&&height===h)return;
       width=w;height=h;
       bindTex(slot,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.generateMipmap(gl.TEXTURE_2D);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,frame);gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
-      gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,frame);
+      if(!sharedDepth){
+         gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+         gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);
+      }
       if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('反射缓冲区不可用');
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  }};
@@ -672,10 +681,10 @@ async function startGL(){
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  lit=pipeline(vert,frag);
- for(const [i,key]of ['irradiance','scans','album','env','unused','ground','mirror','details'].entries())if(key!=='unused')gl.uniform1i(lit.u(key),i);
- // Keep the wallpaper's atlas coordinates when idle. The television faces the other way.
+ for(const [i,key]of ['irradiance','scans','album','env','unused','ground','mirror','details','tvGlass'].entries())if(key!=='unused')gl.uniform1i(lit.u(key),i);
+ // The television and monitor face opposite walls.
  gl.uniform4fv(lit.u('screenUV[0]'),DB.screens.flatMap(([x,y,z,X,Y,Z],i)=>[i?x:X,Z,(i?1:-1)/(X-x),1/(z-Z)]));
- gl.uniform1i(lit.u('film'),10);
+ gl.uniform1i(lit.u('film'),10);gl.uniform1i(lit.u('pcGlass'),11);
  initFilm();
  gl.uniform2fv(lit.u('lmSize'),DB.wh);gl.uniform4fv(lit.u('props[0]'),DB.mat.flat());gl.uniform3fv(lit.u('probes[0]'),DB.probes.flat());
  gl.uniform3fv(lit.u('hubs[0]'),DB.fans.flatMap(f=>f[0]));
@@ -695,7 +704,7 @@ async function startGL(){
  delete files.scene;
  blank=gl.createTexture();bindTex(6,blank);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
- ground=target(5);mirror=target(6);
+ ground=target(5);mirror=target(6);bindTex(8,blank);bindTex(11,blank);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const err=gl.getError();if(err)throw Error('图形初始化失败 '+err);
 }
@@ -747,16 +756,21 @@ function behindWall(eye,b,solid){
 const planes=DB.mirrors;
 function whichMirror(c){
  const [x,y]=c.eye;
- // Share one reflection buffer between mirrors, the television, the table and the stove.
- let k=x>5&&x<6.54&&y>4.87?0:x>7.91&&y>1.9&&y<3.72?1:x<4.93&&y>3.9?2:
-       x>4.26&&x<6.54&&y<0&&y>-3.1?5:x>3.25&&x<6.54&&y>0&&y<3.9?4:
-       x>-.21&&x<5.52&&y>0&&y<3.9?3:-1;
- while(k>=0){
+ const k=x>5&&x<6.54&&y>4.87?0:x>7.91&&y>1.9&&y<3.72?1:x<4.93&&y>3.9?2:
+       x>4.26&&x<6.54&&y<0&&y>-3.1?4:x>3.25&&x<6.54&&y>0&&y<3.9?3:-1;
+ let fixture=null;
+ if(k>=0){
     const [id,pl,...bb]=planes[k];
-    if(dot(pl,c.eye)-pl[3]>=.047&&onScreen(c,[0,0,0,0,...bb]))return [id,pl,bb];
-    k=k===4&&x<5.52?3:-1;
+    if(dot(pl,c.eye)-pl[3]>=.047&&onScreen(c,[0,0,0,0,...bb]))fixture=[id,pl,bb];
  }
- return null;
+ // Both screens are visible through the hall doors on wide displays.
+ const visible=[fixture];
+ for(const [i,{box}] of screens.entries()){
+    const face=i?box[5]:box[8];
+    if((i?y<face:y>face)&&onScreen(c,box)&&!behindWall(c.eye,box,PLAN.solid))
+       visible.push([i?28:9,[0,i?-1:1,0,i?-face:face],DB.screens[i]]);
+ }
+ return visible;
 }
 // Only geometry visible through the projected mirror can contribute. Leave a border for filtering.
 function reflectedRegion(c,[id,,b]){
@@ -777,7 +791,7 @@ function setView(sh,c){
  gl.uniform2fv(sh.u('halfSize'),c.halfSize);
  gl.uniform1f(sh.u('ortho'),+c.ortho);
 }
-function draw(c,target,mirrorID,hasFloor){
+function draw(c,target,mirrorID,hasFloor,panelMask=0){
  const picking=c.pass===3,reflection=target&&!picking;
  const w=reflection?fw:canvasW,h=reflection?fh:canvasH;
  if(reflection)bindTex(target.slot,blank);
@@ -792,6 +806,7 @@ function draw(c,target,mirrorID,hasFloor){
  gl.uniform1i(lit.u('playing'),playing);
  gl.uniform3f(lit.u('spin'),fans[0].angle,fans[1].angle,fans[2].angle);
  gl.uniform1i(lit.u('reflected'),+hasFloor);gl.uniform1i(lit.u('reflectID'),mirrorID);
+ gl.uniform1i(lit.u('panelMask'),panelMask);
  if(auto&&auto.room<0)gl.uniform2fv(lit.u('destination'),auto.path[auto.path.length-1]);
  else gl.uniform2f(lit.u('destination'),-3,0);
  gl.uniform2f(lit.u('size'),w,h);gl.bindVertexArray(vao);
@@ -837,18 +852,27 @@ function renderScene(c,reduced=false){
     const z=floorAt(x,y);
     draw(reflectView(c,[0,0,1,z+.0002],1),ground,-1,false);
  }
- const follow=reflectionOn&&!c.ortho&&!smallGPU&&!autoLow&&!slowMode;
- let m=(ref||follow)&&whichMirror(c);
- if(m&&m[0]>8&&!ref)m=null;
- if(m){
+ const [fixture,...displays]=reflectionOn&&!c.ortho?whichMirror(c):[];
+ const m=ref||(!smallGPU&&!autoLow&&!slowMode&&fixture?.[0]<=8)?fixture:null;
+ function reflect(m,buffer){
     const v=reflectView(c,m[1],2),p=v.cut;
     // A wall behind the mirror is absent from its reflected view and must never hide an object.
     if(v.eye[2]>0&&v.eye[2]<2.72)v.occluders=PLAN.solid.filter(([k,x,a,b])=>
        p[k]*x+Math.min(a*p[1-k],b*p[1-k])+Math.min(-.044*p[2],2.72*p[2])>p[3]+.025);
     v.region=reflectedRegion(c,m);
-    draw(v,mirror,-1,false);
+    draw(v,buffer,-1,false);
  }
- draw(c,null,m?m[0]:-1,showFloor);
+ if(m)reflect(m,mirror);
+ let panelMask=0;
+ for(const display of displays){
+    // Keep the same projections while dragging. Only the colour textures must be independent.
+    const i=display[0]===9?0:1,screen=screens[i];
+    if(!screen.reflection)screen.reflection=target(i?11:8,mirror.depth);
+    screen.reflection.resize(fw,fh);
+    reflect(display,screen.reflection);
+    panelMask|=1<<i;
+ }
+ draw(c,null,m?m[0]:-1,showFloor,panelMask);
 }
 
 const blocks=[...PLAN.walls,...PLAN.jamb,...PLAN.things],spots=PLAN.spots;
@@ -2091,7 +2115,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/f1df142e41291a462d65dc3ef843a6e5bbf36b64/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='f1df142e41291a462d65dc3ef843a6e5bbf36b64';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/69b7c190d4e13feee7e2f043184dca21d4931226/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='69b7c190d4e13feee7e2f043184dca21d4931226';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -2310,7 +2334,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["ac606688a545844a45b40604",322802,19335464],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["28cad98ce2d4127e2d5e5f70",322752,19331591],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -2376,7 +2400,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("yd6VpNT6qSncK63W60sIa6LLfzzXMAOiDT82RL0wyT/ziAVTvcpXckj2J6P4zk3HjaPxJ5wbHNKJWWmE7L+p8rQACu85tR+7wzwB5uCULtbNY+Wrx6W/aEqX2aYuN8z3sCfyutOoVeTU5/K4dMP1WnKKsFPYjeJAGKEBjY9ZcOl/9rpyqKD1ONVDiMOGkJ9eef4JvPSzsqLz3VlpaYuvH0gCfY5XYULIbDSV192xgddhkuwzmNTD2uQRO0gMLG1JU2RWFXY3kji9S+DliZt4L/gZQGeDHgaYH6e6m4UQeFbF7cdtRaM21PdvYuWqg4aBBvkbojT99dEmuAiJXpsXw40ESAygJSfMSS8GSvxUDf5w2Y4E5tgqSHuQFxvkYFDqcGfElPDFw901dPsniulYJAkDZN8j9O2njkS6qEQqCP/GAcgk6IAnsJrD9zzJC71RAAFzZRJYZ1aYvFihjizINljVx1eR/RwU8OCWkqj1CUEZS31B5/ZQXuFpJvqN22EktmO+WJOtzxaKcWojrVGd+OsqzBZUtC8AgHqD/Qfcopt7c8lF5y0wtip+FqIA29uMcKdc/DdRI1aflk7g9YEFRL1tJQ2oeV7CFCxMAOh+70YVqazghFZmTiy+QETDTA=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("gDorJZnW6GM+CAvFtHrBNWXTYDUrZ1K+b9hu/4BRap1z+6iaypARTEqb7c52YAQZnPdQHhEv1Ci3crsKM5MMbSLoxxo0kDHaN0zxKaq7uSdQ/ef15HPYCDM2uckswIKTj5lCQcVopXp9L08gxmvFS1F2fsMCl7UZbrIJiFCvIEGU7rnAhkgYYfRvwQ/U2TAE1Tkor9rK4804r2dCI+q/BpdoTdCXd6E316/HKFm2uoGbgD6U1Mowv3ZhSNQcdFCzIgScgfaLXJu+F/v28Cn3mPUVe5GGr0/nSC7NPU6ZwQ9M1fg0GRUn5MXUtSHK6Txb5Xor8JRBBcfopj8rTIV0xOanA4xyXPJdoDxlt2W5QvXAI6CFUjyQ2VQgpUYeVmXKk067D9Syh9mrg8OIpjXp8RghUCCNuvm1uuzymn4hXPjtdnYkIc1yTARVtB+WVgeilpxjlID4zKkZeBuS+Vo6+t8sTaEXW9TlmG8Ugii1bkhf6VCvyqu3xq5QaT+8NT+ZBlmmpub/0NWgHfQlmkBeTqbIn0e9/Ky842PyKEIDLgYvZNQNvvLaR/iURhR0t2KViumYawCz6nPXfKmTixjYeBCYPuAcToeo1R9gq43hPNdZ3aqEGFBTSTxdfAeOPg=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
