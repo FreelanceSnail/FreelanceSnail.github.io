@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-rloPN/EgX40O1FQsv9VimBWq23YpvKdIHFit3MaHLEA='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/27e7ed207cb5c9719c84aa1e1b6eb850052cf9a5/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-yggx/nIT5iOEqq3XUdZydB71okkFtSMXqzoaJEqe5kk='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/5342e2693ac1f10538b2c3467f96970f3a38626a/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -1264,9 +1264,11 @@ function crossing(x,y,dx,dy,b,r){
 }
 // Solve the vertical parabola first. Delay the horizontal push just enough to clear edges and rails.
 function catArc(p,x,y,top,drop=false){
- const a=p.feet,h=top?top[4]:floorAt(x,y),dx=x-p.x,dy=y-p.y,len=Math.hypot(dx,dy);
- if(len>2.68||!(top?catPerch(x,y,h):catGround(x,y)))return null;
  const fanStep=top?.[5]==='壁挂空调'&&p.on?.[5]==='风扇上沿';
+ // Push out from the crown of the fan before rising past the air vane.
+ const push=fanStep?2.344-p.x:0;
+ const a=p.feet,h=top?top[4]:floorAt(x,y),dx=x-p.x-push,dy=y-p.y,len=Math.hypot(dx,dy);
+ if(len>2.68||!(top?catPerch(x,y,h):catGround(x,y)))return null;
  if(top&&h>a){
     // Only solid footholds count. Jump height is measured from the paws, never the camera.
     if(h-a>(fanStep?1.49:p.on?1.18:1.10)||!p.on&&h>1.10)return null;
@@ -1279,7 +1281,7 @@ function catArc(p,x,y,top,drop=false){
  for(const b of catBoxes){
     if(b[4]<=low+.0001||b[5]>high+1.55)continue;
     let range;
-    if(!sidestep)range=crossing(p.x,p.y,dx,dy,b,.049);
+    if(!sidestep)range=crossing(p.x+push,p.y,dx,dy,b,.049);
     else{
        const edge=.078;
        for(const [t,u,q,r] of [[0,edge,0,sidestep],[edge,1-edge,sidestep,sidestep],[1-edge,1,sidestep,0]]){
@@ -1306,8 +1308,8 @@ function catArc(p,x,y,top,drop=false){
        from=Math.max(from,up-half-travel*lo);
        to=Math.min(to,up+half-travel*hi);
     }
-    if(from>to+1e-7)continue;
-    return {x:p.x,y:p.y,dx,dy,top,h,up,peak,span,from:(from+to)/2,travel,t:0,drop,sidestep};
+    if(from>to+1e-7||push&&(from+to)/2<.36)continue;
+    return {x:p.x,y:p.y,dx:x-p.x,dy,top,h,up,peak,span,from:(from+to)/2,travel,t:0,drop,sidestep,push};
  }
  return null;
 }
@@ -1451,6 +1453,7 @@ function catMove(p,dx,dy,dt){
     const d=clip((j.t-j.from)/j.travel,0,1);
     p.x=j.x+d*j.dx;p.y=j.y+d*j.dy;p.feet=j.peak-(j.t-j.up)**2;
     if(j.sidestep)p.x+=j.sidestep*Math.min(1,d/.078,(1-d)/.078);
+    if(j.push)p.x+=j.push*(Math.min(1,j.t/.36)-d);
     if(j.t===j.span){p.air=null;p.feet=j.h;p.on=j.top}
     return;
  }
@@ -2138,30 +2141,43 @@ function fitKitten(){
 const soleZ=new Float32Array(4),padShadows=new Float32Array(12);
 const steps=PLAN.floors.concat(PLAN.cat.steps);
 const quilts=Object.fromEntries(Object.entries(PLAN.cat.soft).map(([name,[n,m,s]])=>[name,[n,m,atob(s)]]));
+const cushions=PLAN.cat.tops.filter(t=>quilts[t[5]]);
 function padHeight(p,x,y,r){
- const top=p.on||p.air?.top;
+ const top=p.on||(p.air&&cushions.find(t=>Math.abs(t[4]-p.feet)<.061&&inside(x,y,t,.1)));
  let z=p.feet;
  if(!p.air&&!p.on)z=floorAt(x,y);
- const [a,b,c,d]=kitten.space;
+ const [a,b,c,d,roof]=kitten.space;
  for(const q of steps){
-    if(q[4]<=z||q[4]>p.feet+.17||q[0]>c||q[2]<a||q[1]>d||q[3]<b)continue;
+    if(q[4]<=z||q[4]>p.feet+.17||q[4]>roof||q[0]>c||q[2]<a||q[1]>d||q[3]<b)continue;
     const gap=Math.max(0,q[0]-x-r,x-q[2]-r,q[1]-y-r,y-q[3]-r);
     z=Math.max(z,q[4]-gap*1.12);
  }
  if(top&&quilts[top[5]]&&top[4]+.06>z&&p.feet>=top[4]-.001){
-    const [n,m,h]=quilts[top[5]],u=clip((x-top[0]+.12)*25,0,n-1.001),v=clip((y-top[1]+.12)*25,0,m-1.001);
+    const [n,m,h]=quilts[top[5]],u=clip((x-top[0]+.12)*50,0,n-1.001),v=clip((y-top[1]+.12)*50,0,m-1.001);
     const a=u%1,b=v%1,j=Math.floor(u)*m+Math.floor(v);
     const row=i=>h.charCodeAt(i)*(1-b)+h.charCodeAt(i+1)*b;
-    z=Math.max(z,top[4]+.001*(row(j)*(1-a)+row(j+m)*a));
+    const rise=.001*(row(j)*(1-a)+row(j+m)*a-80);
+    if(rise<0&&p.on&&z===p.feet)z+=rise;
+    else z=Math.max(z,top[4]+rise);
  }
  return z;
 }
 // Place each pad on its own support, extending the lower leg as the shoulders clear a step.
 function plantPaws(p,incline){
- let base=padHeight(p,bones[12],bones[13],.088),sum=0;
+ let base=padHeight(p,bones[12],bones[13],.105),sum=0;
  const lift=Math.abs(incline)*.103;
  for(let i=0;i<4;i++){
-    const m=(12+i)*16,z=padHeight(p,bones[m+12],bones[m+13],.061);
+    const m=(12+i)*16;
+    // Draw the toes back from the lip. Keep the upper end of the short leg at the shoulder.
+    if(p.on&&bones[m+14]<p.feet+.068)for(let d=0;d<2;d++){
+       const inset=Math.min(.025,.5*(p.on[d+2]-p.on[d])-.018);
+       const lo=Math.max(p.on[d]+inset,kitten.space[d]+.061),hi=Math.min(p.on[d+2]-inset,kitten.space[d+2]-.061);
+       const u=m+12+d;
+       if(lo>hi)continue;
+       const change=clip(clip(bones[u],lo,hi)-bones[u],-.086,.086);
+       bones[u]+=change;bones[u-64]+=.5*change;bones[u-68]-=change/(i<2?10.6:11.6);
+    }
+    const z=padHeight(p,bones[m+12],bones[m+13],p.on?.043:.061);
     soleZ[i]=z;sum+=z;base=Math.max(base,z-.021-lift);
  }
  base=Math.max(base,sum/4,padHeight(p,bones[44],bones[45],.095)-.014*clip(2*kitten.fit-1,0,1)-.08*incline);
@@ -2185,7 +2201,9 @@ function poseKitten(){
     return Math.min(Math.abs(dx)<.001?2:((dx>0?x1:x0)-p.x)/dx,Math.abs(dy)<.001?2:((dy>0?y1:y0)-p.y)/dy);
  }
  const tight=clip((.47-Math.min(x1-x0,y1-y0))/.21,0,1);
- const tuck=Math.max(tight,.54*clip((.29-room(sn,cs))/.15,0,1));
+ const width=p.on?Math.min(Math.min(p.on[2],x1)-Math.max(p.on[0],x0),Math.min(p.on[3],y1)-Math.max(p.on[1],y0)):1;
+ const brace=clip((.27-width)/.14,0,1);
+ const tuck=Math.max(tight,.86*brace,.54*clip((.29-room(sn,cs))/.15,0,1));
  const phase=a?a.t/a.span:0;
  const fly=a?Math.sin(PI*phase):0,launch=a?Math.sin(2*PI*phase):0;
  const ramp=(l,r)=>{const q=clip((t-l)/(r-l),0,1);return q*q*(3-2*q)};
@@ -2198,7 +2216,7 @@ function poseKitten(){
  const glance=clip(Math.sin(p.guide?k.goal-k.heading:k.heading-p.yaw-k.offset)*.51,-.44,.44)*(1-stride)*(1-fly);
  const eyeOpen=1-.955*Math.max(lap*.86,rub);
  const nod=(.11+.16*p.pitch+.13*launch+k.look*(1-groom)-.21*tuck)*(1-fold)-.44*groom+.106*wipe;
- const size=.01*(1-.236*fold);
+ const size=.01*(1-.236*fold-.10*brace*(1-fold));
  const height=.01*k.fit*(1+.48*fold);
  const hips=13.7+bounce*(1-.57*fold)-3.65*fold-2.3*tuck*(1-fold);
  joint(0,-1,p.x,p.y,p.feet,0,0,k.heading,size,size,height);
@@ -2211,7 +2229,7 @@ function poseKitten(){
  }
  joint(7,2,0,10.32,-3.45-1.1*lick,-.36,0,0,lick,lick,lick);
  // On a rail the paws line up one in front of the other.
- const rail=p.on&&Math.min(p.on[2]-p.on[0],p.on[3]-p.on[1])<.12;
+ const rail=width<.12;
  for(let i=0;i<4;i++){
     const s=i%2?1:-1,front=i<2,hand=front&&s===side,sign=front?1:-1;
     const cycle=walk+(front?0:PI+.19)+(s>0?PI:0);
@@ -3576,7 +3594,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/27e7ed207cb5c9719c84aa1e1b6eb850052cf9a5/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='27e7ed207cb5c9719c84aa1e1b6eb850052cf9a5';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/5342e2693ac1f10538b2c3467f96970f3a38626a/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='5342e2693ac1f10538b2c3467f96970f3a38626a';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -3795,7 +3813,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["282123cd845de99f87d59b41",356571,19419287],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["c6727a439e20a3d3095b357d",386074,19448790],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -3861,7 +3879,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("nuRD2YCiv9gLsX15MGxgNhz3dKH2qDdOhxrHVKup3048P3iStoLvOrIIVYbFyZphPCVpb8OR1MxQQB8tx2pd1XgVpJHKJwlof/kY1R7sykzc8wdxNhGCaN1lsxu9ImQtq3B6QU0U5jNoTQyzHHlnfNWpq7PlrQgCs4MmvNl6N3NWwvcH9PHsDiwCpMzNNHzXvJzwqPYN8r8AwECrnwPaL0/HHlfx/Hz8J4h7WnCnbzH51NKTQtY5JuHNofWYE5dpKK5APVfgni39AVHQas2hvtKGXt2if3NInNGKlaxzq7+oNXCLuuNmHQr2OVPdTkvtdHTkJagecp45arwJthdsDg/ClTNPTQ+fIS1/ncfHAg3c0AnO0LGRdGZrLoCXRVAgjP7zaD5Qx2uzHjDWlH+dyHMq7Ss7XMaPL9iUj9RbCU5YFr4ylsvcP+qZwdUuVh1G2NMEAGOXcMmjnqvs3IH1Z89QlhYO5xRmK83P0qcXAxWVQ27kMDHfPgkMZENvuxHSRIhcsRqIeN5mRDrPOeQPgouz6mYWKpJeMslRlQ1dC01jIivbZqKATLk3srR3RFMVr6zT+djJ9KG5LzYQDQgYdBvRMtfvJgcdgvAo/5b5Y5Ks8I+sv1eqTU/ikaDJ2w=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("gKVCchCrR3OOv2BOU8Z/BqyQErpHKKB29p4dty63OGJB0034MalWjcQCKNA9myuHu/VRkznaWANO5/ZvAmTVXCDMXUrDJDZrCF1k9+VOnwBWLDGwEjH+4qQrHmIf6/7gXYENXIExhuB2iSLfSfBr87VN1eWDwgeNhtcGOC2btGM38CK33Sjj7JnG/khGqrt4wM9C+pXhKN6kouBauypIXC849FCUFasuWfIQukc3Yy/6lT5oi94yn2EoX7o2P6H+edhoqPaDNNryzFp5OJfldacVgf+XaD/AEWm3a93PsGAQcWFnLasHCiFr9RthqRnD+mCntz2IScOCytZgn4wU/WcUjfgXRaVFCmvJeec60gSQc9Ct0V7dDuO+XORvugPe/Y4LH0/ooVUTv3H2sG2ASn+JnQ0JBj2r+bmGC1U8jUGh90d0lDueENYOYnSfT7Ojz/Om2gNUJGMyKCowognSpcnTxi8Es+A3WQTiz2TBzloODTy0IK7N5sR2u0CkVp5EZnUi4nnpLq/NUCv/v9Dr2siXYjeIZktif9rXA7kcvlxTIZwD2UfAxTmEjiGiWw6KdlKrnQx/kfjGQQwNekyZ0V2rhW+6WumQgGnurpFCX869Ng6Y78JopEUHv1m3Jw=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
