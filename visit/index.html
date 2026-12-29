@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-/47fa/r6SiYronfkasY0KH9pBlQVk64KbuEXJzMamm8='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/a06e285c610acd64de6ac9c4e2c02863a24ad711/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-xZoR7k51olcxPz3QNXF9ZnqcR9A+SCujdjzp6YFu+hg='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/2bbaa0ab811d7410ea97542f6b854bd034a53acc/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -48,10 +48,11 @@ body.lock #aim{display:block}
 #stick{display:none;position:absolute;bottom:calc(var(--bottom) + 10px);left:calc(var(--left) + 9px);height:108px;width:108px;place-items:center;border-radius:50%;background:#1b2b274a;border:1px solid #ffffff82;box-shadow:0 1px 6px #14272024;touch-action:none}
 #stick:before{content:"";position:absolute;width:76%;height:76%;border:1.5px dashed #fff6;border-radius:50%}
 #thumb{width:43px;height:43px;background:#fffdf2e8;border-radius:50%;box-shadow:0 2px 6px #15272245}
-#hop{position:absolute;right:calc(var(--right) + clamp(123px,11.8vw,177px) + 34px);bottom:var(--bottom);height:44px;padding:0 14px;border-radius:24px;touch-action:none;font-size:14px;font-weight:550;transition:transform .11s,background .15s}
-#hop svg{color:var(--accent);stroke-width:2.1;transition:transform .14s}
+#actions{position:absolute;display:flex;align-items:center;gap:12px;right:calc(var(--right) + clamp(123px,11.8vw,177px) + 34px);bottom:var(--bottom)}
+#actions button{position:relative;height:44px;padding:0 14px;border-radius:24px;touch-action:none;font-size:14px;font-weight:550;transition:transform .11s,background .15s}
+#actions svg{color:var(--accent);stroke-width:2.1;transition:transform .14s}
 #hop.air svg{transform:translateY(-3px)}
-#hop:active{transform:scale(.92);background:#29473e}
+#actions button:enabled:active{transform:scale(.92);background:#29473e}
 dialog{margin:auto;border:1px solid #ffffff2c;border-radius:25px;color:var(--text);background:#192b27f5;padding:23px 25px 25px;width:min(94vw,540px);max-height:calc(100dvh - 26px);box-shadow:0 20px 85px #050e0c48;overscroll-behavior:contain}
 dialog::backdrop{background:#101a1947;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .dialogTop{display:flex;align-items:center;justify-content:space-between;gap:13px}h2{font-size:21px;font-weight:590;letter-spacing:.075em;margin:0}
@@ -86,13 +87,13 @@ summary{cursor:pointer}details p{font-size:12px;margin:8px 0 0;line-height:1.72}
 @media(max-width:680px) and (max-height:500px){#hint{font-size:11px;gap:6px}}
 #hud:has(#bird[aria-pressed=true]) #hint{bottom:var(--bottom)}
 @media(pointer:coarse),(max-width:700px){
- #hop{right:calc(var(--right) + 128px);bottom:calc(var(--bottom) + 24px);width:66px;height:66px;border-radius:50%;padding:0;flex-direction:column;gap:0;font-size:13px;letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px #ffdda398,0 3px 15px #0002}
- #hop svg{width:26px;height:26px}#hop kbd{display:none}
+ #actions{right:calc(var(--right) + 128px);bottom:calc(var(--bottom) + 24px)}#actions button{width:66px;height:66px;border-radius:50%;padding:0;flex-direction:column;gap:0;font-size:13px;letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px #ffdda398,0 3px 15px #0002}
+ #actions svg{width:26px;height:26px}#hop kbd{display:none}
 }
-@media(max-width:420px){#hop{right:calc(var(--right) + 118px)}}
-@media(max-width:350px){#hop{width:56px;height:56px;right:calc(var(--right) + 111px);font-size:12px}#stick{height:96px;width:96px;left:var(--left)}}
-@media(max-height:540px) and (max-width:720px){#hop:not([hidden])~#hint,#hop:not([hidden])~#autopilot{left:43%}}
-@media(min-width:701px) and (max-width:1080px) and (pointer:fine){#hop:not([hidden])~:is(#hint,#autopilot){left:calc(50% - 143px)}}
+@media(max-width:420px){#actions{right:calc(var(--right) + 118px)}}
+@media(max-width:350px){#actions{right:calc(var(--right) + 111px)}#actions button{width:56px;height:56px;font-size:12px}#stick{height:96px;width:96px;left:var(--left)}}
+@media(max-height:540px) and (max-width:720px){#actions:has(#hop:not([hidden]))~#hint,#actions:has(#hop:not([hidden]))~#autopilot{left:43%}}
+@media(min-width:701px) and (max-width:1080px) and (pointer:fine){#actions:has(#hop:not([hidden]))~:is(#hint,#autopilot){left:calc(50% - 143px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #broadcast{position:fixed;pointer-events:none;image-rendering:pixelated}
 #sphere{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;background:#1a2822}
@@ -182,7 +183,15 @@ body.online #message{font-size:15px}
 
 #cat svg{color:var(--accent);width:22px;height:22px}
 #cat[aria-pressed=true],.cat #hop{background:#ffe0a9;color:#24362e;box-shadow:inset 0 0 0 1px #fff6,0 3px 15px #0003}
-#cat[aria-pressed=true] svg,.cat #hop svg{color:inherit}
+#cat[aria-pressed=true] svg,.cat #hop svg,.asleep #sleep svg{color:inherit}
+#sleep{background:#203b37e8;color:#fff4da}
+#sleep .sun,.asleep #sleep .moon{display:none}
+.asleep #sleep .sun{display:block}
+.asleep #sleep{background:#ffe0a9;color:#24362e}
+.asleep #hop,.asleep #stick{opacity:.4;cursor:default}
+.asleep #hop{background:#23332e;color:#fff}
+button:disabled{cursor:default}
+#mapDialog button:disabled,#reset:disabled{opacity:.52}
 #chase{gap:6px}
 #chase svg{width:20px;color:var(--accent)}
 #perch{position:absolute;bottom:calc(100% + 8px);padding:5px 11px;border-radius:20px;font-size:12px;color:#fff5e1;background:#21342ef0;pointer-events:auto;letter-spacing:.03em}
@@ -192,7 +201,7 @@ body.online #message{font-size:15px}
 @media(pointer:fine) and (min-width:701px) and (max-width:1130px){
  .cat #mini{top:calc(var(--top) + 52px);bottom:auto;padding:8px}
  .cat #minimap{width:96px}
- .cat #hop{right:var(--right)}
+ .cat #actions{right:var(--right)}
 }
 @media(max-width:950px){
  #cat{position:absolute;left:0;top:calc(100% + 9px);font-size:13px;padding:0 12px;gap:5px}
@@ -200,7 +209,7 @@ body.online #message{font-size:15px}
  #cat:not([hidden])~#lens{top:calc(100% + 60px)}
 }
 @media(pointer:coarse),(max-width:700px){
- .cat #hop{right:calc(var(--right) + 14px);bottom:calc(var(--bottom) + 26px);width:76px;height:76px}
+ .cat #actions{right:calc(var(--right) + 14px);bottom:calc(var(--bottom) + 26px)}.cat #actions button{width:76px;height:76px}
  .cat #stick{width:clamp(88px,25vw,108px);height:clamp(88px,25vw,108px);left:var(--left)}
  .cat #mini{top:calc(var(--top) + 49px);bottom:auto;border-radius:15px}
  .cat #minimap{width:68px}
@@ -215,7 +224,7 @@ body.online #message{font-size:15px}
  .cat #notice{top:calc(var(--top) + 96px)}
  .cat #mini{top:calc(var(--top) + 46px)}
  .cat #minimap{width:55px}
- .cat #hop{height:62px;width:62px;bottom:calc(var(--bottom) + 16px)}
+ .cat #actions{bottom:calc(var(--bottom) + 16px)}.cat #actions button{height:62px;width:62px}
  .cat #hop kbd{display:none}
 }
 @media(max-width:360px){#chase{padding:0 9px}#chase svg{display:none}}
@@ -253,7 +262,10 @@ body.chase #hint.fade{visibility:hidden}
  <div id="aim"></div>
  <button id="mini" class="glass" aria-label="打开户型图" title="打开户型图（M）"><canvas id="minimap" width="456" height="456"></canvas><span>户型图 <kbd>M</kbd></span></button>
  <div id="stick" aria-label="移动摇杆"><div id="thumb"></div></div>
+ <div id="actions" role="group" aria-label="动作">
+ <button id="sleep" class="glass" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="sleepText">睡觉</span></button>
  <button id="hop" class="glass" aria-label="跳跃" aria-keyshortcuts="Space" title="靠近家具跳上去（空格）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M12 15V4m-6 6 6-6 6 6"/></svg>跳跃<kbd>空格</kbd><span id="perch" aria-hidden="true"></span></button>
+ </div>
  <div id="hint" class="glass"></div>
  <div id="autopilot" class="glass" hidden><svg viewBox="0 0 24 24"><path d="M4 10 20 4l-6 16-2.5-8z"/></svg><span id="dest"></span><button id="stop">停止</button></div>
  <div id="notice" role="status" hidden></div>
@@ -1185,7 +1197,8 @@ function walkRoute(p,b){
 // Cat volumes have both a top and a bottom. The same footprint can have several walkable levels.
 // The paws can balance on a narrow rail. Walking on the floor needs room for both shoulders.
 const felineRadius=.051, folded=.097,catWidth=.128;
-const catBoxes=PLAN.cat.boxes.concat(PLAN.walls.concat(PLAN.jamb.filter((q,i)=>!PLAN.cat.hung.includes(i))).map(q=>[...q,3,-.2]));
+const catBoxes=PLAN.cat.boxes.concat(PLAN.walls.map((q,i)=>[...q,PLAN.cat.railWalls[i]??3,-.2]),
+ PLAN.jamb.filter((q,i)=>!PLAN.cat.hung.includes(i)).map(q=>[...q,3,-.2]));
 function inside(x,y,b,r=0){
  return x>=b[0]-r&&y>=b[1]-r&&x<=b[2]+r&&y<=b[3]+r;
 }
@@ -1194,14 +1207,16 @@ function catFree(x,y,z,r=felineRadius){
  for(const b of catBoxes)if(b[4]>z+.0001&&b[5]<z+folded&&inside(x,y,b,r))return false;
  return true;
 }
-function catSpace(x0,y0,z0,obstacles=catBoxes){
+function catSpace(x0,y0,z0,obstacles=catBoxes,top=null){
  let h=2.716-z0;
  // Walls constrain horizontal movement. Overhangs leave a tunnel for the crouched cat.
  const space=[-3,-6,12,8,2.716];
  for(const b of obstacles){
     if(b[4]<=z0+.0001||b[5]>z0+.54||!inside(x0,y0,b,.67))continue;
     const x=Math.max(b[0]-x0,x0-b[2]),y=Math.max(b[1]-y0,y0-b[3]),gap=Math.max(x,y);
-    if(b[5]>=z0+.089){
+    // A low shelf beside a seat constrains the flank, not the height of the ears.
+    const beside=top&&b[5]<z0+.25&&(b[0]>=top[2]||b[2]<=top[0]||b[1]>=top[3]||b[3]<=top[1]);
+    if(b[5]>=z0+.089&&!beside){
        h=Math.min(h,b[5]-z0+Math.max(0,gap-.34)*1.33);
        space[4]=Math.min(space[4],b[5]+Math.max(0,gap-.61)*2);
        continue;
@@ -1267,7 +1282,11 @@ function catArc(p,x,y,top,drop=false){
  const fanStep=top?.[5]==='壁挂空调'&&p.on?.[5]==='风扇上沿';
  // Push out from the crown of the fan before rising past the air vane.
  const push=fanStep?2.344-p.x:0;
- const a=p.feet,h=top?top[4]:floorAt(x,y),dx=x-p.x-push,dy=y-p.y,len=Math.hypot(dx,dy);
+ // Clear the overhanging shelf before rising from the monitor.
+ const pushY=p.on?.[5]==='显示器上沿'&&top?.[5]==='办公桌架顶'?6.975-p.y:0;
+ const a=p.feet,h=top?top[4]:floorAt(x,y),dx=x-p.x-push,dy=y-p.y-pushY,len=Math.hypot(dx,dy);
+ // Keep jumps inside the L-shaped balcony, including drops from the corner rail.
+ if(Math.min(p.x,x)<-1.1&&crossing(p.x,p.y,dx,dy,[-2,3.94001,-1.10001,8],0))return null;
  if(len>2.68||!(top?catPerch(x,y,h):catGround(x,y)))return null;
  if(top&&h>a){
     // Only solid footholds count. Jump height is measured from the paws, never the camera.
@@ -1281,7 +1300,7 @@ function catArc(p,x,y,top,drop=false){
  for(const b of catBoxes){
     if(b[4]<=low+.0001||b[5]>high+1.55)continue;
     let range;
-    if(!sidestep)range=crossing(p.x+push,p.y,dx,dy,b,.049);
+    if(!sidestep)range=crossing(p.x+push,p.y+pushY,dx,dy,b,.049);
     else{
        const edge=.078;
        for(const [t,u,q,r] of [[0,edge,0,sidestep],[edge,1-edge,sidestep,sidestep],[1-edge,1,sidestep,0]]){
@@ -1308,8 +1327,8 @@ function catArc(p,x,y,top,drop=false){
        from=Math.max(from,up-half-travel*lo);
        to=Math.min(to,up+half-travel*hi);
     }
-    if(from>to+1e-7||push&&(from+to)/2<.36)continue;
-    return {x:p.x,y:p.y,dx:x-p.x,dy,top,h,up,peak,span,from:(from+to)/2,travel,t:0,drop,sidestep,push};
+    if(from>to+1e-7||(push||pushY)&&(from+to)/2<.36)continue;
+    return {x:p.x,y:p.y,dx:x-p.x,dy:y-p.y,top,h,up,peak,span,from:(from+to)/2,travel,t:0,drop,sidestep,push,pushY};
  }
  return null;
 }
@@ -1322,6 +1341,10 @@ function landingSamples(){
        samples.push([.482,.467,top]);continue;
     }
     const [a,b,c,d,h]=top,w=c-a,l=d-b;
+    if(top[5]==='转角栏杆'){
+       for(const x of [a+.09,c-.027])samples.push([x,(b+d)/2,top]);
+       continue;
+    }
     const wx=Math.max(0,w-.15),wy=Math.max(0,l-.15);
     const nx=2*Math.ceil(wx/.32),ny=2*Math.ceil(wy/.32);
     for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){
@@ -1339,7 +1362,7 @@ function catHint(p,previous){
  if(!footholds)footholds=landingSamples();
  const choices=new Map();
  for(const [x,y,top] of footholds){
-    if(top===p.on||top===previous||top[4]<p.feet-.13)continue;
+    if(top===previous||top===p.on&&top[5]!=='转角栏杆'||top[4]<p.feet-.13)continue;
     const d=Math.hypot(x-p.x,y-p.y);
     if(d<.08||d>2.65)continue;
     const cost=Math.hypot(x-(top[0]+top[2])/2,y-(top[1]+top[3])/2)+.19*d;
@@ -1371,7 +1394,7 @@ function catAim(p,dx,dy,hit=null){
  if(!footholds)footholds=landingSamples();
  for(const sample of footholds){
     const [x,y,top]=sample,h=top[4];
-    if(top===p.on)continue;
+    if(top===p.on&&top[5]!=='转角栏杆')continue;
     const u=x-p.x,v=y-p.y,along=u*dx+v*dy,side=Math.abs(u*dy-v*dx);
     const d=Math.hypot(u,v);
     if(d>2.65||d<.055)continue;
@@ -1436,7 +1459,8 @@ function catWalk(p,goal){
     const path=kittenRoute([p.x,p.y],goal);
     if(path)return path;
  }
- const yaw=Math.atan2(goal[0]-p.x,goal[1]-p.y);
+ // Clear the planter by following the return rail back over the balcony floor.
+ const yaw=p.on?.[5]==='转角栏杆'?Math.PI/2:Math.atan2(goal[0]-p.x,goal[1]-p.y);
  for(let i=0;i<64;i++){
     const a=yaw+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/16;
     const jump=catExit(p,Math.sin(a),Math.cos(a),false,i>=32);
@@ -1454,6 +1478,7 @@ function catMove(p,dx,dy,dt){
     p.x=j.x+d*j.dx;p.y=j.y+d*j.dy;p.feet=j.peak-(j.t-j.up)**2;
     if(j.sidestep)p.x+=j.sidestep*Math.min(1,d/.078,(1-d)/.078);
     if(j.push)p.x+=j.push*(Math.min(1,j.t/.36)-d);
+    if(j.pushY)p.y+=j.pushY*(Math.min(1,j.t/.36)-d);
     if(j.t===j.span){p.air=null;p.feet=j.h;p.on=j.top}
     return;
  }
@@ -1462,8 +1487,13 @@ function catMove(p,dx,dy,dt){
  function move(u,v){
     if(p.on){
        const [a,b,c,d]=p.on;
-       if(d-b<.16&&Math.abs(u)>Math.abs(v))v=0;
-       if(c-a<.16&&Math.abs(v)>Math.abs(u))u=0;
+       const rail=p.on[5].endsWith('栏杆');
+       if(d-b<.16&&Math.abs(u)>Math.abs(v)){
+          v=0;if(rail)u=clip(p.x+u,a,c)-p.x;
+       }
+       if(c-a<.16&&Math.abs(v)>Math.abs(u)){
+          u=0;if(rail)v=clip(p.y+v,b,d)-p.y;
+       }
     }
     const x=p.x+u,y=p.y+v;
     if(!p.on){
@@ -1490,8 +1520,10 @@ function catMove(p,dx,dy,dt){
 }
 
 // Camera-space forelegs share the room's WebGL context. Units in this mesh are paw widths.
-const paws={side:1,painted:0,wash:0,start:0,timer:0,step:0,stride:0,bounce:0,reach:0};
+const napSeats=new Set(['沙发','长凳','成长椅','餐椅','小椅子','圆凳','琴凳','绿凳','办公椅','学习椅','豆袋椅','矮凳','阳台小凳']);
+const paws={napAt:0,wakeAt:0,napYaw:0,stretch:0,yawn:0,breath:0,flick:0,side:1,painted:0,wash:0,start:0,timer:0,step:0,stride:0,bounce:0,reach:0};
 function restPaws(active){
+ player.nap=player.unfold=paws.napAt=paws.wakeAt=paws.yawn=paws.stretch=0;
  clearTimeout(paws.timer);
  Object.assign(paws,{timer:0,wash:0,start:0,stride:0,bounce:0,reach:0,first:true});
  if(!active)paws.step=0;
@@ -1505,6 +1537,27 @@ function pawStride(distance,dt,wasAir){
 }
 function animatePaws(t,busy){
  const p=paws;
+ if(p.wakeAt){
+    const time=prefersQuiet?3:(t-p.wakeAt)*.001;
+    const ramp=(a,b)=>{const u=clip((time-a)/(b-a),0,1);return u*u*(3-2*u)};
+    player.nap=p.curled*(1-ramp(0,.61));
+    player.unfold=p.curled*(1-ramp(1.85,2.40));
+    p.yawn=ramp(.07,.47)-ramp(.74,1.15);
+    p.stretch=ramp(.84,1.49)-ramp(1.82,2.40);
+    if(time<2.40)return true;
+    restPaws(true);clearInput();updateHUD();dirty=true;
+ }
+ if(p.napAt){
+    const seconds=Math.max(0,t-p.napAt)*.001,u=prefersQuiet?1:Math.min(1,seconds/.96);
+    if(player.nap<1&&u===1)dirty=true;
+    player.nap=u*u*(3-2*u);
+    p.breath=prefersQuiet?0:Math.sin(seconds*2.15);
+    p.flick=prefersQuiet?0:Math.sin(seconds*.94);
+    if(u<1)return true;
+    // Leave the room idle between slow breaths and tail swishes.
+    if(!prefersQuiet&&!p.timer)p.timer=setTimeout(()=>{p.timer=0;change()},100);
+    return false;
+ }
  if(busy){
     if(p.timer||p.start){clearTimeout(p.timer);p.timer=p.start=p.wash=0}
     return false;
@@ -1516,7 +1569,7 @@ function animatePaws(t,busy){
     dirty=true;
  }
  if(!prefersQuiet&&!p.timer){
-    // Sleeping cats don't need a render loop. Wake only for the next short grooming gesture.
+    // Wake only for the next short grooming gesture.
     p.timer=setTimeout(()=>{
        p.timer=0;
        if(!player.cat||overhead||viewing||document.hidden||mapDlg.open||helpDlg.open)return;
@@ -1712,16 +1765,16 @@ function drawPaws(c){
     const arm=s===p.side,licking=arm?lap:0,rubbing=arm?sweep:0;
     const stride=s*Math.sin(p.step)*p.stride;
     const scale=k*(1+.34*licking+.91*rubbing+.036*stride+.105*p.reach);
-    const home=Math.min(.103*w,1.31*k);
+    const home=Math.min(.103*w,1.31*k)*(1-.39*player.nap);
     const cheek=.5*w-Math.min(.19*w,1.24*k);
     // Fold the elbow towards the cheek first. Only the short mitten enters the centre of the view.
     const across=rubbing*(2-rubbing),lift=rubbing*rubbing;
     const x=s*((home*(1-licking)+.135*k*licking)*(1-across)+across*(cheek+.34*k*wipe)+.08*k*p.reach);
-    const y=k*(.543-.129*c.sight[2]+stride*.19+p.reach*.408-.126*p.bounce+.20*licking-.071*lick)
+    const y=k*(.543+.50*p.stretch-.13*p.yawn+player.nap*(.14+.025*p.breath)-.129*c.sight[2]+stride*.19+p.reach*.408-.126*p.bounce+.20*licking-.071*lick)
             +h*(.393*lift+.073*wipe*(arm?1:0));
-    const tilt=s*(.16+.05*stride+.415*licking+.93*across+.17*wipe*(arm?1:0));
+    const tilt=s*(.16-.18*p.stretch+.46*player.nap+.05*stride+.415*licking+.93*across+.17*wipe*(arm?1:0));
     gl.uniform4f(sh.u('frame'),x*2/w,y*2/h-1,scale*2/w,scale*2/h);
-    gl.uniform3f(sh.u('angles'),-.178-.132*stride+.225*p.reach+.25*rubbing,-s*(.09+.38*licking+2.85*rubbing),tilt);
+    gl.uniform3f(sh.u('angles'),-.178-.132*stride+.225*p.reach-.28*p.stretch+.25*rubbing,-s*(.09+.38*licking+2.85*rubbing),tilt);
     gl.uniform1f(sh.u('bend'),s*(-.018+.054*rubbing));
     gl.uniform1f(sh.u('hand'),s);
     gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
@@ -1757,8 +1810,22 @@ function rimSupport(x,y,current){
  return result;
 }
 function kittenHeight(p){
- kitten.space=catSpace(p.x,p.y,p.feet,rim.includes(p.on)?rimBoxes:catBoxes);
- return clip((kitten.space[5]-.005)/.37,.245,1);
+ // Scoot away from the front edge as the paws fold. The camera follows the same centre.
+ const k=kitten,top=p.on,nap=top?Math.max(p.nap||0,p.unfold||0):0;
+ function seat(u,i){
+    if(!top)return u;
+    const a=top[i],b=top[i+2],inset=Math.min(.193,(b-a)*.5);
+    const edge=top[5]==='沙发'?clip(u,a+.155,b-.155):u;
+    return edge+(clip(u,a+inset,b-inset)-edge)*nap;
+ }
+ k.x=seat(p.x,0);k.y=seat(p.y,1);
+ const space=k.space=catSpace(k.x,k.y,p.feet,rim.includes(top)?rimBoxes:catBoxes,top);
+ if(nap||top?.[5]==='沙发')for(let i=0;i<2;i++){
+    const lip=.016+.5*Math.max(0,.34-top[i+2]+top[i])+(top[5]==='沙发'?.055:.24)*(1-nap);
+    space[i]=Math.max(space[i],top[i]-lip);
+    space[i+2]=Math.min(space[i+2],top[i+2]+lip);
+ }
+ return clip((space[5]-.005)/.37,.245,1);
 }
 function kittenView(p,aspect,dt){
  const k=kitten,first=!k.cam||!dt,ease=first||prefersQuiet?1:1-Math.exp(-15*dt);
@@ -1770,15 +1837,16 @@ function kittenView(p,aspect,dt){
  if(Math.abs(k.ground-p.feet)<.001)k.ground=p.feet;
  const z=Math.max(k.ground+.152*k.fit,p.feet+.044);
  const h=clip(.633/aspect,.535,1.04),w=h*aspect;
- const reach=(.54+.36/h)*(.74+.26*k.fit)/Math.sqrt(viewZoom);
+ const nap=Math.max(p.nap||0,p.unfold||0);
+ const reach=(.54+.36/h)*(.74+.26*k.fit)*(1-.29*nap)/Math.sqrt(viewZoom);
  const down=floorAt(p.x,p.y)+.045-z,up=2.677-z;
  const low=Math.asin(clip(down/reach,-.996,0)),high=Math.asin(clip(up/reach,0,.996));
- const want=clip((.369+.102*k.fit-p.pitch*.72)*k.fit,low,high);
+ const want=clip((.369+.102*k.fit-p.pitch*.72-.248*nap)*k.fit,low,high);
  // Measure the available boom lengths for one vertical fan of rays. Leave room for the near plane.
  const spans=[];
  function section(offset){
     spans.length=0;
-    sweep(offset,p.x,p.y,z);
+    sweep(offset,k.x,k.y,z);
     // Start clearing the landing a fifth of a second before the paws touch.
     const j=p.air;
     if(j&&j.span-j.t<.51)sweep(offset,j.x+j.dx,j.y+j.dy,j.h+.152*k.fit);
@@ -1831,7 +1899,7 @@ function kittenView(p,aspect,dt){
  if(Math.abs(k.offset-offset)<.001)k.offset=offset;
  let limit=dist;
  if(p.air||k.tilt!==tilt||k.offset!==offset){
-    spans.length=0;sweep(k.offset,p.x,p.y,z);limit=length(k.tilt);
+    spans.length=0;sweep(k.offset,k.x,k.y,z);limit=length(k.tilt);
     // Interpolation around an edge can cross the very object the two end poses avoid.
     if(limit<Math.min(dist,.28)){k.tilt=tilt;k.offset=offset;limit=dist}
  }
@@ -1839,9 +1907,9 @@ function kittenView(p,aspect,dt){
  if(limit-k.arm<.001)k.arm=limit;
  k.settling=k.tilt!==tilt||k.offset!==offset||k.arm!==limit||height!==k.fit||k.ground!==p.feet;
  const r=k.arm*Math.cos(k.tilt),yaw=p.yaw+k.offset;
- const eye=[p.x-r*Math.sin(yaw),p.y-r*Math.cos(yaw),z+k.arm*Math.sin(k.tilt)];
+ const eye=[k.x-r*Math.sin(yaw),k.y-r*Math.cos(yaw),z+k.arm*Math.sin(k.tilt)];
  const zoom=clip(reach/Math.max(.28,k.arm),1,2)/Math.sqrt(viewZoom);
- const lift=Math.atan(.275*h*zoom*k.fit)+Math.max(0,p.pitch-.6)*.26;
+ const lift=Math.atan((.275-.20*nap)*h*zoom*k.fit)+Math.max(0,p.pitch-.6)*.26;
  return basis(eye,yaw,lift-k.tilt,[w*zoom,h*zoom]);
 }
 function perchHeading(p){
@@ -1887,6 +1955,8 @@ layout(location=0) in vec3 point;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec2 tag;
 uniform mat4 pose[32];
+uniform float yawn;
+uniform float nap;
 uniform vec4 shade,soles;
 out vec3 P,N,L;
 out float tuft;
@@ -1898,6 +1968,8 @@ void main(){
  L=point;
  if(part==16)L.z=fract(tag.y);
  P=(m*vec4(point,1.)).xyz;
+ if(j==7&&(part==15?yawn>0.:yawn<=0.))P=m[3].xyz;
+ if(j==5||j==6)P+=pose[2][2].xyz*nap*(.111*point.x*point.x-.4);
  P.z=max(P.z,j>=8&&j<16?soles[j%4]:shade.z);
  if(part==17)P.z=shade.x;
  N=mat3(m)*normal;
@@ -1911,6 +1983,7 @@ in vec3 P,N,L;
 in float tuft;
 flat in int part;
 uniform vec4 shade,edge;
+uniform float nap;
 uniform vec3 pads[4];
 out vec4 result;
 const vec3 milk=vec3(1.,.961,.874),ginger=vec3(1.,.673,.316),tabby=vec3(.795,.319,.087);
@@ -1930,7 +2003,8 @@ void main(){
        vec2 d=(P.xy-pads[j].xy)*22.;
        a+=pads[j].z*exp(-dot(d,d));
     }
-    result=vec4(.137,.070,.047,min(.86,a)*shade.y);
+    vec2 margin=min(P.xy-edge.xy,edge.zw-P.xy);
+    result=vec4(.137,.070,.047,min(.86,a)*shade.y*smoothstep(0.,.044,min(margin.x,margin.y)));
     return;
  }
  vec3 n=normalize(N),V=normalize(eye-P);
@@ -1983,6 +2057,7 @@ void main(){
     col+=vec3(.122,.166,.18)*smoothstep(.16,.84,q.y);
     col=mix(col,vec3(1.,.996,.96),1.-smoothstep(.196,.255,length(q-vec2(.29,.41))));
     col+=.94*(1.-smoothstep(.075,.127,length(q+vec2(.242,.29))));
+    col=mix(col,vec3(.14,.061,.036),smoothstep(.38,.89,nap));
     key=1.;
  }else if(part==10){
     col=vec3(.21,.089,.043);
@@ -1990,6 +2065,8 @@ void main(){
     col=vec3(.477,.163,.119);
  }else if(part==12){
     col=vec3(1.,.94,.82);key=1.;
+ }else if(part==18){
+    col=vec3(.26,.075,.07);
  }else if(part==16){
     float stripe=smoothstep(-.25,.72,cos(z*26.-.31+.17*grain));
     col=mix(ginger,tabby,.79*stripe);
@@ -2089,6 +2166,10 @@ function makeKitten(){
  }
  oval(2,8,0,10.57,-1.96,1.298,.645,.795);
  oval(7,15,0,0,0,.946,.41,1.107);
+ // Lower jaw, open mouth and tongue share the licking joint.
+ oval(7,5,0,-1.19,-.42,2.55,1.39,2.19);
+ oval(7,18,0,-.46,0,2.25,.94,2.11);
+ oval(7,13,0,.18,-1.12,1.51,.42,.76);
  for(let i=0;i<4;i++){
     const back=i>1;
     oval(8+i,back?2:3,0,0,0,back?5.66:4.45,back?6.74:4.24,back?7.34:6.45,720,.77);
@@ -2131,7 +2212,7 @@ function joint(id,parent,x,y,z,pitch=0,roll=0,yaw=0,sx=1,sy=1,sz=1){
  }
 }
 // Maximum distance to the surface of each joint in cm, including the fur and whiskers.
-const jointShell=[0,18.8,17.6,9.4,9.4,3.1,3.1,1.2,7.9,7.9,9.1,9.1,6,6,6,6];
+const jointShell=[0,18.8,17.6,9.4,9.4,3.1,3.1,4.1,7.9,7.9,9.1,9.1,6,6,6,6];
 function fitKitten(){
  const bounds=kitten.space;
  for(let i=0;i<2;i++){
@@ -2200,7 +2281,8 @@ function plantPaws(p,incline){
     if(top)for(let d=0;d<2;d++){
        const width=top[d+2]-top[d],rail=width<.16;
        if(!rail&&bones[m+14]>p.feet+.068)continue;
-       const inset=rail?.08*width:.025,edge=6.05*Math.hypot(bones[d],bones[d+4]);
+       const reachOut=top[5]==='豆袋椅'?.071:.019;
+       const inset=rail?.08*width:.025-(i<2?reachOut*paws.stretch:0),edge=6.05*Math.hypot(bones[d],bones[d+4]);
        // The vanity steps back at the door (master-bath.py). Bring the paw around the notch.
        const lip=!d&&top[5]==='洗漱台'?Math.max(top[0],5.994-2*Math.max(0,bones[m+13]-5.395)):top[d];
        const lo=Math.max(lip+inset,kitten.space[d]+edge),hi=Math.min(top[d+2]-inset,kitten.space[d+2]-edge);
@@ -2233,9 +2315,12 @@ function plantPaws(p,incline){
 function poseKitten(){
  const k=kitten,p=player,a=p.air,walk=paws.step*1.24,t=paws.wash,side=paws.side;
  const stride=paws.stride,land=paws.bounce,fold=clip((1-k.fit)*1.67,0,1);
- const [x0,y0,x1,y1,roof]=k.space,sn=Math.sin(k.heading),cs=Math.cos(k.heading);
+ const nap=p.nap||0,settle=(a,b)=>a+(b-a)*nap;
+ const heading=nap?mixAngle(k.heading,paws.napYaw,nap):k.heading;
+ const yawn=paws.yawn,stretch=paws.stretch*(1-.77*fold);
+ const [x0,y0,x1,y1,roof]=k.space,sn=Math.sin(heading),cs=Math.cos(heading);
  function room(dx,dy){
-    return Math.min(Math.abs(dx)<.001?2:((dx>0?x1:x0)-p.x)/dx,Math.abs(dy)<.001?2:((dy>0?y1:y0)-p.y)/dy);
+    return Math.min(Math.abs(dx)<.001?2:((dx>0?x1:x0)-k.x)/dx,Math.abs(dy)<.001?2:((dy>0?y1:y0)-k.y)/dy);
  }
  // Clearance along the spine controls the crouch. A narrow ledge only changes the stance.
  const ahead=room(sn,cs),behind=room(-sn,-cs),tight=clip((.54-ahead-behind)/.24,0,1);
@@ -2253,24 +2338,29 @@ function poseKitten(){
  const groom=(lap+rub)*(1-fold)*(1-tuck),wipe=rub*Math.sin((t-1.91)*11.8),lick=ramp(.49,.68)-ramp(.71,.89)+ramp(.91,1.1)-ramp(1.15,1.34);
  const bounce=Math.cos(walk*2)*.64*stride-2.7*land+.7*fly;
  const incline=a||p.on||fold?0:Math.atan2(padHeight(p,p.x+.12*sn,p.y+.12*cs,.036)-padHeight(p,p.x-.12*sn,p.y-.12*cs,.036),.28);
- const flex=(launch*.31+.025*Math.cos(walk*2)*stride)*(1-.78*fold)+incline;
+ // Bow from the shoulders. The rear legs stay under the high end of the spine.
+ const flex=(launch*.31+.025*Math.cos(walk*2)*stride)*(1-.78*fold)+incline-.444*stretch;
  const lean=clip(k.turn*.037,-.195,.195)*(1-.76*fold);
  const glance=clip(Math.sin(p.guide?k.goal-k.heading:k.heading-p.yaw-k.offset)*.51,-.44,.44)*(1-stride)*(1-fly);
- const eyeOpen=1-.955*Math.max(lap*.86,rub);
+ const eyeOpen=1-.94*Math.max(lap*.86,rub,nap,yawn,.83*stretch);
  const nod=(.11+.16*p.pitch+.13*launch+k.look*(1-groom)-.21*tuck)*(1-fold)-.44*groom+.106*wipe;
  const size=.01*(1-.236*fold-.14*corner*(1-fold));
  const height=.01*k.fit*(1+.48*fold-.11*fold*(1-fold));
- const hips=13.7+bounce*(1-.72*fold)-1.68*fold-2.12*tuck*(1-fold)+lowRail;
+ const hips=13.7+.55*stretch+bounce*(1-.72*fold)-1.68*fold-2.12*tuck*(1-fold)+lowRail;
  const spine=1.27+.095*fly-.15*tuck;
- joint(0,-1,p.x,p.y,p.feet,0,0,k.heading,size*(1-.15*brace-.15*lowRail),size,height);
- joint(1,0,0,-1.66,hips,flex,lean,0,1+.069*land-.04*tuck,spine,1-.053*land-.17*fold-(p.on&&quilts[p.on[5]]?.102:0));
- joint(2,0,0,16.14+1.9*fold+fly-3.1*tuck,19.24-7.62*fold+1.65*lowRail+.78*bounce*(1-.68*fold)+9*flex-2.4*groom-3*tuck*(1-fold)-.54*fly,nod,lean+.21*side*rub,glance*(1-.73*lowRail)-.24*side*groom,1,1-.23*lowRail,1-.097*lowRail);
+ joint(0,-1,k.x,k.y,p.feet,0,0,heading,size*(1-.15*brace-.15*lowRail),size,height);
+ joint(1,0,-3.3*nap,settle(-1.66,-2.9),settle(hips,9.55+.22*paws.breath),flex*(1-nap),lean*(1-nap),-.46*nap,
+    settle(1+.069*land-.04*tuck,1.14),settle(spine,.93),settle(1-.053*land-.17*fold-(p.on&&quilts[p.on[5]]?.102:0),.87+.018*paws.breath));
+ const chin=19.24+1.72*yawn*(1-fold)-3.12*stretch-7.62*fold+1.65*lowRail+.78*bounce*(1-.68*fold)+9*flex-2.4*groom-3*tuck*(1-fold)-.54*fly;
+ joint(2,0,-2.14*nap,settle(16.14+1.9*fold+fly-3.1*tuck-3.27*stretch,9.1),settle(chin,10.84+.14*paws.breath),
+    settle(nod*(1-stretch-yawn)+.51*yawn+.05*stretch,-.18),settle(lean+.21*side*rub,-.18),settle(glance*(1-.73*lowRail)*(1-yawn-stretch)-.24*side*groom+.64*yawn,.83),1,1-.23*lowRail,1-.097*lowRail);
  for(let i=0;i<2;i++){
     const s=i?1:-1;
-    joint(3+i,2,s*7.48,-.72,5.58,-.093-.23*fly+.76*fold+.3*tuck,(.094+.22*rub+fold+.13*tuck)*s,s*.36);
+    joint(3+i,2,s*7.48,-.72,5.58,settle(-.093-.23*fly+.76*fold+.3*tuck,-.27),(.094+.22*rub+fold+.13*tuck+.23*nap)*s,s*.36);
     joint(5+i,2,s*4.75,8.87,.29,0,0,.39*s,1,1,eyeOpen);
  }
- joint(7,2,0,10.32,-3.45-1.1*lick,-.36,0,0,lick,lick,lick);
+ const jaw=lick+yawn;
+ joint(7,2,0,10.32-.32*yawn,-3.45-1.1*lick-.97*yawn,-.36+.27*yawn,0,0,jaw,jaw,jaw);
  // On a rail the paws line up one in front of the other.
  const stance=(1-.19*tuck)*(1-.41*corner);
  for(let i=0;i<4;i++){
@@ -2281,6 +2371,10 @@ function poseKitten(){
     let x=6.05*s-balance,y=sign*(13.14+fold*2.33)+(rail?s*1.48:0)-(7.6-2.6*brace)*Math.cos(cycle)*stride,z=3.03+(4.31-1.91*fold)*lift;
     y+=sign*fly*(front?7.6:5.13)+6.2*launch;
     y*=stance;
+    if(front){
+       y+=stretch*clip(ahead*48,6.2,10.35);
+       x+=1.28*s*stretch;
+    }else y+=2.6*stretch;
     z+=fly*3.0+(front?1:-1)*2.58*launch;
     let raised=0;
     if(hand){
@@ -2290,13 +2384,15 @@ function poseKitten(){
        z+=groom*(11.22+rub*2.64+2.75*wipe);
     }
     const hip=sign*(front?11.48:13.1)*(1-.17*tuck),drop=hips+hip*flex;
-    joint(8+i,0,s*6.33-balance*.79,(hip+y)/2,(z+drop)/2,Math.atan2(y-hip,drop-z),balance*.04,0,1,1,Math.hypot(y-hip,drop-z,balance*.42)/(front?10.6:11.6));
-    joint(12+i,0,x,y,z,raised*1.0-lift*.45+sign*.51*fly,raised*side*.57,s*.058);
+    joint(8+i,0,settle(s*6.33-balance*.79,front?4*s-2:5.1*s+.8),settle((hip+y)/2,front?6.5:-7.9),
+       settle((z+drop)/2,6.5),settle(Math.atan2(y-hip,drop-z),front?.75:1.12),balance*.04,.49*nap,1,1,settle(Math.hypot(y-hip,drop-z,balance*.42)/(front?10.6:11.6),.87));
+    x=settle(x,front?1+3.8*s:5.3+3.1*s);y=settle(y,front?14.2-1.7*s:-2.5);
+    joint(12+i,0,x,y,z,raised*1.0-lift*.45+sign*.51*fly+(front?.05:0)*stretch,raised*side*.57,s*.058+.73*nap);
  }
  fitKitten();
  plantPaws(p,incline);
  // Raise the tail at a wall. Under a low shelf, wrap it around the freer flank instead.
- const curlUp=Math.max(tight,clip((.49-behind)/.26,0,1));
+ const curlUp=Math.max(tight,.94*stretch,clip((.49-behind)/.26,0,1));
  const wrap=Math.max(fold,clip((.42-(roof-p.feet))/.19,0,1));
  const flank=1-2*clip((.26-room(cs,-sn))/.13,0,1)*clip((room(-cs,sn)-.14)/.135,0,1);
  let x=0,y=-1.66-12.55*spine*Math.cos(flex),z=hips+.8-12.55*spine*Math.sin(flex);
@@ -2309,7 +2405,9 @@ function poseKitten(){
     const flat=flank*(.48*Math.sin(PI*1.67*f)+.24)+.55*wave;
     const arc=(curl*(1-.63*fly)+wave)*(1-curlUp)+flank*.43*Math.sin(PI*f)*curlUp;
     const bend=arc*(1-wrap)+(flank*(1.12+2.66*f)*curlUp+flat*(1-curlUp))*wrap;
-    joint(16+i,0,x,y,z,angle,bend);
+    const arcNap=2.44*f+.16*paws.flick*f*f*f;
+    joint(16+i,0,settle(x,1.2+13.45*Math.sin(arcNap)),settle(y,-14.4*Math.cos(arcNap)),
+       settle(z,5.7+f*f*(1.6+.77*paws.flick)),settle(angle,PI/2),settle(bend,PI/2+arcNap));
     for(let d=0;d<3;d++){
        const m=(16+i)*16+d,r=6.2*Math.sqrt(bones[m]**2+bones[m+4]**2+bones[m+8]**2);
        const edge=d<2?k.space[d]:Math.max(p.feet,padHeight(p,bones[m+10],bones[m+11],.053));
@@ -2324,6 +2422,8 @@ function drawKitten(c){
  const {sh,vao,count,fur}=k.mesh;
  setView(sh,c);
  gl.uniformMatrix4fv(sh.u('pose[0]'),false,bones);
+ gl.uniform1f(sh.u('nap'),Math.max(p.nap,paws.yawn,.83*paws.stretch));
+ gl.uniform1f(sh.u('yawn'),paws.yawn);
  gl.uniform4fv(sh.u('cut'),c.cut);gl.uniform1i(sh.u('pass'),c.pass);
  const support=p.on||PLAN.cat.tops.find(b=>p.feet>=b[4]&&p.feet-b[4]<.35&&inside(p.x,p.y,b));
  const floor=support?support[4]:floorAt(p.x,p.y);
@@ -2851,7 +2951,7 @@ function screenArt(g){
 }
 
 const prefersQuiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const player={cat:false,x:0,y:0,z:1.61,yaw:0,pitch:0},orbit={yaw:.594,pitch:-.746,zoom:1,focus:null};
+const player={cat:false,nap:0,unfold:0,x:0,y:0,z:1.61,yaw:0,pitch:0},orbit={yaw:.594,pitch:-.746,zoom:1,focus:null};
 const keys=new Set(),joystick=[0,0],pointers=new Map();
 const mapDlg=el('mapDialog'),helpDlg=el('helpDialog');
 let overhead=false,low=false,goByFoot=false,auto=null,guideTarget=null;
@@ -2867,6 +2967,7 @@ function intro(){
  const h=el('hint');clearTimeout(hintTimer);
  const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):player.cat?['抬头跳高处','向前钻桌底','点家具跳上去']:(mobileUI()?['摇杆移动','拖动环顾','靠近家具点跳跃']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
  if(chasing())items.splice(0,3,'拖动看小猫',mobileUI()?'摇杆跑动':'WASD 移动','看它朝哪儿跳');
+ if(paws.napAt)items.splice(0,3,'拖动环顾','切换视角',viewing||overhead?'返回室内起床':'起床后继续走动');
  h.innerHTML=items.map(x=>'<span>'+x+'</span>').join('<em></em>');
  h.classList.remove('fade');
  hintTimer=setTimeout(()=>h.classList.add('fade'),player.cat&&!overhead&&!viewing?3550:7800);
@@ -2877,10 +2978,12 @@ function activity(){
  quiet();moving=true;clearTimeout(restTimer);restTimer=setTimeout(()=>{moving=false;change()},150);change();
 }
 function showPlace(i){
+ if(paws.napAt)return;
  if(viewing){viewAt(i);return}
  leaveOverview();setPose(i);
 }
 function setPose(i,photo=false){
+ if(player.cat&&!paws.napAt)restPaws(true);
  cancelTour();
  const [name,,,x,y,f,g,t]=spots[i];
  player.x=x;player.y=y;player.z=floorAt(x,y)+(low?1.11:1.61);player.yaw=Math.atan2(f,g);player.pitch=t;
@@ -2898,6 +3001,7 @@ function cancelTour(){
  auto=null;cancelGuide();el('autopilot').hidden=true;
 }
 function goTo(x,y,room=-1){
+ if(paws.napAt)return;
  cancelTour();
  const path=player.air?[[x,y]]:(player.cat?catWalk:walkRoute)(player,[x,y]);
  if(!path){note('这里无法落脚，请点开阔的地面');return}
@@ -2913,6 +3017,7 @@ function pickSpot(i){
  else showPlace(i);
 }
 function direction(){
+ if(paws.napAt&&!viewing&&!overhead)return [0,0];
  const down=k=>+keys.has(k);
  const side=down('KeyD')-down('KeyA')+joystick[0];
  const ahead=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')+joystick[1];
@@ -2929,9 +3034,10 @@ function catControls(){
  btn.hidden=!walkOK||viewing||overhead;btn.setAttribute('aria-pressed',String(!!player.cat));
  btn.title=active?'切回人类视角（K）':'切换猫咪模式（K）';
  el('perch').textContent='';
- restPaws(active);
+ if(!paws.napAt)restPaws(active);
 }
 function toggleCat(){
+ if(paws.napAt){note('先让小猫起床吧',1300);return}
  if(!ready||!walkOK||viewing||overhead)return;
  const p=player;
  if(p.air){note('落地后就能切换视角',950);return}
@@ -2959,10 +3065,29 @@ el('cat').onclick=toggleCat;
 function changePerspective(){
  if(!ready||!player.cat||viewing||overhead)return;
  kitten.on=!kitten.on;viewZoom=1;el('notice').hidden=true;
- if(player.on)lookToPerch(player);
+ if(player.on&&!paws.napAt)lookToPerch(player);
  catControls();updateHUD();intro();change();
 }
 el('chase').onclick=changePerspective;
+function canNap(){
+ return player.cat&&!viewing&&!overhead&&!auto&&napSeats.has(player.on?.[5]);
+}
+el('sleep').onclick=()=>{
+ if(!canNap()||paws.wakeAt)return;
+ clearInput();unlock();quiet();cancelTour();el('notice').hidden=true;
+ if(paws.napAt){
+    clearTimeout(paws.timer);paws.timer=0;
+    paws.curled=player.nap;paws.wakeAt=performance.now();
+    player.heading=kitten.heading=kitten.goal=mixAngle(kitten.heading,paws.napYaw,player.nap);
+ }else{
+    restPaws(true);
+    if(chasing())kitten.goal=kitten.heading;
+    paws.napYaw=player.yaw+(chasing()?kitten.offset:0)+PI-.82;
+    if(prefersQuiet)player.nap=1;
+    paws.napAt=performance.now();
+ }
+ surface.focus({preventScroll:true});updateHUD();change();
+};
 function jumpVector(){
  const [side,ahead]=direction(),c=Math.cos(player.yaw),s=Math.sin(player.yaw);
  return [side*c+ahead*s,ahead*c-side*s];
@@ -2988,7 +3113,7 @@ function lookToPerch(p){
 }
 function hop(hit=null){
  const p=player;
- if(!ready||!walkOK||viewing||overhead||p.air)return;
+ if(!ready||!walkOK||viewing||overhead||p.air||paws.napAt)return;
  const [vx,vy]=jumpVector();
  if(p.cat){
     let j=catJump(p,vx,vy,hit);
@@ -3108,7 +3233,8 @@ function camera(){
  }
  if(chasing())return kitten.cam||(kitten.cam=kittenView(player,aspect,0));
  const h=Math.min(1.21,Math.max(.573,.651/aspect)),w=Math.min(1.32,h*aspect)/viewZoom;
- return basis([player.x,player.y,player.z+bob],player.yaw,player.pitch,[w,w/aspect]);
+ const rest=player.nap;
+ return basis([player.x,player.y,player.z+bob-rest*Math.max(0,player.z-player.feet-.133)],player.yaw,player.pitch+.14*paws.yawn-.19*paws.stretch,[w,w/aspect]);
 }
 // Only the front glass can be picked. Both programs share one small texture.
 const screens=DB.screens.map(bounds=>({box:[0,0,0,0,...bounds],start:0,frame:-1}));
@@ -3242,7 +3368,7 @@ function frame(t){
  requested=0;
  if(!ready||document.hidden||mapDlg.open||helpDlg.open)return;
  const ms=last?t-last:16.67;last=t;
- const changed=advance(Math.min(.092,Math.max(.001,ms*.001)));
+ const changed=advance(clip(ms*.001,.001,.092));
  const grooming=player.cat&&!viewing&&!overhead&&animatePaws(t,changed||moving||auto);
  const live=changed||moving,spinning=moveFans(t),watching=updateFilm(t,dirty||changed);
  if((live||spinning)&&ms>54&&ms<1200)slowCount++;else if(ms<31)slowCount=Math.max(0,slowCount-1);
@@ -3335,6 +3461,10 @@ function clickFloor(x,y){
  const xy=project(x,y);quiet();
  if(xy?.screen!==undefined){toggleScreen(xy.screen);return}
  if(xy?.fan!==undefined){toggleFan(xy.fan);return}
+ if(paws.napAt){
+    if(overhead)leaveOverview();
+    return;
+ }
  if(xy?.face){hop(xy.face);return}
  if(!xy||floorIndex(...xy)<0){note(overhead?'点房间内的地面进入':'请点地面行走，或打开户型图');return}
  if(overhead){
@@ -3385,8 +3515,19 @@ function updateHUD(){
     if(el('factor').textContent!==factor)el('factor').textContent=factor;
  }
  el('hop').classList.toggle('air',!!player.air);
+ const asleep=!!paws.napAt;
+ const sleep=el('sleep'),hide=!canNap();
+ if(sleep.hidden!==hide)sleep.hidden=hide;
+ if(sleep.disabled!==!!paws.wakeAt)sleep.disabled=!!paws.wakeAt;
+ const label=paws.wakeAt?'起床中':asleep?'起床':'睡觉';
+ if(el('sleepText').textContent!==label)el('sleepText').textContent=label;
+ if(el('hop').disabled!==asleep){
+    document.body.classList.toggle('asleep',asleep);
+    el('hop').disabled=asleep;
+    el('stick').setAttribute('aria-disabled',String(asleep));
+ }
  if(player.cat&&!overhead&&!viewing){
-    const jump=player.air||auto?null:catJump(player,...jumpVector());
+    const jump=asleep||player.air||auto?null:catJump(player,...jumpVector());
     const target=jump?(jump.top?.[5]||'地面'):'';
     if(el('perch').textContent!==target)el('perch').textContent=target;
  }
@@ -3401,8 +3542,10 @@ function mapOpen(){
  unlock();clearInput();quiet();drawPlan(true);
  const r=roomAt(player.x,player.y);
  for(const [i,b]of Array.from(el('pins').children).entries()){
+    b.disabled=!!paws.napAt;
     b.classList.toggle('active',r===i);if(i===r)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');
  }
+ for(const id of ['toDoor','walk','jump'])el(id).disabled=!!paws.napAt;
  mapDlg.showModal();
 }
 spots.forEach(([name,x,y],i)=>{
@@ -3427,7 +3570,7 @@ function helpOpen(){
  ]:viewing?[['环顾房间','拖动画面'],['放大与缩小',mobileUI()?'双指捏合':'滚动鼠标滚轮'],['切换房间','点击户型图'],['当前模式',walkOK?'全景 · 点自由走动可漫游':'全景 · 固定站位']]:mobileUI()?[['前后左右移动','拖动左下角摇杆'],['环顾与抬头低头','在画面上滑动'],['步行到指定位置','轻点空地'],['选择房间','点右下角户型图'],['放大细看','双指缩放，点倍数还原']]:[['前进、后退、横移','W A S D'],['环顾与抬头低头','按住鼠标拖动'],['转向或前后走','← → ↑ ↓'],['步行到指定位置','点击空地'],['放大细看','滚轮缩放，点倍数还原'],['快走 / 降低视线','Shift C'],['户型图 / 立体俯视','M T'],['全屏 / 隐藏界面','F H'],['停止 / 退出跟随','Esc']];
  if(!viewing&&!overhead){
     rows.splice(1,0,['跳上家具',mobileUI()?'靠近并朝向家具，点跳跃':'靠近并朝向家具，按空格']);
-    rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['切换猫咪视角',mobileUI()?'点第三人称或第一人称':'Q'],['猫咪跳高或跳下','借家具逐级跳高，低头跳下'],['钻进桌底、床底','靠近时自动伏低']);
+    rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['切换猫咪视角',mobileUI()?'点第三人称或第一人称':'Q'],['猫咪跳高或跳下','借家具逐级跳高，低头跳下'],['钻进桌底、床底','靠近时自动伏低'],['小猫打盹','跳上椅子后点「睡觉」，点「起床」伸懒腰'],['睡着时','可以转动镜头、切换视角，起床后才能移动和跳跃']);
     rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
  }
  if(!overhead)rows.push(['电视和电脑',mobileUI()?'轻点屏幕开关':'点击屏幕或对准后按 V']);
@@ -3435,6 +3578,7 @@ function helpOpen(){
  el('look').hidden=touch||overhead||!surface.requestPointerLock;
  el('low').hidden=viewing||overhead||player.cat;
  el('simple').hidden=viewing;
+ el('reset').disabled=!!paws.napAt;
  helpDlg.showModal();
 }
 for(const d of [helpDlg,mapDlg]){
@@ -3504,9 +3648,11 @@ document.addEventListener('keydown',e=>{
     return;
  }
  if(moveKeys.includes(k)){
-    e.preventDefault();keys.add(k);cancelTour();activity();return;
+    e.preventDefault();
+    if(paws.napAt&&!overhead&&!viewing&&!['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(k))return;
+    keys.add(k);cancelTour();activity();return;
  }
- if(k==='Space'&&!overhead&&!viewing){
+ if(k==='Space'&&!overhead&&!viewing&&e.target!==el('sleep')){
     e.preventDefault();if(!e.repeat)hop();return;
  }
  if(e.repeat)return;
@@ -3546,7 +3692,7 @@ function stickUpdate(e){
  activity();
 }
 el('stick').addEventListener('pointerdown',e=>{
- if(stickId!==null)return;e.preventDefault();cancelTour();
+ if(paws.napAt||stickId!==null)return;e.preventDefault();cancelTour();
  stickId=e.pointerId;el('stick').setPointerCapture(stickId);stickUpdate(e);
 });
 el('stick').addEventListener('pointermove',e=>{if(stickId===e.pointerId)stickUpdate(e)});
@@ -3608,7 +3754,7 @@ surface.addEventListener('webglcontextlost',e=>{
  e.preventDefault();
  if(!walkOK)return;
  if(overhead)leaveOverview();
- walkOK=false;clearInput();cancelTour();viewAt(roomAt(player.x,player.y),true);
+ walkOK=false;restPaws(false);clearInput();cancelTour();viewAt(roomAt(player.x,player.y),true);
  if(ready){document.body.dataset.ready='panorama';note('图形资源被系统回收，已切换到全景。',4600)}
  else el('message').textContent='素材已就绪，当前设备使用全景模式。';
 });
@@ -3639,7 +3785,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/a06e285c610acd64de6ac9c4e2c02863a24ad711/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='a06e285c610acd64de6ac9c4e2c02863a24ad711';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/2bbaa0ab811d7410ea97542f6b854bd034a53acc/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='2bbaa0ab811d7410ea97542f6b854bd034a53acc';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -3858,7 +4004,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["7ca7ad5c07a83f64eaa88d09",392918,19747749],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["30d3692d9d96558d33bf758d",394376,19749207],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -3924,7 +4070,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("BbHfNPlyFc3p0e6pMtoknsCm0gjlTWJSzZ037NvMGxydt2b2Hy5NNVxqGFaFDRbiknwmPf7V4MvTbEk/WLGt01FQzQc16U8WjcB830njAhj/8h8g0p469NEgbncli7N2ckNauJNXAZ3Ni/ATb4JzC67KEsKmX/7JHTfxCK6NdJwQZMcBhv/Kd6v5ru1gx4CJFOsFBOdwHtYi95XdX0b2oBXvc1kg5E76/8KXWoxn7YKOd9T1Ci72W/ap6wpmtCvcerVF/4UlkorHapS1l0XlgBCiJmRxyffj8WzMyudUROYoAHH50iwQZynCOC24zGaxMv+8vv58buJIWVikw9ZsPaJ5UVFgl+SM/0cF4ARliQCg/409SNp32Vra0bOfsOcIHYJu9iotbmWMAbxPASHk49vooq4ceN+6UIHjfN7dHvxilnpFvT/pa19+XrcixAETzpdJOi8B4/IyM7CbOgD9AEubRGnGdiW5XW7UWW1e7DETRWN9KjRlQK8e9T+tlTRhVpK72o2IKWeKQrgia3MGjTEBgf5IWz8psyGONDWxWrRHGkvRbWSQy7O1jKat/g3+GySklT5bt7FWVMBrsPHjzzkk7OJNMYfhfzPz9ASHpAZwylVI6SYAU859aMRDOw=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("75GEYNHRR81jj9rrPCaXAt4GPcRSyE9PWaGZNiJ3mvGJh6eWhXUTODuQaRlSlP7oCZhUIGAmi2PkzIqcS9uj+650gRzbEqFcNNUpR/Qbn3TMcUO4Yl3XqFsob1VmSn37WlgWEXzxOhX+ar+aI+kCkVoH9AxuGLeyv+SyYvUmhr3PFlrduEA/dxi/p0HYM8VNA6TgDhuJq5k99KwF04YPpNtjwaY/eDqkznKYvRQHU70JjHAVgHgTzwTspr7WDoXDT8aGDt/N33f8fqpLw/ivPr5YDed7s3aeTx5Dl8wXWsf69xesjIRFqAxY25pTcDmRuvd+xVfg6ycd0ouNj6kghna3SggEasi2m64Qxz+u+h/xzYooVLRk54ZH25JRwzel27esPdBkK1TOpvbKuA3ecU285VFDKP9N0/UikHvQcCbO4n/xmYdwzyAqdbMLSviLx1kP1i5G/i42vVc9Qdj6aes98pyUHABAIePO/3eBthVB+25gM2e1cCd77LYi4bYAmrVU7AK7nPEVf4V3yBOdv73tbw0ve8DvFKoMvcHq79/aidt+gZxu/jybXyLgBPIfc2BO5WUViRb9jZR/KcY9JJNilNlmKxuPnbFxvDe9I0NwHKOYA0ne0YBd9ps55g=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
