@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-/8IQIWZgM6GzTlPTuzDWIjN2z1KS0ZdBpOhHXnlbTdY='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/16e27c903aa1731bbfc070a0ff661d1ff3727fce/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-rloPN/EgX40O1FQsv9VimBWq23YpvKdIHFit3MaHLEA='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/27e7ed207cb5c9719c84aa1e1b6eb850052cf9a5/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -1183,7 +1183,8 @@ function walkRoute(p,b){
 }
 
 // Cat volumes have both a top and a bottom. The same footprint can have several walkable levels.
-const felineRadius=.051, folded=.097,catWidth=.07;
+// The paws can balance on a narrow rail. Walking on the floor needs room for both shoulders.
+const felineRadius=.051, folded=.097,catWidth=.128;
 const catBoxes=PLAN.cat.boxes.concat(PLAN.walls.concat(PLAN.jamb.filter((q,i)=>!PLAN.cat.hung.includes(i))).map(q=>[...q,3,-.2]));
 function inside(x,y,b,r=0){
  return x>=b[0]-r&&y>=b[1]-r&&x<=b[2]+r&&y<=b[3]+r;
@@ -1193,7 +1194,44 @@ function catFree(x,y,z,r=felineRadius){
  for(const b of catBoxes)if(b[4]>z+.0001&&b[5]<z+folded&&inside(x,y,b,r))return false;
  return true;
 }
-const catGround=(x,y,r=catWidth)=>catFree(x,y,floorAt(x,y),r);
+function catSpace(x0,y0,z0){
+ let h=2.716-z0;
+ // Walls constrain horizontal movement. Overhangs leave a tunnel for the crouched cat.
+ const space=[-3,-6,12,8,2.716];
+ for(const b of catBoxes){
+    if(b[4]<=z0+.0001||b[5]>z0+.54||!inside(x0,y0,b,.58))continue;
+    const x=Math.max(b[0]-x0,x0-b[2]),y=Math.max(b[1]-y0,y0-b[3]),gap=Math.max(x,y);
+    if(b[5]>=z0+.089){
+       h=Math.min(h,b[5]-z0+Math.max(0,gap-.30)*1.33);
+       space[4]=Math.min(space[4],b[5]+Math.max(0,gap-.46)*2);
+       continue;
+    }
+    // At outside corners, ease off the second wall as the nearer one takes over.
+    for(let i=0;i<2;i++){
+       const d=i?y:x,u=i?y0:x0;
+       if(d<=0)continue;
+       const pad=.012-.58*((gap-d)/gap)**2;
+       if(u<b[i])space[i+2]=Math.min(space[i+2],b[i]-pad);
+       else space[i]=Math.max(space[i],b[i+2]+pad);
+    }
+ }
+ space[5]=h;return space;
+}
+function catPerch(x,y,z){
+ if(!catFree(x,y,z))return false;
+ const [a,b,c,d]=catSpace(x,y,z);
+ return Math.min(c-a,d-b)>.205&&Math.max(c-a,d-b)>.303;
+}
+function catGround(x,y,r=catWidth){
+ if(floorIndex(x,y)<0)return false;
+ const z=floorAt(x,y);
+ for(const b of catBoxes){
+    if(b[4]<=z+.0001||b[5]>=z+folded||!inside(x,y,b,r))continue;
+    const dx=x-clip(x,b[0],b[2]),dy=y-clip(y,b[1],b[3]);
+    if(dx*dx+dy*dy<r*r)return false;
+ }
+ return true;
+}
 const kittenRoute=makeRoute(catGround,catWidth);
 function shelter(p){
  return !p.on&&!p.air&&PLAN.cat.gaps.find(b=>inside(p.x,p.y,b))?.[5]||'';
@@ -1227,18 +1265,28 @@ function crossing(x,y,dx,dy,b,r){
 // Solve the vertical parabola first. Delay the horizontal push just enough to clear edges and rails.
 function catArc(p,x,y,top,drop=false){
  const a=p.feet,h=top?top[4]:floorAt(x,y),dx=x-p.x,dy=y-p.y,len=Math.hypot(dx,dy);
- if(!catFree(x,y,h,top?felineRadius:catWidth)||len>2.68)return null;
+ if(len>2.68||!(top?catPerch(x,y,h):catGround(x,y)))return null;
  const fanStep=top?.[5]==='壁挂空调'&&p.on?.[5]==='风扇上沿';
  if(top&&h>a){
     // Only solid footholds count. Jump height is measured from the paws, never the camera.
     if(h-a>(fanStep?1.49:p.on?1.18:1.10)||!p.on&&h>1.10)return null;
     if(top[5]==='吊顶灯槽'&&p.on?.[5]!=='柜式空调')return null;
  }
+ // Between laundry rails, launch to one side and return to the rod beyond the suspension cable.
+ const sidestep=p.on?.[5].includes('晾衣杆')&&top?.[5].includes('晾衣杆')&&Math.abs(dy)>1?.169:0;
  const high=Math.max(a,h),low=Math.min(a,h),over=[],free=!p.on&&!top&&!drop;
  let limit=2.73,crest=high;
  for(const b of catBoxes){
     if(b[4]<=low+.0001||b[5]>high+1.55)continue;
-    const range=crossing(p.x,p.y,dx,dy,b,.049);
+    let range;
+    if(!sidestep)range=crossing(p.x,p.y,dx,dy,b,.049);
+    else{
+       const edge=.078;
+       for(const [t,u,q,r] of [[0,edge,0,sidestep],[edge,1-edge,sidestep,sidestep],[1-edge,1,sidestep,0]]){
+          const hit=crossing(p.x+dx*t+q,p.y+dy*t,dx*(u-t)+r-q,dy*(u-t),b,.049);
+          if(hit)range=[range?.[0]??t+(u-t)*hit[0],t+(u-t)*hit[1]];
+       }
+    }
     if(!range)continue;
     const [enter,leave]=range;
     if(b[5]>=high+folded){
@@ -1259,7 +1307,7 @@ function catArc(p,x,y,top,drop=false){
        to=Math.min(to,up+half-travel*hi);
     }
     if(from>to+1e-7)continue;
-    return {x:p.x,y:p.y,dx,dy,top,h,up,peak,span,from:(from+to)/2,travel,t:0,drop};
+    return {x:p.x,y:p.y,dx,dy,top,h,up,peak,span,from:(from+to)/2,travel,t:0,drop,sidestep};
  }
  return null;
 }
@@ -1277,7 +1325,7 @@ function landingSamples(){
     for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){
        const x=(a+c)/2+(nx?i/nx-.5:0)*wx,y=(b+d)/2+(ny?j/ny-.5:0)*wy;
        if(top[5]==='洗衣机'&&x<-.45)continue; // Keep clear of the low wall cabinet.
-       if(catFree(x,y,h))samples.push([x,y,top]);
+       if(catPerch(x,y,h))samples.push([x,y,top]);
     }
  }
  return samples;
@@ -1402,6 +1450,7 @@ function catMove(p,dx,dy,dt){
     j.t=Math.min(j.span,j.t+dt*Math.sqrt(7));
     const d=clip((j.t-j.from)/j.travel,0,1);
     p.x=j.x+d*j.dx;p.y=j.y+d*j.dy;p.feet=j.peak-(j.t-j.up)**2;
+    if(j.sidestep)p.x+=j.sidestep*Math.min(1,d/.078,(1-d)/.078);
     if(j.t===j.span){p.air=null;p.feet=j.h;p.on=j.top}
     return;
  }
@@ -1418,7 +1467,7 @@ function catMove(p,dx,dy,dt){
        if(!catGround(x,y))return false;
        p.feet=floorAt(x,y);
     }else{
-       if(!catFree(x,y,p.feet))return false;
+       if(!catPerch(x,y,p.feet))return false;
        if(!inside(x,y,p.on)){
           const next=PLAN.cat.tops.find(q=>q[4]===p.feet&&inside(x,y,q));
           if(!next){
@@ -1689,22 +1738,21 @@ function drawPaws(c){
 
 // Yaw belongs to the camera. A stationary kitten can be seen from every side.
 const kitten={on:false,cam:null,heading:0,turn:0,look:0,tilt:0,offset:0,arm:0,fit:1};
+const sightBoxes=catBoxes.concat(PLAN.cat.sight);
 function chasing(){return player.cat&&kitten.on&&!viewing&&!overhead}
 function kittenHeight(p){
- let h=2.716-p.feet;
- for(const b of catBoxes){
-    if(b[5]<p.feet+.089||b[5]>p.feet+.37)continue;
-    const gap=Math.max(0,b[0]-p.x,p.x-b[2],b[1]-p.y,p.y-b[3]);
-    h=Math.min(h,b[5]-p.feet+Math.max(0,gap-.185)*1.2);
- }
- return clip((h-.004)/.353,.26,1);
+ kitten.space=catSpace(p.x,p.y,p.feet);
+ return clip((kitten.space[5]-.005)/.37,.245,1);
 }
 function kittenView(p,aspect,dt){
  const k=kitten,first=!k.cam||!dt,ease=first||prefersQuiet?1:1-Math.exp(-15*dt);
  const height=kittenHeight(p);
  k.fit=Math.min(height,k.fit+(height-k.fit)*ease);
  if(height-k.fit<.001)k.fit=height;
- const z=p.feet+.152*k.fit;
+ // Follow the kitten's shoulders across a threshold without a one-frame camera jump.
+ k.ground=first||p.on||p.air||k.fit<.9?p.feet:k.ground+(p.feet-k.ground)*ease;
+ if(Math.abs(k.ground-p.feet)<.001)k.ground=p.feet;
+ const z=Math.max(k.ground+.152*k.fit,p.feet+.044);
  const h=clip(.633/aspect,.535,1.04),w=h*aspect;
  const reach=(.54+.36/h)*(.74+.26*k.fit)/Math.sqrt(viewZoom);
  const down=floorAt(p.x,p.y)+.045-z,up=2.677-z;
@@ -1721,7 +1769,7 @@ function kittenView(p,aspect,dt){
  }
  function sweep(offset,x,y,z){
     const dx=-Math.sin(p.yaw+offset)*reach,dy=-Math.cos(p.yaw+offset)*reach;
-    for(const b of catBoxes){
+    for(const b of sightBoxes){
        if(b[4]<z-reach-.04||b[5]>z+reach+.04)continue;
        const r=crossing(x,y,dx,dy,b,.035);
        if(r)spans.push(r[0]*reach,r[1]*reach,b[5]-.032-z,b[4]+.032-z);
@@ -1773,7 +1821,7 @@ function kittenView(p,aspect,dt){
  }
  k.arm=Math.min(limit,k.arm+(limit-k.arm)*ease);
  if(limit-k.arm<.001)k.arm=limit;
- k.settling=k.tilt!==tilt||k.offset!==offset||k.arm!==limit||height!==k.fit;
+ k.settling=k.tilt!==tilt||k.offset!==offset||k.arm!==limit||height!==k.fit||k.ground!==p.feet;
  const r=k.arm*Math.cos(k.tilt),yaw=p.yaw+k.offset;
  const eye=[p.x-r*Math.sin(yaw),p.y-r*Math.cos(yaw),z+k.arm*Math.sin(k.tilt)];
  const zoom=clip(reach/Math.max(.28,k.arm),1,2)/Math.sqrt(viewZoom);
@@ -1822,16 +1870,18 @@ layout(location=0) in vec3 point;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec2 tag;
 uniform mat4 pose[32];
-uniform vec4 shade;
+uniform vec4 shade,soles;
 out vec3 P,N,L;
 out float tuft;
 flat out int part;
 void main(){
- mat4 m=pose[int(tag.x)];
+ int j=int(tag.x);
+ mat4 m=pose[j];
  part=int(tag.y);tuft=fract(tag.x);
  L=point;
  if(part==16)L.z=fract(tag.y);
  P=(m*vec4(point,1.)).xyz;
+ P.z=max(P.z,j>=8&&j<16?soles[j%4]:shade.z);
  if(part==17)P.z=shade.x;
  N=mat3(m)*normal;
  vec3 d=P-eye;
@@ -1844,6 +1894,7 @@ in vec3 P,N,L;
 in float tuft;
 flat in int part;
 uniform vec4 shade,edge;
+uniform vec3 pads[4];
 out vec4 result;
 const vec3 milk=vec3(1.,.961,.874),ginger=vec3(1.,.673,.316),tabby=vec3(.795,.319,.087);
 float noise(vec3 a){
@@ -1858,8 +1909,11 @@ void main(){
     if(any(lessThan(P.xy,edge.xy))||any(greaterThan(P.xy,edge.zw)))discard;
     vec2 q=L.xy*vec2(.066,.045);
     float a=.32*exp(-2.1*dot(q,q))+.19*exp(-.83*dot(q,q));
-    vec2 feet=(abs(L.xy)-vec2(6.1,10.3))*vec2(.21,.169);
-    result=vec4(.137,.070,.047,(a+.36*exp(-dot(feet,feet)))*shade.y);
+    for(int j=0;j<4;j++){
+       vec2 d=(P.xy-pads[j].xy)*22.;
+       a+=pads[j].z*exp(-dot(d,d));
+    }
+    result=vec4(.137,.070,.047,min(.86,a)*shade.y);
     return;
  }
  vec3 n=normalize(N),V=normalize(eye-P);
@@ -2059,29 +2113,100 @@ function joint(id,parent,x,y,z,pitch=0,roll=0,yaw=0,sx=1,sy=1,sz=1){
     bones[t+i+r]=bones[k+r]*m[i]+bones[k+r+4]*m[i+1]+bones[k+r+8]*m[i+2]+bones[k+r+12]*m[i+3];
  }
 }
+// Maximum distance to the surface of each joint in cm, including the fur and whiskers.
+const jointShell=[0,18.8,17.6,9.4,9.4,3.1,3.1,1.2,7.9,7.9,9.1,9.1,6,6,6,6];
+function fitKitten(){
+ const bounds=kitten.space;
+ for(let i=0;i<2;i++){
+    let lo=Infinity,hi=-Infinity;
+    for(let j=1;j<16;j++){
+       const m=j*16+i,x=bones[m],y=bones[m+4],z=bones[m+8],p=bones[m+12];
+       const unit=Math.sqrt(x*x+y*y+z*z);
+       let r=jointShell[j]*unit;
+       if(j===1)r=Math.sqrt(191*x*x+368*y*y+184*z*z);
+       if(j===2)r=Math.min(r,Math.max(13.95*unit,15.8*Math.abs(x)+Math.abs(4.9*y-3*z)+2.5*Math.abs(z)+.18*Math.abs(y)));
+       lo=Math.min(lo,p-r);hi=Math.max(hi,p+r);
+    }
+    // Keep the full pose unless squeezed between two close supports.
+    const a=bounds[i],b=bounds[i+2],s=Math.min(1,(b-a)/(hi-lo));
+    const shift=clip(0,a-lo*s,b-hi*s);
+    for(let m=i;m<16*16;m+=16){
+       bones[m]*=s;bones[m+4]*=s;bones[m+8]*=s;bones[m+12]=bones[m+12]*s+shift;
+    }
+ }
+}
+const soleZ=new Float32Array(4),padShadows=new Float32Array(12);
+const steps=PLAN.floors.concat(PLAN.cat.steps);
+const quilts=Object.fromEntries(Object.entries(PLAN.cat.soft).map(([name,[n,m,s]])=>[name,[n,m,atob(s)]]));
+function padHeight(p,x,y,r){
+ const top=p.on||p.air?.top;
+ let z=p.feet;
+ if(!p.air&&!p.on)z=floorAt(x,y);
+ const [a,b,c,d]=kitten.space;
+ for(const q of steps){
+    if(q[4]<=z||q[4]>p.feet+.17||q[0]>c||q[2]<a||q[1]>d||q[3]<b)continue;
+    const gap=Math.max(0,q[0]-x-r,x-q[2]-r,q[1]-y-r,y-q[3]-r);
+    z=Math.max(z,q[4]-gap*1.12);
+ }
+ if(top&&quilts[top[5]]&&top[4]+.06>z&&p.feet>=top[4]-.001){
+    const [n,m,h]=quilts[top[5]],u=clip((x-top[0]+.12)*25,0,n-1.001),v=clip((y-top[1]+.12)*25,0,m-1.001);
+    const a=u%1,b=v%1,j=Math.floor(u)*m+Math.floor(v);
+    const row=i=>h.charCodeAt(i)*(1-b)+h.charCodeAt(i+1)*b;
+    z=Math.max(z,top[4]+.001*(row(j)*(1-a)+row(j+m)*a));
+ }
+ return z;
+}
+// Place each pad on its own support, extending the lower leg as the shoulders clear a step.
+function plantPaws(p,incline){
+ let base=padHeight(p,bones[12],bones[13],.088),sum=0;
+ const lift=Math.abs(incline)*.103;
+ for(let i=0;i<4;i++){
+    const m=(12+i)*16,z=padHeight(p,bones[m+12],bones[m+13],.061);
+    soleZ[i]=z;sum+=z;base=Math.max(base,z-.021-lift);
+ }
+ base=Math.max(base,sum/4,padHeight(p,bones[44],bones[45],.095)-.014*clip(2*kitten.fit-1,0,1)-.08*incline);
+ for(let m=0;m<16*16;m+=16)bones[m+14]+=base-p.feet;
+ for(let i=0;i<4;i++){
+    const m=(8+i)*16;
+    soleZ[i]=Math.max(soleZ[i],base-.066-lift);
+    const dz=soleZ[i]-base;
+    bones[m+14]+=dz*.5;bones[m+10]-=dz/(i<2?10.6:11.6);
+    const foot=m+64+12;
+    bones[foot+2]+=dz;
+    padShadows[3*i]=bones[foot];padShadows[3*i+1]=bones[foot+1];
+    padShadows[3*i+2]=.46*clip(1-23*(bones[foot+2]-soleZ[i]-.029*kitten.fit),0,1);
+ }
+}
 function poseKitten(){
  const k=kitten,p=player,a=p.air,walk=paws.step*1.24,t=paws.wash,side=paws.side;
  const stride=paws.stride,land=paws.bounce,fold=clip((1-k.fit)*1.67,0,1);
+ const [x0,y0,x1,y1,roof]=k.space,sn=Math.sin(k.heading),cs=Math.cos(k.heading);
+ function room(dx,dy){
+    return Math.min(Math.abs(dx)<.001?2:((dx>0?x1:x0)-p.x)/dx,Math.abs(dy)<.001?2:((dy>0?y1:y0)-p.y)/dy);
+ }
+ const tight=clip((.47-Math.min(x1-x0,y1-y0))/.21,0,1);
+ const tuck=Math.max(tight,.54*clip((.29-room(sn,cs))/.15,0,1));
  const phase=a?a.t/a.span:0;
  const fly=a?Math.sin(PI*phase):0,launch=a?Math.sin(2*PI*phase):0;
  const ramp=(l,r)=>{const q=clip((t-l)/(r-l),0,1);return q*q*(3-2*q)};
  const lap=ramp(.06,.48)-ramp(1.29,1.76),rub=ramp(1.36,1.87)-ramp(2.88,3.4);
- const groom=(lap+rub)*(1-fold),wipe=rub*Math.sin((t-1.91)*11.8),lick=ramp(.49,.68)-ramp(.71,.89)+ramp(.91,1.1)-ramp(1.15,1.34);
+ const groom=(lap+rub)*(1-fold)*(1-tuck),wipe=rub*Math.sin((t-1.91)*11.8),lick=ramp(.49,.68)-ramp(.71,.89)+ramp(.91,1.1)-ramp(1.15,1.34);
  const bounce=Math.cos(walk*2)*.64*stride-2.7*land+.7*fly;
- const flex=(launch*.31+.025*Math.cos(walk*2)*stride)*(1-.78*fold);
+ const incline=a||p.on||fold?0:Math.atan2(padHeight(p,p.x+.12*sn,p.y+.12*cs,.036)-padHeight(p,p.x-.12*sn,p.y-.12*cs,.036),.28);
+ const flex=(launch*.31+.025*Math.cos(walk*2)*stride)*(1-.78*fold)+incline;
  const lean=clip(k.turn*.037,-.195,.195);
  const glance=clip(Math.sin(p.guide?k.goal-k.heading:k.heading-p.yaw-k.offset)*.51,-.44,.44)*(1-stride)*(1-fly);
  const eyeOpen=1-.955*Math.max(lap*.86,rub);
- const nod=(.11+.16*p.pitch+.13*launch+k.look*(1-groom))*(1-fold)-.44*groom+.106*wipe;
+ const nod=(.11+.16*p.pitch+.13*launch+k.look*(1-groom)-.21*tuck)*(1-fold)-.44*groom+.106*wipe;
  const size=.01*(1-.236*fold);
  const height=.01*k.fit*(1+.48*fold);
- const hips=13.7+bounce*(1-.57*fold)-3.65*fold;
+ const hips=13.7+bounce*(1-.57*fold)-3.65*fold-2.3*tuck*(1-fold);
  joint(0,-1,p.x,p.y,p.feet,0,0,k.heading,size,size,height);
- joint(1,0,0,-1.66,hips,flex,lean,0,1+.069*land,1+.09*fly,1-.053*land-.07*fold);
- joint(2,0,0,11.37+2.98*fold+fly,19.24-8.2*fold+.78*bounce+9*flex-2.4*groom,nod,lean+.21*side*rub,glance-.24*side*groom);
+ joint(1,0,0,-1.66,hips,flex,lean,0,1+.069*land-.06*tuck,1+.09*fly-.245*tuck,1-.053*land-.07*fold);
+ joint(2,0,0,11.37+2.98*fold+fly-4.55*tuck,19.24-8.2*fold+.78*bounce+9*flex-2.4*groom-3*tuck*(1-fold),nod,lean+.21*side*rub,glance-.24*side*groom);
  for(let i=0;i<2;i++){
     const s=i?1:-1;
-    joint(3+i,2,s*7.48,-.72,5.58,-.093-.23*fly+.76*fold,(.094+.22*rub+fold)*s,s*.36);
+    joint(3+i,2,s*7.48,-.72,5.58,-.093-.23*fly+.76*fold+.3*tuck,(.094+.22*rub+fold+.13*tuck)*s,s*.36);
     joint(5+i,2,s*4.75,8.87,.29,0,0,.39*s,1,1,eyeOpen);
  }
  joint(7,2,0,10.32,-3.45-1.1*lick,-.36,0,0,lick,lick,lick);
@@ -2094,6 +2219,7 @@ function poseKitten(){
     const balance=rail?3.85*s:0;
     let x=6.05*s-balance,y=sign*(10.03+fold*3.26+balance)-7.6*Math.cos(cycle)*stride,z=3.03+4.31*lift;
     y+=sign*fly*(front?7.6:5.13)+6.2*launch;
+    y*=1-.38*tuck;
     z+=fly*3.0+(front?1:-1)*2.58*launch;
     let raised=0;
     if(hand){
@@ -2102,19 +2228,30 @@ function poseKitten(){
        y+=groom*(10.45-.79*wipe);
        z+=groom*(11.22+rub*2.64+2.75*wipe);
     }
-    const hip=sign*9.31,drop=hips+sign*6.56*flex;
+    const hip=sign*9.31*(1-.28*tuck),drop=hips+sign*6.56*flex;
     joint(8+i,0,s*6.33-balance*.5,(hip+y)/2,(z+drop)/2,Math.atan2(y-hip,drop-z),balance*.09,0,1,1,Math.hypot(y-hip,drop-z,balance)/(front?10.6:11.6));
     joint(12+i,0,x,y,z,raised*1.0-lift*.45+sign*.51*fly,raised*side*.57,s*.058);
  }
- // Bend from the rump to the tip. The tail trails during a leap, then curls back up.
- let x=0,y=-14.1,z=hips+.8;
+ fitKitten();
+ plantPaws(p,incline);
+ // Raise the tail at a wall. Under a low shelf, wrap it around the freer flank instead.
+ const curlUp=Math.max(tight,clip((.45-room(-sn,-cs))/.24,0,1));
+ const wrap=Math.max(fold,clip((.42-(roof-p.feet))/.19,0,1));
+ const flank=1-2*clip((.26-room(cs,-sn))/.13,0,1)*clip((room(-cs,sn)-.14)/.135,0,1);
+ let x=0,y=-14.1+3.3*tuck,z=hips+.8-13.2*incline;
  for(let i=0;i<16;i++){
     const f=i/15;
-    const angle=(1.27-1.52*f-.13*Math.sin(PI*f)+.76*fly+.26*stride+.09*land)*(1-fold)+1.59*fold;
+    const trail=1.27-1.52*f-.13*Math.sin(PI*f)+.76*fly+.26*stride+.09*land;
+    const angle=(trail*(1-curlUp)+(.04-2.12*f*f)*curlUp)*(1-wrap)+1.57*wrap;
     const curl=.12+1.04*Math.sin((f+.08)*PI)-.49*f*f;
     const wave=.226*Math.sin(walk*.49-2.8*f)*stride+.48*Math.sin(2.64*t-1.64*f)*groom-k.turn*.10;
-    const bend=curl*(1-.63*fly)+wave;
+    const bend=((curl*(1-.63*fly)+wave)*(1-curlUp)+flank*.43*Math.sin(PI*f)*curlUp)*(1-wrap)+flank*(1.12+2.66*f)*wrap;
     joint(16+i,0,x,y,z,angle,bend);
+    for(let d=0;d<3;d++){
+       const m=(16+i)*16+d,r=6.2*Math.sqrt(bones[m]**2+bones[m+4]**2+bones[m+8]**2);
+       const edge=d<2?k.space[d]:Math.max(p.feet,padHeight(p,bones[m+10],bones[m+11],.053));
+       bones[m+12]=clip(bones[m+12],edge+r,k.space[d+2]-r);
+    }
     x+=2.12*Math.sin(bend);y-=2.12*Math.sin(angle)*Math.cos(bend);z+=2.12*Math.cos(angle)*Math.cos(bend);
  }
 }
@@ -2127,8 +2264,11 @@ function drawKitten(c){
  gl.uniform4fv(sh.u('cut'),c.cut);gl.uniform1i(sh.u('pass'),c.pass);
  const support=p.on||PLAN.cat.tops.find(b=>p.feet>=b[4]&&p.feet-b[4]<.35&&inside(p.x,p.y,b));
  const floor=support?support[4]:floorAt(p.x,p.y);
- gl.uniform4f(sh.u('shade'),floor+.002,Math.exp(-6*Math.max(0,p.feet-floor)),p.feet,k.fit);
- gl.uniform4fv(sh.u('edge'),support?support.slice(0,4):[-2,-6,12,8]);
+ gl.uniform4fv(sh.u('soles'),soleZ);
+ gl.uniform3fv(sh.u('pads[0]'),padShadows);
+ gl.uniform4f(sh.u('shade'),(p.air?floor:bones[14])+.002,Math.exp(-6*Math.max(0,p.feet-floor)),bones[14],k.fit);
+ const edge=support||k.space;
+ gl.uniform4f(sh.u('edge'),Math.max(k.space[0],edge[0]),Math.max(k.space[1],edge[1]),Math.min(k.space[2],edge[2]),Math.min(k.space[3],edge[3]));
  gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
  gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
  gl.enable(gl.BLEND);gl.depthMask(false);
@@ -2737,7 +2877,7 @@ function toggleCat(){
  p.cat=!p.cat;
  if(p.cat){
     p.heading=p.yaw;
-    if(p.on)p.on=PLAN.cat.tops.find(b=>inside(p.x,p.y,b)&&Math.abs(b[4]-p.feet)<.1&&catFree(p.x,p.y,b[4]))||null;
+    if(p.on)p.on=PLAN.cat.tops.find(b=>inside(p.x,p.y,b)&&Math.abs(b[4]-p.feet)<.1&&catPerch(p.x,p.y,b[4]))||null;
     if(p.on)p.feet=p.on[4];
     else if(catGround(p.x,p.y))stand(p);
     else setPose(room);
@@ -3436,7 +3576,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/16e27c903aa1731bbfc070a0ff661d1ff3727fce/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='16e27c903aa1731bbfc070a0ff661d1ff3727fce';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/27e7ed207cb5c9719c84aa1e1b6eb850052cf9a5/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='27e7ed207cb5c9719c84aa1e1b6eb850052cf9a5';
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -3655,7 +3795,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["e644ed9db4c135864b637eff",341968,19350807],total=entry[2],loaded=new Map(),parts=new Map();
+    const entry=["282123cd845de99f87d59b41",356571,19419287],total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -3721,7 +3861,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("NdiHPEESW5ysMlMYzbxR1GNccFZF/1Xm+Pm+13VrTMC0OXC2OUFnpTiv/VVEXigPfzDNOun5kxYjM5SQ8oD0vTiZTN192To1xUGmSH7td05ozw1nSFNZ1IIrnI4MQj8IjyIFm54so9J85I5/r9DelIfm8kH/HAmjcSZ1zlEVJ1luP6PhLmHOxZBRK4sn1HKOyJ2AEwvgv8bPERczZCpkaxbwcQ2cY4KDFJJSUVyVNAzlNju6jydZbHHNzLnXm027L5osC8UZ57HG4SbBg//MEclgCWaXkUtcrdunh9jkLVOvm5qnVke5bGczfGhpzfG6rgbQ8eiXFUmQEkf/3P0AK0m3UFU2q479jmbEJpQ/fualL6X6NCxrurWXwMOAW0SrQxQNHHElB8+2BcrX5P59S+uOYOTaBYkbq3cCKp3cuVBpbqXuDnCYNoqkiNiSyBxGd8w+PCh/knlBFiGq604PIvNXRwjiEny9PpgxPrG4kA6SkWPfRak7OirMNsy1YjKgupXbjAAQcWJGddSQPyBkuqylK3EA+be/a3u3418DafbmBJOap0jTwiURLzjyRjFuFisd1/3NA01b2xqDoivlVkP2tdTYMWNHqSWO7awB0kbCU/rfvbMcODz2Ojy0tw=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("nuRD2YCiv9gLsX15MGxgNhz3dKH2qDdOhxrHVKup3048P3iStoLvOrIIVYbFyZphPCVpb8OR1MxQQB8tx2pd1XgVpJHKJwlof/kY1R7sykzc8wdxNhGCaN1lsxu9ImQtq3B6QU0U5jNoTQyzHHlnfNWpq7PlrQgCs4MmvNl6N3NWwvcH9PHsDiwCpMzNNHzXvJzwqPYN8r8AwECrnwPaL0/HHlfx/Hz8J4h7WnCnbzH51NKTQtY5JuHNofWYE5dpKK5APVfgni39AVHQas2hvtKGXt2if3NInNGKlaxzq7+oNXCLuuNmHQr2OVPdTkvtdHTkJagecp45arwJthdsDg/ClTNPTQ+fIS1/ncfHAg3c0AnO0LGRdGZrLoCXRVAgjP7zaD5Qx2uzHjDWlH+dyHMq7Ss7XMaPL9iUj9RbCU5YFr4ylsvcP+qZwdUuVh1G2NMEAGOXcMmjnqvs3IH1Z89QlhYO5xRmK83P0qcXAxWVQ27kMDHfPgkMZENvuxHSRIhcsRqIeN5mRDrPOeQPgouz6mYWKpJeMslRlQ1dC01jIivbZqKATLk3srR3RFMVr6zT+djJ9KG5LzYQDQgYdBvRMtfvJgcdgvAo/5b5Y5Ks8I+sv1eqTU/ikaDJ2w=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
