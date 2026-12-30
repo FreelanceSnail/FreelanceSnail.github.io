@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-xZoR7k51olcxPz3QNXF9ZnqcR9A+SCujdjzp6YFu+hg='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/2bbaa0ab811d7410ea97542f6b854bd034a53acc/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-lnpnF68H/oz88jhMt1Tgp4ERJG9vEUd6OxZLblRk+8M='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/23808481ea5ff9c35b0fdd26ac6e618c7a59313e/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -239,6 +239,55 @@ body.chase #hint,body.chase #notice,body.chase #autopilot{bottom:auto;top:calc(v
 @media(min-width:951px){body.chase #hint,body.chase #notice,body.chase #autopilot{top:calc(var(--top) + 58px)}}
 @media(max-width:460px){body.chase #hint,body.chase #notice,body.chase #autopilot{top:calc(var(--top) + 154px)}}
 body.chase #hint.fade{visibility:hidden}
+#tracker{position:absolute;top:calc(var(--top) + 55px);left:var(--left);min-height:40px;border-radius:23px;padding:5px 13px 5px 9px;gap:5px;font-size:13px;max-width:min(69vw,320px);transform-origin:left center;color:#fff9e9}
+#tracker svg{stroke:none;width:30px;height:26px}
+#score{font-size:16px;color:#ffe3a6;font-variant-numeric:tabular-nums}
+#foodName{border-left:1px solid #fff4;padding-left:10px;margin-left:5px;white-space:normal;word-break:keep-all;line-height:1.23}
+#tracker #bearing{width:17px;height:17px;color:#ffdd8b;fill:currentColor;margin-left:2px}
+.cat #cat:not([hidden])~#lens{top:calc(100% + 103px)}
+#mapGoal{display:block;color:#ffe1a2;font-size:14px;font-weight:520;margin:4px 0 0}
+#pins button.locked:before{content:"";position:absolute;right:-1px;top:0;width:8px;height:7px;border-radius:2px;background:#8c4e24;box-shadow:0 -3px 0 -2px #fff4cf,0 -5px 0 -1.5px #8c4e24,0 -2px 0 3px #ffdfa0}
+#pins button.prize{box-shadow:0 0 0 3px #ffb14b,0 3px 10px #41280a88}
+#quiz{width:min(416px,93vw);color:#263d35;background:#fff9ec;border:1px solid #fff5dc;box-shadow:0 22px 90px #23180766;padding:22px 24px 17px;border-radius:28px}
+#quiz::backdrop{background:#17281f61;backdrop-filter:blur(6px)}
+#quiz h2{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:700;letter-spacing:.03em}
+#quiz h2 svg{width:27px;height:27px;color:#a96528}
+#quiz .close{background:#efe9dc;color:#525747;width:37px;height:37px}
+#quiz button:focus-visible{outline-color:#b05926;outline-offset:2px}
+#levels{display:flex;gap:4px;background:#eee8d9;border-radius:16px;padding:4px;margin:18px 0 12px}
+#levels button{flex:1;font-size:14px;border-radius:12px;min-height:40px;color:#4a554d;font-weight:550;letter-spacing:.015em}
+#levels button[aria-pressed=true]{background:#245747;color:#fffbed;box-shadow:0 2px 5px #1d433525}
+#question{min-height:144px;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;line-height:1.6;font-size:15px;gap:6px}
+#question strong{font-size:clamp(18px,4.8vw,21px);line-height:1.65;text-wrap:balance}
+#quiz .picture svg{width:96px;height:96px}
+#question svg,#answers svg{display:block;stroke:none}
+#answers{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:13px 0 17px}
+#answers button{border:1px solid #e4dac5;background:#fffefa;border-radius:20px;min-height:92px;box-shadow:0 4px 0 #e8deca;font-size:25px;font-weight:650;color:#2b5145;transition:transform .12s}
+#answers button:active{transform:translateY(3px)}
+#answers svg{width:72%;height:auto;max-height:76px}
+#answers .retry{border-color:#eda878;background:#fff0dd;box-shadow:0 4px 0 #edbf92}
+#answers .correct{border-color:#58ab7a;background:#dff4cf;box-shadow:0 4px 0 #98c487}
+#feedback{text-align:center;margin:0;color:#566654;font-size:14px;min-height:22px}
+@media(max-width:950px){
+ #tracker{top:calc(var(--top) + 98px);font-size:12px}
+ .cat #cat:not([hidden])~#lens{top:calc(100% + 155px)}
+ .cat #hint,.cat #notice,.cat #autopilot,body.chase #hint,body.chase #notice,body.chase #autopilot{bottom:auto;top:calc(var(--top) + 156px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #quiz{width:min(525px,95vw);padding:10px 18px;border-radius:21px}
+ #quiz .dialogTop{height:36px}#quiz h2{font-size:17px}
+ #levels{margin:6px 0 10px}#levels button{min-height:34px}
+ #question{float:left;width:42%;min-height:100px;padding-right:8px;gap:0;font-size:13px}
+ #question strong{font-size:16px}#quiz .picture svg{width:66px;height:66px}
+ #answers{gap:8px;min-height:93px;margin:12px 0}
+ #answers button{min-height:70px;border-radius:15px}
+ #feedback{clear:both;padding-top:5px}
+ .cat #hint,body.chase #hint{display:none}
+ .cat #notice,.cat #autopilot,body.chase #notice,body.chase #autopilot{top:calc(var(--top) + 56px)}
+ #tracker{max-width:35vw}
+}
+@media(max-width:370px){#quiz{padding:14px}#quiz h2{font-size:17px}#levels button{font-size:13px}#answers button{min-height:74px}#tracker{padding-right:9px;max-width:65vw}}
+@media(prefers-reduced-motion:reduce){#answers button{transition:none}}
 </style>
 </head>
 <body class="online">
@@ -259,6 +308,10 @@ body.chase #hint.fade{visibility:hidden}
   <button class="round glass" id="full" aria-label="全屏" title="全屏（F）"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></button>
   <button class="round glass" id="help" aria-label="操作说明" title="操作说明（?）"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.45 9a2.63 2.63 0 1 1 4 2.42c-1.1.77-1.45 1.12-1.45 2.28M12 17v-.25"/></svg></button>
  </div>
+ <button id="tracker" class="glass" aria-haspopup="dialog" hidden>
+  <svg viewBox="0 0 40 30" aria-hidden="true"><path fill="#d17a2d" d="M12 12Q24 -2 38 17Q25 34 12 22L2 27L4 17L2 7Z"/><path fill="#ffce66" stroke="#fff2bc" stroke-width="1.7" d="M12 10Q24 -5 38 14Q25 32 12 19L3 24L5 14L3 5Z"/><path stroke="#cf7a2d" stroke-width="1.9" fill="none" d="M23 7Q19 14 23 21M12 10L12 19"/><circle cx="29" cy="12" r="2" fill="#784721"/></svg>
+  <b id="score" aria-live="polite">0</b><span id="foodName"></span><svg id="bearing" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2Q12 0 13 2L21 21L12 17L3 21Z"/></svg>
+ </button>
  <div id="aim"></div>
  <button id="mini" class="glass" aria-label="打开户型图" title="打开户型图（M）"><canvas id="minimap" width="456" height="456"></canvas><span>户型图 <kbd>M</kbd></span></button>
  <div id="stick" aria-label="移动摇杆"><div id="thumb"></div></div>
@@ -273,14 +326,20 @@ body.chase #hint.fade{visibility:hidden}
 <button id="restore" class="glass" hidden>显示界面</button>
 <dialog id="mapDialog" aria-labelledby="mapTitle">
  <div class="dialogTop"><h2 id="mapTitle">选择房间</h2><button class="close" aria-label="关闭户型图"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <span id="mapGoal" hidden></span>
  <div id="board"><canvas id="plan" width="1344" height="1344"></canvas><div id="pins"></div></div>
  <div id="mapBottom"><div class="choice" aria-label="前往方式"><button id="jump" aria-pressed="true">直接到达</button><button id="walk" aria-pressed="false">步行过去</button></div><button id="toDoor"><svg viewBox="0 0 24 24"><path d="M4 21V3h15v18M2 21h20M15 12h-1"/></svg>从入户开始</button></div>
+</dialog>
+<dialog id="quiz" aria-labelledby="quizTitle" aria-describedby="feedback">
+ <div class="dialogTop"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="3.5" y="10" width="17" height="12" rx="4" fill="#ffda82"/><path d="M12 15v2.5" stroke-width="3"/></svg><span id="quizTitle"></span></h2><button class="close" aria-label="暂不开门"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <div id="levels" role="group" aria-label="选择一道题"><button id="easy" aria-pressed="true">3 岁 · 找相同</button><button id="hard" aria-pressed="false">9 岁 · 动脑筋</button></div>
+ <div id="question"></div><div id="answers"></div><p id="feedback" role="status"></p>
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
  <div class="dialogTop"><h2 id="helpTitle">漫游操作</h2><button class="close" aria-label="关闭操作说明"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <div id="tips"></div>
  <div id="helpActions"><button id="look">鼠标跟随</button><button id="low">降低视线</button><button id="reset">回到客厅</button><button id="simple">切换到流畅画质</button></div>
- <details><summary>关于这套房子</summary><p>根据两段家庭视频还原。客厅方砖为 80 × 80 厘米，站立视线约 1.61 米。层高、门洞和家具尺寸为估测，不能用作施工依据。</p><p>保留固定家具和视频中的日常用品。为了方便通行，移门已推开。餐厅挂图取自视频画框内的地图。窗外为模拟庭院，照片用无人风景代替。部分材质和风景来自 Poly Haven 的 CC0 素材。</p><p>所有漫游素材会在进入前下载。请只把完整链接转给信任的朋友。可以在户型图中选择房间，切换到高清全景后，拖动查看四周。</p></details>
+ <details><summary>关于这套房子</summary><p>根据两段家庭视频还原。客厅方砖为 80 × 80 厘米，站立视线约 1.61 米。层高、门洞和家具尺寸为估测，不能用作施工依据。</p><p>保留固定家具和视频中的日常用品。猫咪模式下，答对一道题就能开门。人物参观时房门打开。餐厅挂图取自视频画框内的地图。窗外为模拟庭院，照片用无人风景代替。部分材质和风景来自 Poly Haven 的 CC0 素材。</p><p>所有漫游素材会在进入前下载。请只把完整链接转给信任的朋友。可以在户型图中选择房间，切换到高清全景后，拖动查看四周。</p></details>
 </dialog>
 <div id="loading">
   <div id="sunroom" aria-hidden="true"><div id="window"></div><div id="sun"></div><div id="shadow"></div></div>
@@ -343,14 +402,15 @@ layout(location=0) in vec3 pos;
 layout(location=1) in vec2 oct;
 layout(location=2) in vec2 tex;
 layout(location=3) in uvec2 lux;
-layout(location=4) in uvec2 info;
+layout(location=4) in uvec3 info;
+uniform vec4 leaves[${PLAN.hunt.leaves.length}];
 uniform vec2 lmSize;
 uniform vec3 hubs[3], axes[3];
 uniform vec3 spin;
 uniform vec4 props[${DB.mat.length*2}];
 out vec3 P,N,E;
 out vec2 uv,st;
-flat out int mode;
+flat out int mode,leaf;
 flat out vec4 base,attr;
 vec3 turn(vec3 v,vec3 axis,float angle){
  return v*cos(angle)+cross(axis,v)*sin(angle)+axis*dot(axis,v)*(1.-cos(angle));
@@ -362,6 +422,13 @@ void main(){
  N=vec3(oct,1.-abs(oct.x)-abs(oct.y));
  N.xy+=(1.-step(0.,N.xy)*2.)*max(-N.z,0.);
  N=normalize(N);
+ leaf=int(info.z);
+ if(leaf>0){
+    vec4 r=leaves[leaf-1];
+    mat2 turnDoor=mat2(r.xy,-r.y,r.x);
+    P.xy=turnDoor*P.xy+r.zw;
+    N.xy=turnDoor*N.xy;
+ }
  if(info.y>=19u&&info.y<=21u){
     int i=int(info.y)-19;
     P=hubs[i]+turn(P-hubs[i],axes[i],spin[i]);
@@ -405,7 +472,7 @@ uniform int reflectID,panelMask;
 uniform bool reflected;
 in vec3 P,N,E;
 in vec2 uv,st;
-flat in int mode;
+flat in int mode,leaf;
 flat in vec4 base,attr;
 out vec4 result;
 ${envFn}
@@ -419,8 +486,11 @@ vec3 specular(vec3 r,float micro){
  return linear(c)*(.88+.49*smoothstep(.64,1.,c.g));
 }
 void main(){
+ // Never cut a hole through the floor or ceiling when the camera is against a wall.
+ if(dot(P,cut.xyz)<cut.w&&!(P.z<.145&&N.z>.91||P.z>2.70&&N.z<-.91))discard;
  int screenID=mode==9&&N.y>.94?1:mode==28&&N.y<-.94?2:0;
  if(pass==3){
+    if(leaf>0&&ortho==0.){result=vec4(1.,float(leaf+5)/255.,1.,1.);return;}
     if(ortho==0.&&screenID!=0){result=vec4(1.,float(screenID+3)/255.,1.,1.);return;}
     if(ortho==0.&&mode>=19&&mode<=24){result=vec4(1.,float((mode-19)%3+1)/255.,1.,1.);return;}
     if(ortho==0.&&(N.z<.90||P.z<-.055||P.z>.144)){
@@ -608,6 +678,14 @@ void main(){
     result=vec4(vec3(.876,.88,.852)-ao-dot(at,at)*.021,1.);
  }else{
     vec3 dir=normalize(sight+offset);
+    if(dot(cut.xyz,cut.xyz)>.5){
+       float t=(cut.w-dot(cut.xyz,eye))/max(.001,dot(dir,cut.xyz));
+       float z=eye.z+t*dir.z;
+       if(z<.14||z>2.705){
+          result=vec4((z<.14?vec3(.187,.153,.112):vec3(.75,.733,.674))*(.94-.06*dot(at,at)),1.);
+          return;
+       }
+    }
     vec2 uv=sphere(dir);vec3 c=textureLod(sky,uv,.53).rgb;
     c=mix(c,vec3(.914,.935,1.),.126);
     result=vec4(tone(3.95*linear(c)+vec3(.04,.051,.075)),1.);
@@ -648,6 +726,7 @@ async function geometry(){
     let z=a[k]|a[k+ni]<<8|a[k+ni*2]<<16|a[k+ni*3]<<24;
     total+=(z>>>1)^-(z&1);index[i]=total;
  }
+ bindDoors(vertex);
  vao=gl.createVertexArray();gl.bindVertexArray(vao);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,vertex,gl.STATIC_DRAW);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,index,gl.STATIC_DRAW);
@@ -655,7 +734,7 @@ async function geometry(){
  gl.vertexAttribPointer(1,2,gl.BYTE,true,20,6);
  gl.vertexAttribPointer(2,2,gl.HALF_FLOAT,false,20,8);
  gl.vertexAttribIPointer(3,2,gl.UNSIGNED_SHORT,20,12);
- gl.vertexAttribIPointer(4,2,gl.UNSIGNED_BYTE,20,16);
+ gl.vertexAttribIPointer(4,3,gl.UNSIGNED_BYTE,20,16);
  for(let i=0;i<5;i++)gl.enableVertexAttribArray(i);
  gl.bindVertexArray(null);
 }
@@ -769,6 +848,7 @@ async function startGL(){
  gl.uniform2fv(lit.u('lmSize'),DB.wh);gl.uniform4fv(lit.u('props[0]'),DB.mat.flat());gl.uniform3fv(lit.u('probes[0]'),DB.probes.flat());
  gl.uniform3fv(lit.u('hubs[0]'),DB.fans.flatMap(f=>f[0]));
  gl.uniform3fv(lit.u('axes[0]'),DB.fans.flatMap(f=>f[1]));
+ prepareTreats();
  back=pipeline(skyVert,skyFrag);
  gl.uniform1i(back.u('sky'),4);gl.uniform4fv(back.u('bounds[0]'),PLAN.floors.map(a=>a.slice(0,4)).flat());
  const jobs=[()=>geometry(),()=>upload(0,'light',false,false),()=>upload(7,'details',false),
@@ -880,9 +960,10 @@ function draw(c,target,mirrorID,hasFloor,panelMask=0){
  gl.clear(gl.DEPTH_BUFFER_BIT|(picking?gl.COLOR_BUFFER_BIT:0));
  gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
  gl.bindVertexArray(null);
- if(!picking){setView(back,c);gl.drawArrays(gl.TRIANGLES,0,3)}
+ if(!picking){setView(back,c);gl.uniform4fv(back.u('cut'),c.anchor&&!c.pass?c.cut:zeroPlane);gl.drawArrays(gl.TRIANGLES,0,3)}
  gl.enable(gl.DEPTH_TEST);
  setView(lit,c);gl.uniform4fv(lit.u('cut'),c.cut);gl.uniform1i(lit.u('pass'),c.pass);
+ gl.uniform4fv(lit.u('leaves[0]'),leafMatrices);
  gl.uniform1i(lit.u('playing'),playing);
  gl.uniform3f(lit.u('spin'),fans[0].angle,fans[1].angle,fans[2].angle);
  gl.uniform1i(lit.u('reflected'),+hasFloor);gl.uniform1i(lit.u('reflectID'),mirrorID);
@@ -897,7 +978,7 @@ function draw(c,target,mirrorID,hasFloor,panelMask=0){
  const solid=c.pass===2?c.occluders:c.pass===0?PLAN.solid:null;
  for(const b of DB.batches){
     let part=b[0];
-    if(c.ortho?!walls[b[10]]:!onScreen(c,b)||(solid&&behindWall(c.eye,b,solid)))continue;
+    if(c.ortho?!walls[b[10]]:!onScreen(c,b)||(solid&&behindWall(c.pass===0&&c.anchor||c.eye,b,solid)))continue;
     if(part>=3&&!alpha&&!picking){alpha=true;gl.enable(gl.BLEND);gl.depthMask(false);}
     if(!b[1]!==cull){cull=!b[1];if(cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);}
     gl.drawElements(gl.TRIANGLES,b[3],gl.UNSIGNED_INT,b[2]*4);
@@ -920,6 +1001,8 @@ function project(x,y){
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  for(let i=0;i<100;i+=4)if(pixels[i]===255&&pixels[i+2]===255&&pixels[i+3]===255&&[1,2,3].includes(pixels[i+1]))return {fan:pixels[i+1]-1};
  const b=pixels.subarray(48,52);
+ if(player.cat&&b[0]===255&&b[2]===255&&b[3]===255&&b[1]>=6&&b[1]<6+PLAN.hunt.leaves.length)
+    return {gate:doors[PLAN.hunt.leaves[b[1]-6][0]]};
  if(b[0]===255&&b[2]===255&&b[3]===255&&(b[1]===4||b[1]===5))return {screen:b[1]-4};
  if(b[0]===255)return player.cat?{face:[b[1]/19-2,b[2]/19-5.5,b[3]/80]}:null;
  if(!b[0]&&!b[1]&&!b[2]&&!b[3])return null;
@@ -927,6 +1010,7 @@ function project(x,y){
 }
 function renderScene(c,reduced=false){
  if(needsResize)resize();
+ prepareLeaves();
  if(chasing())poseKitten();
  const ref=reflectionOn&&!c.ortho&&!reduced;
  const showFloor=ref&&c.sight[2]<.36;
@@ -956,6 +1040,7 @@ function renderScene(c,reduced=false){
     panelMask|=1<<i;
  }
  draw(c,null,m?m[0]:-1,showFloor,panelMask);
+ if(player.cat&&hunt.food)drawTreats(c);
  if(player.cat&&!c.ortho&&(!chasing()||kitten.arm<=.26))drawPaws(c);
 }
 
@@ -1237,17 +1322,18 @@ function catPerch(x,y,z){
  const [a,b,c,d]=catSpace(x,y,z);
  return Math.min(c-a,d-b)>.205&&Math.max(c-a,d-b)>.303;
 }
-function catGround(x,y,r=catWidth){
+function catGround(x,y,r=catWidth,planning=false){
  if(floorIndex(x,y)<0)return false;
  const z=floorAt(x,y);
  for(const b of catBoxes){
-    if(b[4]<=z+.0001||b[5]>=z+folded||!inside(x,y,b,r))continue;
+    if(planning&&b.gate||b[4]<=z+.0001||b[5]>=z+folded||!inside(x,y,b,r))continue;
     const dx=x-clip(x,b[0],b[2]),dy=y-clip(y,b[1],b[3]);
     if(dx*dx+dy*dy<r*r)return false;
  }
  return true;
 }
-const kittenRoute=makeRoute(catGround,catWidth);
+// The static walking graph leads up to a closed door. Physics stops the cat there to answer.
+const kittenRoute=makeRoute((x,y,r)=>catGround(x,y,r,true),catWidth);
 function shelter(p){
  return !p.on&&!p.air&&PLAN.cat.gaps.find(b=>inside(p.x,p.y,b))?.[5]||'';
 }
@@ -1793,7 +1879,7 @@ function drawPaws(c){
 }
 
 // Yaw belongs to the camera. A stationary kitten can be seen from every side.
-const kitten={on:false,cam:null,heading:0,turn:0,look:0,tilt:0,offset:0,arm:0,fit:1};
+const kitten={on:false,cam:null,heading:0,turn:0,look:0,tilt:0,arm:0,fit:1};
 const sightBoxes=catBoxes.concat(PLAN.cat.sight);
 function chasing(){return player.cat&&kitten.on&&!viewing&&!overhead}
 // The four lips enclose the light cove. Objects wholly behind them cannot interrupt a stride.
@@ -1828,89 +1914,55 @@ function kittenHeight(p){
  return clip((space[5]-.005)/.37,.245,1);
 }
 function kittenView(p,aspect,dt){
- const k=kitten,first=!k.cam||!dt,ease=first||prefersQuiet?1:1-Math.exp(-15*dt);
+ const k=kitten,first=!k.cam||!dt,ease=first?1:1-Math.exp(-13*dt);
  const height=kittenHeight(p);
  k.fit=Math.min(height,k.fit+(height-k.fit)*ease);
  if(height-k.fit<.001)k.fit=height;
- // Follow the kitten's shoulders across a threshold without a one-frame camera jump.
- k.ground=first||p.on||p.air||k.fit<.9?p.feet:k.ground+(p.feet-k.ground)*ease;
+ // Follow the paws, damping the small steps between floor finishes.
+ k.ground=first?p.feet:k.ground+(p.feet-k.ground)*ease;
  if(Math.abs(k.ground-p.feet)<.001)k.ground=p.feet;
- const z=Math.max(k.ground+.152*k.fit,p.feet+.044);
- const h=clip(.633/aspect,.535,1.04),w=h*aspect;
+ const h=clip(.633/aspect,.535,1.04),w=h*aspect,zoom=1/Math.sqrt(viewZoom);
  const nap=Math.max(p.nap||0,p.unfold||0);
- const reach=(.54+.36/h)*(.74+.26*k.fit)*(1-.29*nap)/Math.sqrt(viewZoom);
- const down=floorAt(p.x,p.y)+.045-z,up=2.677-z;
- const low=Math.asin(clip(down/reach,-.996,0)),high=Math.asin(clip(up/reach,0,.996));
- const want=clip((.369+.102*k.fit-p.pitch*.72-.248*nap)*k.fit,low,high);
- // Measure the available boom lengths for one vertical fan of rays. Leave room for the near plane.
- const spans=[];
- function section(offset){
-    spans.length=0;
-    sweep(offset,k.x,k.y,z);
-    // Start clearing the landing a fifth of a second before the paws touch.
-    const j=p.air;
-    if(j&&j.span-j.t<.51)sweep(offset,j.x+j.dx,j.y+j.dy,j.h+.152*k.fit);
+ const z=clip(k.ground+.152*k.fit,p.feet+.045,Math.min(2.678,k.space[4]-.034));
+ const reach=(.54+.36/h)*(.78+.22*k.fit)*(.99-.28*nap)*zoom;
+ // Only the player turns the camera. A wall shortens the boom, never spins it to the opposite side.
+ const low=Math.asin(clip((floorAt(p.x,p.y)+.045-z)/reach,-.98,0));
+ const high=Math.asin(clip((2.677-z)/reach,0,.98));
+ const want=clip((.485-.248*nap)*k.fit-p.pitch*.72,low,high);
+ k.tilt=first?want:k.tilt+clip((want-k.tilt)*ease,-dt*1.6,dt*1.6);
+ if(Math.abs(k.tilt-want)<.001)k.tilt=want;
+ k.pitch=p.pitch+(want-k.tilt)/.72;
+ // Smooth input samples only briefly. Stopping a drag must not start an inertial spin.
+ const delta=first?0:Math.atan2(Math.sin(p.yaw-k.yaw),Math.cos(p.yaw-k.yaw));
+ k.yaw=first||prefersQuiet||Math.abs(delta)<.001?p.yaw:k.yaw+clip(delta*(1-Math.exp(-29*dt)),-3*dt,3*dt);
+ const cs=Math.cos(k.tilt),u=cs*Math.sin(k.yaw),v=cs*Math.cos(k.yaw),s=-Math.sin(k.tilt);
+ let room=reach;
+ if(s>.0001)room=Math.min(room,(z-floorAt(p.x,p.y)-.04)/s);
+ if(s<-.0001)room=Math.min(room,(2.68-z)/-s);
+ for(const b of sightBoxes){
+    if(b[4]<z-room-.04||b[5]>z+room+.04)continue;
+    const r=crossing(k.x,k.y,-u*room,-v*room,b,.032);
+    if(!r)continue;
+    let a=r[0]*room,d=r[1]*room;
+    if(s>.0001){a=Math.max(a,(z-b[4]-.032)/s);d=Math.min(d,(z-b[5]+.032)/s)}
+    else if(s<-.0001){a=Math.max(a,(z-b[5]+.032)/s);d=Math.min(d,(z-b[4]-.032)/s)}
+    else if(z<b[5]-.032||z>b[4]+.032)continue;
+    if(a<=d)room=a;
  }
- function sweep(offset,x,y,z){
-    const dx=-Math.sin(p.yaw+offset)*reach,dy=-Math.cos(p.yaw+offset)*reach;
-    for(const b of sightBoxes){
-       if(b[4]<z-reach-.04||b[5]>z+reach+.04)continue;
-       const r=crossing(x,y,dx,dy,b,.035);
-       if(r)spans.push(r[0]*reach,r[1]*reach,b[5]-.032-z,b[4]+.032-z);
-    }
- }
- function length(a){
-    const c=Math.cos(a),s=Math.sin(a);
-    let d=Math.min(reach,s>.0001?Math.max(0,up/s):s<-.0001?Math.max(0,down/s):reach);
-    for(let i=0;i<spans.length;i+=4){
-       let lo=spans[i]/c,hi=spans[i+1]/c;
-       if(lo>=d)continue;
-       const b=spans[i+2],t=spans[i+3];
-       if(s>1e-6){lo=Math.max(lo,b/s);hi=Math.min(hi,t/s)}
-       else if(s< -1e-6){lo=Math.max(lo,t/s);hi=Math.min(hi,b/s)}
-       else if(b>0||t<0)continue;
-       if(lo<=hi)d=Math.min(d,lo);
-    }
-    return d;
- }
- let score=Infinity,tilt=want,offset=0,dist=0;
- function tryAngle(a,yaw){
-    if(Math.abs(a)>1.562)return;
-    const l=length(a);
-    const cost=Math.abs(a-want)*.36+Math.abs(yaw)*.3+(reach-l)*.53+Math.max(0,.57-l)*4.1+
-       (first?0:.22*(Math.abs(k.tilt-a)+Math.abs(k.offset-yaw)));
-    if(cost<score){score=cost;dist=l;tilt=a;offset=yaw}
- }
- section(0);tryAngle(want,0);
- if(dist<reach*.97){
-    const angles=[want,0,want+.14,want+.31,want+.54,want+.86,1.26,1.47,1.56,want-.23,want-.51,-.84,-1.27,-1.54];
-    for(const a of angles)tryAngle(a,0);
-    // At a corner the wall behind the kitten may be too close even for a vertical view.
-    if(dist<.7||Math.abs(tilt-want)>.37){
-       for(const yaw of [.39,-.39,.84,-.84,1.31,-1.31,1.62,-1.62,2.03,-2.03,2.55,-2.55,PI]){
-          if(Math.abs(yaw)*.3>score)break;
-          section(yaw);for(const a of angles)tryAngle(a,yaw);
-       }
-    }
- }
- k.tilt+=(tilt-k.tilt)*ease;
- k.offset=first?offset:k.offset+clip((offset-k.offset)*ease,-9*dt,9*dt);
- if(Math.abs(k.tilt-tilt)<.001)k.tilt=tilt;
- if(Math.abs(k.offset-offset)<.001)k.offset=offset;
- let limit=dist;
- if(p.air||k.tilt!==tilt||k.offset!==offset){
-    spans.length=0;sweep(k.offset,k.x,k.y,z);limit=length(k.tilt);
-    // Interpolation around an edge can cross the very object the two end poses avoid.
-    if(limit<Math.min(dist,.28)){k.tilt=tilt;k.offset=offset;limit=dist}
- }
- k.arm=Math.min(limit,k.arm+(limit-k.arm)*ease);
- if(limit-k.arm<.001)k.arm=limit;
- k.settling=k.tilt!==tilt||k.offset!==offset||k.arm!==limit||height!==k.fit||k.ground!==p.feet;
- const r=k.arm*Math.cos(k.tilt),yaw=p.yaw+k.offset;
- const eye=[k.x-r*Math.sin(yaw),k.y-r*Math.cos(yaw),z+k.arm*Math.sin(k.tilt)];
- const zoom=clip(reach/Math.max(.28,k.arm),1,2)/Math.sqrt(viewZoom);
+ // A short clear space becomes the near clipping plane. The lens stays back far enough to see the kitten.
+ const target=Math.max(room,.83*reach);
+ k.arm=first?target:k.arm+clip((target-k.arm)*ease,-dt*.6,dt*.5);
+ if(Math.abs(k.arm-target)<.001)k.arm=target;
+ k.settling=k.tilt!==want||k.arm!==target||height!==k.fit||k.ground!==p.feet;
+ const at=r=>[k.x-r*u,k.y-r*v,z-r*s];
+ const eye=at(Math.min(room,k.arm));
+ k.lens=room<k.arm?at(k.arm):null;
+ k.clip=k.lens?[u,v,s,eye[0]*u+eye[1]*v+eye[2]*s]:null;
  const lift=Math.atan((.275-.20*nap)*h*zoom*k.fit)+Math.max(0,p.pitch-.6)*.26;
- return basis(eye,yaw,lift-k.tilt,[w*zoom,h*zoom]);
+ k.lift=first?lift:k.lift+clip((lift-k.lift)*ease,-dt*.7,dt*.7);
+ if(Math.abs(k.lift-lift)<.001)k.lift=lift;
+ if(k.lift!==lift||k.yaw!==p.yaw)k.settling=true;
+ return basis(eye,k.yaw,k.lift-k.tilt,[w*zoom,h*zoom]);
 }
 function perchHeading(p){
  const [a,b,c,d,,name]=p.on;
@@ -1926,11 +1978,15 @@ function perchHeading(p){
 function stepKitten(p,dt,dx,dy){
  const k=kitten;
  if(!k.cam){k.heading=k.goal=p.heading??p.yaw;k.turn=k.look=0}
- const old=k.heading;
+ const old=k.heading,bite=k.bite;
  if(p.air&&Math.hypot(p.air.dx,p.air.dy)>.02)k.goal=Math.atan2(p.air.dx,p.air.dy);
  else if(Math.hypot(dx,dy)>.0001)k.goal=Math.atan2(dx,dy);
  let look=0;
- if(p.guide){
+ if(bite){
+    // Unwrap the angle once so dragging past 180° cannot reverse the turn.
+    bite.face=mixAngle(bite.face,(k.cam?k.yaw:p.yaw)+PI,1);
+    k.goal=bite.from+(bite.face-bite.from)*bite.turn;
+ }else if(p.guide){
     const {dx,dy,h}=p.guide;
     k.goal=Math.atan2(dx,dy);
     look=clip(Math.atan2(h-p.feet-.19,Math.hypot(dx,dy)),-.39,.77);
@@ -1938,7 +1994,7 @@ function stepKitten(p,dt,dx,dy){
  k.look+=(look-k.look)*(1-Math.exp(-8*dt));
  if(Math.abs(look-k.look)<.001)k.look=look;
  k.support=p.on;
- k.heading=mixAngle(k.heading,k.goal,1-Math.exp(-(p.air?20:p.guide?7:11)*dt));
+ k.heading=bite?k.goal:mixAngle(k.heading,k.goal,1-Math.exp(-(p.air?20:p.guide?7:11)*dt));
  if(rim.includes(p.on))k.heading=old+clip(k.heading-old,-8*dt,8*dt);
  if(Math.abs(Math.sin((k.goal-k.heading)/2))<.001)k.heading=k.goal;
  p.heading=k.heading;
@@ -1954,7 +2010,7 @@ ${common}
 layout(location=0) in vec3 point;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec2 tag;
-uniform mat4 pose[32];
+uniform mat4 pose[33];
 uniform float yawn;
 uniform float nap;
 uniform vec4 shade,soles;
@@ -2065,6 +2121,17 @@ void main(){
     col=vec3(.477,.163,.119);
  }else if(part==12){
     col=vec3(1.,.94,.82);key=1.;
+ }else if(part==19){
+    // Toasted edge, an eye and the little imprints on the biscuit.
+    vec2 p=vec2(L.x,z);
+    float border=1.-smoothstep(.32,.79,abs(y));
+    col=mix(vec3(1.,.755,.225),vec3(.79,.348,.066),border);
+    col=mix(col,vec3(1.,.915,.48),.86*band(abs(y)-.77,.155));
+    float gill=band(L.x+2.46-.155*z*z,.20)*(1.-smoothstep(1.84,2.54,abs(z)));
+    float scales=band(length(vec2(mod(L.x+1.,2.)-1.2,mod(z+1.,2.)-1.))-.7,.19);
+    col=mix(col,vec3(.67,.26,.04),max(gill,scales*step(-1.3,L.x)*step(L.x,3.2)*step(abs(z),1.8)));
+    col=mix(col,vec3(.247,.103,.012),1.-smoothstep(.51,.76,length(p-vec2(-5.,.63))));
+    col+=.098*grain;key=.97+.16*light;
  }else if(part==18){
     col=vec3(.26,.075,.07);
  }else if(part==16){
@@ -2180,6 +2247,12 @@ function makeKitten(){
     }
     oval(12+i,13,0,.41,-2.86,2.08,1.50,.48);
  }
+ // The wafer is held at the upper lip, so it follows the muzzle in reflections as well.
+ skin(32,19,22,40,(t,f)=>{
+    const x=16*f-8,tail=clip((x-4.4)/3.6,0,1),u=Math.cos(t);
+    const r=Math.sqrt(Math.max(0,1-((Math.min(x,4.4)+1.35)/6.65)**2))*Math.sqrt(1-tail**13);
+    return [x-1.09*tail*u*u,1.24*u*Math.min(1,2*r),(3.89+3.25*tail)*Math.sin(t)*r];
+ });
  // A single tapered tube bends with the tail. Its stripes follow arc length.
  const width=f=>(3.47+1.03*Math.sin(PI*f))*Math.sqrt(Math.max(.0002,1-(Math.max(0,f-.866)/.134)**2));
  patch(20,15,(u,f)=>{
@@ -2199,7 +2272,8 @@ function makeKitten(){
  return {vao,sh,count,fur:fur.length};
 }
 
-const bones=new Float32Array(32*16);
+const biscuitWidth=.070; // metres, shared with the glowing pickup
+const bones=new Float32Array(33*16);
 function joint(id,parent,x,y,z,pitch=0,roll=0,yaw=0,sx=1,sy=1,sz=1){
  const a=Math.cos(pitch),b=Math.sin(pitch),c=Math.cos(roll),d=Math.sin(roll),u=Math.cos(yaw),v=Math.sin(yaw);
  const t=id*16,k=parent*16;
@@ -2223,6 +2297,8 @@ function fitKitten(){
        let r=jointShell[j]*unit;
        if(j===1)r=Math.sqrt(191*x*x+368*y*y+184*z*z);
        if(j===2)r=Math.min(r,Math.max(13.95*unit,15.8*Math.abs(x)+Math.abs(4.9*y-3*z)+2.5*Math.abs(z)+.18*Math.abs(y)));
+       // Make room for the biscuit as the muzzle turns past an armrest.
+       if(j===2&&kitten.bite)r=Math.max(r,(13.95+1.52*kitten.bite.size)*unit);
        lo=Math.min(lo,p-r);hi=Math.max(hi,p+r);
     }
     // Keep the full pose unless squeezed between two close supports.
@@ -2313,8 +2389,9 @@ function plantPaws(p,incline){
  }
 }
 function poseKitten(){
- const k=kitten,p=player,a=p.air,walk=paws.step*1.24,t=paws.wash,side=paws.side;
- const stride=paws.stride,land=paws.bounce,fold=clip((1-k.fit)*1.67,0,1);
+ const k=kitten,p=player,a=p.air,bite=k.bite,t=paws.wash,side=paws.side;
+ const walk=bite?bite.turn*PI*4:paws.step*1.24;
+ const stride=bite?Math.max(paws.stride,.40*Math.sin(PI*bite.turn)*Math.min(1,Math.abs(bite.face-bite.from))):paws.stride,land=paws.bounce,fold=clip((1-k.fit)*1.67,0,1);
  const nap=p.nap||0,settle=(a,b)=>a+(b-a)*nap;
  const heading=nap?mixAngle(k.heading,paws.napYaw,nap):k.heading;
  const yawn=paws.yawn,stretch=paws.stretch*(1-.77*fold);
@@ -2341,9 +2418,11 @@ function poseKitten(){
  // Bow from the shoulders. The rear legs stay under the high end of the spine.
  const flex=(launch*.31+.025*Math.cos(walk*2)*stride)*(1-.78*fold)+incline-.444*stretch;
  const lean=clip(k.turn*.037,-.195,.195)*(1-.76*fold);
- const glance=clip(Math.sin(p.guide?k.goal-k.heading:k.heading-p.yaw-k.offset)*.51,-.44,.44)*(1-stride)*(1-fly);
- const eyeOpen=1-.94*Math.max(lap*.86,rub,nap,yawn,.83*stretch);
- const nod=(.11+.16*p.pitch+.13*launch+k.look*(1-groom)-.21*tuck)*(1-fold)-.44*groom+.106*wipe;
+ const glance=bite?0:clip(Math.sin(p.guide?k.goal-k.heading:k.heading-p.yaw)*.51,-.44,.44)*(1-stride)*(1-fly);
+ const chew=bite?bite.chew:0,dip=bite?bite.dip:0,carry=bite?biscuitWidth/.16*bite.size:0;
+ const eyeOpen=1-.94*Math.max(lap*.86,rub,nap,yawn,.83*stretch,chew*.83);
+ let nod=(.11+.16*p.pitch+.13*launch+k.look*(1-groom)-.21*tuck)*(1-fold)-.44*groom+.106*wipe;
+ if(bite)nod+=((clip(k.tilt+.06,.09,.59)-nod)*bite.lift-.54*dip-.24*chew)*(1-fold);
  const size=.01*(1-.236*fold-.14*corner*(1-fold));
  const height=.01*k.fit*(1+.48*fold-.11*fold*(1-fold));
  const hips=13.7+.55*stretch+bounce*(1-.72*fold)-1.68*fold-2.12*tuck*(1-fold)+lowRail;
@@ -2351,7 +2430,7 @@ function poseKitten(){
  joint(0,-1,k.x,k.y,p.feet,0,0,heading,size*(1-.15*brace-.15*lowRail),size,height);
  joint(1,0,-3.3*nap,settle(-1.66,-2.9),settle(hips,9.55+.22*paws.breath),flex*(1-nap),lean*(1-nap),-.46*nap,
     settle(1+.069*land-.04*tuck,1.14),settle(spine,.93),settle(1-.053*land-.17*fold-(p.on&&quilts[p.on[5]]?.102:0),.87+.018*paws.breath));
- const chin=19.24+1.72*yawn*(1-fold)-3.12*stretch-7.62*fold+1.65*lowRail+.78*bounce*(1-.68*fold)+9*flex-2.4*groom-3*tuck*(1-fold)-.54*fly;
+ const chin=19.24-(2.45*chew+2.8*dip)*(1-fold)+1.72*yawn*(1-fold)-3.12*stretch-7.62*fold+1.65*lowRail+.78*bounce*(1-.68*fold)+9*flex-2.4*groom-3*tuck*(1-fold)-.54*fly;
  joint(2,0,-2.14*nap,settle(16.14+1.9*fold+fly-3.1*tuck-3.27*stretch,9.1),settle(chin,10.84+.14*paws.breath),
     settle(nod*(1-stretch-yawn)+.51*yawn+.05*stretch,-.18),settle(lean+.21*side*rub,-.18),settle(glance*(1-.73*lowRail)*(1-yawn-stretch)-.24*side*groom+.64*yawn,.83),1,1-.23*lowRail,1-.097*lowRail);
  for(let i=0;i<2;i++){
@@ -2359,7 +2438,7 @@ function poseKitten(){
     joint(3+i,2,s*7.48,-.72,5.58,settle(-.093-.23*fly+.76*fold+.3*tuck,-.27),(.094+.22*rub+fold+.13*tuck+.23*nap)*s,s*.36);
     joint(5+i,2,s*4.75,8.87,.29,0,0,.39*s,1,1,eyeOpen);
  }
- const jaw=lick+yawn;
+ const jaw=lick+yawn+.82*chew+.38*carry;
  joint(7,2,0,10.32-.32*yawn,-3.45-1.1*lick-.97*yawn,-.36+.27*yawn,0,0,jaw,jaw,jaw);
  // On a rail the paws line up one in front of the other.
  const stance=(1-.19*tuck)*(1-.41*corner);
@@ -2391,6 +2470,7 @@ function poseKitten(){
  }
  fitKitten();
  plantPaws(p,incline);
+ joint(32,2,0,10.52+1.04*carry,-3.38-3.10*carry,.12,.16+.13*chew,0,carry,carry,carry);
  // Raise the tail at a wall. Under a low shelf, wrap it around the freer flank instead.
  const curlUp=Math.max(tight,.94*stretch,clip((.49-behind)/.26,0,1));
  const wrap=Math.max(fold,clip((.42-(roof-p.feet))/.19,0,1));
@@ -2672,7 +2752,9 @@ async function loadViews(){
  if(ctx)ctx.canvas.width=ctx.canvas.height=1;
 }
 async function startHome(){
+ player.cat=!!gl;kitten.on=true;
  setPose(0);showControls();
+ if(player.cat)spawnFood();
  el('sizeHint').hidden=false;
  el('message').textContent=remote?'全屋素材已下载，正在准备全景…':'正在准备离线全景…';
  await loadViews();
@@ -2686,7 +2768,7 @@ async function startHome(){
        gl.uniform1i(viewProgram.u('overview'),8);
     }
  }catch{viewProgram=null}
- if(!walkOK)viewAt(0);
+ if(!walkOK){player.cat=false;viewAt(0)}
  showControls();
  if(!remote){enterHome();return}
  el('message').textContent=walkOK?'全屋与 14 个全景已就绪':'当前设备可浏览 14 个全景';
@@ -2950,6 +3032,371 @@ function screenArt(g){
  return [duel,pearls];
 }
 
+// One physical treat and one set of door states, shared by both cat cameras.
+const doors=PLAN.hunt.gates.map(([rooms,from,b],id)=>{
+ const [a,y,c,d]=b,box=[a-.029,y-.029,c+.029,d+.029,2.74,-.12];
+ const gate={id,rooms,from,box,x:(a+c)/2,y:(y+d)/2,axis:a===c?0:1,amount:1,open:false};
+ box.gate=gate;
+ // The exterior of the flat is outside the playfield.
+ if(rooms.length){catBoxes.push(box);sightBoxes.push(box)}
+ return gate;
+});
+const hunt={food:null,score:0,saved:null,level:3};
+const quiz=el('quiz'),chooseOne=a=>a[Math.floor(Math.random()*a.length)];
+const bins=spots.map(()=>new Map());
+for(const [i,u,v,h,r] of PLAN.hunt.food){
+ const x=u/1000,y=v/1000,z=h/1000,top=PLAN.cat.tops[i];
+ const gap=!top&&PLAN.cat.gaps.find(b=>inside(x,y,b));
+ const bin=gap?gap[5]:i;
+ if(!bins[r].has(bin))bins[r].set(bin,[]);
+ bins[r].get(bin).push({x,y,z,r,top,gap});
+}
+function foodName(f){
+ const name=spots[f.r][0],place=f.top?.[5]||f.gap?.[5];
+ return place?name+' · '+place:name;
+}
+function spawnFood(){
+ const p=player;
+ let food;
+ if(!hunt.food){
+    // Let the first biscuit teach the controls before sending children through a door.
+    const x=Math.sin(p.yaw),y=Math.cos(p.yaw);
+    food=chooseOne(bins[0].get(-1).filter(q=>{
+       const u=q.x-p.x,v=q.y-p.y,d=x*u+y*v;
+       return d>1.25&&d<3.05&&Math.abs(y*u-x*v)<.19;
+    }));
+ }
+ if(!food){
+    const pool=bins.map((groups,r)=>[...groups.values()].filter(a=>a.some(f=>Math.hypot(f.x-p.x,f.y-p.y)>1.2)))
+      .filter(a=>a.length);
+    const area=chooseOne(pool),above=area.filter(a=>a[0].top),below=area.filter(a=>!a[0].top);
+    const zone=chooseOne(!above.length||below.length&&Math.random()<.48?below:above);
+    food=chooseOne(zone.filter(f=>Math.hypot(f.x-p.x,f.y-p.y)>1.2));
+ }
+ hunt.food=food;
+ el('score').textContent=hunt.score;
+ el('foodName').textContent=foodName(food);
+ el('tracker').setAttribute('aria-label','已吃到 '+hunt.score+' 块，下一块在'+foodName(food)+'，打开户型图');
+ el('mapGoal').textContent='鱼饼干在'+foodName(food);
+}
+function canEat(p,f){
+ if(p.air||p.on!==(f.top||null)||Math.abs(p.feet-f.z)>.07||Math.hypot(f.x-p.x,f.y-p.y)>.32)return false;
+ return !catBoxes.some(b=>b[4]>p.feet+.015&&b[5]<p.feet+.081&&crossing(p.x,p.y,f.x-p.x,f.y-p.y,b,0));
+}
+function gateFor(r){
+ return doors.find(g=>!g.open&&g.rooms.includes(r));
+}
+function enterArea(r,visit){
+ const gate=player.cat&&walkOK&&gateFor(r);
+ if(gate)askDoor(gate,()=>enterArea(r,visit));
+ else visit();
+}
+function gateAhead(p,dx,dy){
+ if(!p.cat||p.air||p.on||paws.napAt)return;
+ return doors.find(g=>{
+    if(g.open||!g.rooms.length)return false;
+    const v=g.axis?dy:dx,d=g.axis?g.y-p.y:g.x-p.x;
+    return v*d>0&&Math.abs(v)>.14*Math.hypot(dx,dy)&&crossing(p.x,p.y,dx,dy,g.box,.201);
+ });
+}
+function stopAtDoor(g){
+ const goal=auto?.path.at(-1),room=auto?.room;
+ askDoor(g,goal?()=>goTo(...goal,room):null);
+}
+function unlockDoor(g,visit){
+ g.open=true;g.after=visit;
+ g.amount=prefersQuiet?0:1;
+ if(!g.amount)g.box[4]=g.box[5]=-1;
+ cancelGuide();change();
+}
+function updateHunt(t,dt){
+ const p=player;
+ if(!p.cat||viewing||overhead)return false;
+ let animate=false;
+ for(const g of doors){
+    if(!g.rooms.length)continue;
+    if(g.open){
+       const inRoom=g.rooms.includes(roomAt(p.x,p.y));
+       if(inRoom||inside(p.x,p.y,g.box,.49)||p.air&&crossing(p.air.x,p.air.y,p.air.dx,p.air.dy,g.box,.4)){
+          if(g.timer){clearTimeout(g.timer);g.timer=g.deadline=0}
+       }else if(!g.deadline){
+          g.deadline=t+30000;g.timer=setTimeout(change,30020);
+       }else if(t>=g.deadline){
+          clearTimeout(g.timer);g.timer=g.deadline=0;
+          g.open=false;g.box[4]=2.74;g.box[5]=-.12;cancelGuide();dirty=true;
+       }
+    }
+    if(g.amount!==+!g.open){
+       g.amount=prefersQuiet?+!g.open:clip(g.amount+(g.open?-1:1)*dt/.54,0,1);
+       dirty=true;animate=true;
+    }
+    if(!g.amount)g.box[4]=g.box[5]=-1;
+    if(g.after&&!g.amount){
+       const fn=g.after;g.after=null;fn();return true;
+    }
+ }
+ if(!kitten.bite&&!paws.napAt&&canEat(p,hunt.food)){
+    const goal=auto?.path.at(-1);
+    if(goal&&goal[0]===hunt.food.x&&goal[1]===hunt.food.y)cancelTour();
+    const from=kitten.heading;
+    kitten.bite={age:prefersQuiet?.89:0,from,face:from};
+    hunt.hit=null;
+    if(!chasing())finishBite();
+    else{
+       el('foodName').textContent='叼到啦！';
+       el('bearing').toggleAttribute('hidden',true);
+       el('tracker').setAttribute('aria-label','叼到鱼饼干啦，打开户型图');
+    }
+ }
+ const bite=kitten.bite;
+ if(bite){
+    const t=bite.age+=dt;
+    const rise=(a,b)=>{const u=clip((t-a)/(b-a),0,1);return u*u*(3-2*u)};
+    bite.dip=rise(0,.15)-rise(.15,.39);
+    bite.turn=rise(.17,.91);
+    bite.lift=rise(.41,.92)-rise(2.09,2.37);
+    bite.chew=rise(1.40,1.55)-rise(1.55,1.70)+rise(1.73,1.89)-rise(1.89,2.08);
+    bite.size=rise(0,.09)-.41*rise(1.44,1.56)-.59*rise(1.78,1.92);
+    if(t>=2.37)finishBite();
+    animate=dirty=true;
+ }
+ return animate;
+}
+function finishBite(){
+ if(!kitten.bite)return;
+ kitten.bite=null;el('bearing').toggleAttribute('hidden',false);
+ ++hunt.score;spawnFood();dirty=true;
+ if(el('notice').hidden)note('吃到啦！  +1',1100);
+ if(!prefersQuiet)el('tracker').animate?.([{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:360});
+}
+function drawHuntMap(ctx,full){
+ if(!player.cat||!hunt.food||!walkOK)return;
+ for(const g of doors){
+    if(g.open||!g.rooms.length)continue;
+    ctx.beginPath();ctx.moveTo(...mapXY(g.box[0],g.box[1]));ctx.lineTo(...mapXY(g.box[2],g.box[3]));
+    ctx.strokeStyle='#ff965b';ctx.lineWidth=full?.009:.022;ctx.stroke();
+ }
+ if(kitten.bite)return;
+ const f=hunt.food,[x,y]=mapXY(f.x,f.y);
+ ctx.beginPath();ctx.arc(x,y,full?.017:.044,0,TAU);
+ ctx.fillStyle='#ffac32';ctx.fill();ctx.strokeStyle='#fff5c4';ctx.lineWidth=full?.004:.012;ctx.stroke();
+}
+
+// Simple silhouettes can be matched without reading, colour names or counting.
+const pictureSet=[
+ ['苹果','<path fill="#ed6452" d="M49 31C9 11 6 68 32 86Q39 91 50 86Q64 91 71 84C94 56 89 14 49 31Z"/><path stroke="#80512c" stroke-width="6" d="M50 37Q52 24 43 16"/><path fill="#5f9c51" d="M52 26Q50 7 76 10Q74 28 52 26"/><path stroke="#ffc0a9" stroke-width="6" d="M26 49Q27 42 33 40"/>'],
+ ['月亮','<path fill="#725bc1" d="M62 9A41 41 0 1 0 91 67A35 35 0 0 1 62 9"/><path fill="#edab37" d="M72 20L77 33L90 38L77 43L72 56L67 43L54 38L67 33Z"/><path stroke="#423771" stroke-width="4" d="M25 55Q32 61 38 53"/>'],
+ ['小鱼','<path fill="#46a9cf" d="M66 39L89 23Q94 50 89 77L66 61Q32 92 6 50Q32 8 66 39"/><path fill="#1579a3" d="M43 56Q64 59 56 71Q47 70 43 56"/><circle fill="#17415c" cx="28" cy="46" r="5"/><circle fill="white" cx="29" cy="44" r="1.6"/>'],
+ ['小花','<g fill="#ef809a"><circle cx="50" cy="26" r="19"/><circle cx="27" cy="43" r="19"/><circle cx="73" cy="43" r="19"/><circle cx="36" cy="71" r="19"/><circle cx="64" cy="71" r="19"/></g><circle fill="#ffcf5c" cx="50" cy="51" r="17"/><circle fill="#fff7c9" cx="45" cy="46" r="5"/>'],
+ ['胡萝卜','<path stroke="#51a45f" stroke-width="12" d="M64 32L64 12M68 32L83 17M70 35L91 34"/><path fill="#f19338" d="M15 85Q32 27 45 24C63 15 85 39 74 54Q62 71 15 89Q12 90 15 85"/><path stroke="#cc652a" stroke-width="5" d="M39 35L49 44M52 72L45 64M24 63L30 67"/>'],
+ ['小树','<path fill="#92603c" d="M43 58H58L61 90H40Z"/><path fill="#5aab65" d="M50 5Q22 6 25 31C0 35 5 74 36 68Q49 80 66 68C96 73 99 34 75 31Q77 5 50 5"/><path stroke="#bde083" stroke-width="7" d="M36 28Q37 17 48 17"/>']
+];
+function pic(i){return '<svg aria-hidden="true" viewBox="0 0 100 100">'+pictureSet[i][1]+'</svg>'}
+function mathQuestion(){
+ const n=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ const a=n(3,9),b=n(3,9),c=n(2,12),d=n(12,59);
+ const [task,result]=chooseOne([
+    [a+' × '+b+' ＋ '+c,a*b+c],
+    [(a*b+c)+' − '+a+' × '+b,c],
+    ['（'+(a*b+d)+' − '+d+'）÷ '+b,a],
+    ['每袋有 '+a+' 块饼干，'+b+' 袋送出 '+c+' 块，还剩几块？',a*b-c],
+    [a+' 分 '+c+' 秒是多少秒？',a*60+c],
+    ['一根 '+(a*b+c)+' 厘米的彩带剪去 '+c+' 厘米，剩下的平均分成 '+b+' 段，每段几厘米？',a]
+ ].filter(q=>q[1]>0));
+ const delta=chooseOne([1,2,3,5,10]);
+ const nums=[result,result+delta,result>delta?result-delta:result+delta+1];
+ return {task,result,nums};
+}
+function shuffle(a){
+ for(let i=a.length-1;i;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+let challenge;
+function displayQuestion(level){
+ if(!challenge||challenge.won)return;
+ hunt.level=level;
+ const easy=level===3,{art,math}=challenge;
+ el('easy').setAttribute('aria-pressed',String(easy));el('hard').setAttribute('aria-pressed',String(!easy));
+ const board=el('question');
+ board.classList.toggle('picture',easy);
+ if(easy)board.setAttribute('aria-label','选出和'+pictureSet[art][0]+'一样的图案');else board.removeAttribute('aria-label');
+ board.innerHTML=easy?'<div>'+pic(art)+'</div>选出和上面一样的图案':'<strong>'+math.task+'</strong>';
+ el('feedback').textContent='答对其中一题就能开门';
+ const answers=el('answers');answers.replaceChildren();
+ for(const value of easy?challenge.choices:math.nums){
+    const b=document.createElement('button');
+    if(easy){b.innerHTML=pic(value);b.setAttribute('aria-label',pictureSet[value][0])}
+    else b.textContent=value;
+    b.onclick=()=>{
+       if(!challenge||challenge.won)return;
+       if(value!==(easy?art:math.result)){
+          el('feedback').textContent='再试一次吧，也可以换一道题';
+          b.classList.add('retry');return;
+       }
+       const {gate,after}=challenge;
+       challenge.won=true;
+       b.classList.add('correct');el('feedback').textContent='答对啦！门开了';
+       unlockDoor(gate,after);
+       setTimeout(()=>{if(quiz.open&&challenge?.won)quiz.close()},prefersQuiet?0:480);
+    };
+    answers.append(b);
+ }
+}
+function askDoor(g,after=null){
+ if(quiz.open||!g||g.open||!player.cat||paws.napAt||!g.rooms.length)return;
+ if(player.air){note('等小猫落地再开门吧',1200);return}
+ finishBite();unlock();clearInput();cancelTour();quiet();hud(true);el('notice').hidden=true;
+ const choices=shuffle(pictureSet.map((_,i)=>i)).slice(0,3),math=mathQuestion();
+ shuffle(math.nums);
+ challenge={gate:g,after,choices,art:chooseOne(choices),math};
+ el('quizTitle').textContent='打开'+spots[g.rooms[0]][0]+'的门';
+ displayQuestion(hunt.level);quiz.showModal();
+}
+quiz.addEventListener('close',()=>{challenge=null;clearInput();surface.focus({preventScroll:true});change()});
+el('easy').onclick=()=>displayQuestion(3);
+el('hard').onclick=()=>displayQuestion(9);
+el('tracker').onclick=()=>mapOpen();
+
+// Keep the baked wood, glass, handles and reflections. The mesh has two spare bytes per vertex.
+const leafMatrices=new Float32Array(4*PLAN.hunt.leaves.length);
+function bindDoors(vertices){
+ PLAN.hunt.leaves.forEach((leaf,i)=>{
+    const ranges=leaf[7];
+    for(let k=0;k<ranges.length;k+=2)for(let j=ranges[k];j<ranges[k+1];j++)vertices[j*20+18]=i+1;
+ });
+ for(const [i,ids] of PLAN.hunt.batches){
+    const b=DB.batches[i];
+    for(const id of ids){
+       const q=doors[id].box;
+       for(let k=0;k<2;k++){
+          b[4+k]=Math.min(b[4+k],q[k]-.21);
+          b[7+k]=Math.max(b[7+k],q[k+2]+.21);
+       }
+    }
+ }
+}
+function prepareLeaves(){
+ PLAN.hunt.leaves.forEach(([id,x,y,deg,scale,u,v],i)=>{
+    const r=player.cat?doors[id].amount:0,f=r*r*(3-2*r),a=deg*PI/180*f;
+    const s=1+(scale-1)*f,c=s*Math.cos(a),b=s*Math.sin(a);
+    leafMatrices[4*i]=c;leafMatrices[4*i+1]=b;
+    leafMatrices[4*i+2]=x-c*x+b*y+u*f;leafMatrices[4*i+3]=y-b*x-c*y+v*f;
+ });
+}
+// One small atlas. Tile 1 contains only the edge of the biscuit for fragments behind furniture.
+function treatAtlas(){
+ const a=document.createElement('canvas');a.width=1152;a.height=384;
+ const g=a.getContext('2d');
+ g.scale(1.5,1.5);g.lineCap=g.lineJoin='round';
+ function fill(p,c){g.fillStyle=c;g.fill(p)}
+ function line(p,c,w){g.strokeStyle=c;g.lineWidth=w;g.stroke(p)}
+ function circle(x,y,r,c){const p=new Path2D();p.arc(x,y,r,0,TAU);fill(p,c)}
+ function gradient(y,Y,...stops){
+    const d=g.createLinearGradient(0,y,0,Y);
+    stops.forEach((c,i)=>d.addColorStop(i/(stops.length-1),c));return d;
+ }
+ function gleam(x,y,s){
+    g.save();g.translate(x,y);g.scale(s,s);
+    const k=new Path2D('M0 -14 Q2 -1 12 0 Q1 2 0 14 Q-1 2 -12 0 Q-2 -1 0 -14');
+    line(k,'#ffb134',3);fill(k,'#ffffdf');g.restore();
+ }
+ const fish=new Path2D('M69 104 C112 56 175 56 216 115 Q226 128 216 141 C175 196 112 196 69 152 L36 173 Q23 179 27 159 L35 128 L27 97 Q23 77 36 83 Z');
+ g.save();
+ const halo=g.createRadialGradient(121,130,36,121,130,121);
+ halo.addColorStop(0,'#ffb219c7');halo.addColorStop(.57,'#ffd5506e');halo.addColorStop(1,'#ffbc2a00');
+ circle(121,130,121,halo);
+ g.translate(124,128);g.rotate(-.13);g.translate(-124,-128);
+ g.shadowColor='#ffb200';g.shadowBlur=18;
+ line(fish,'#fff8b0',15);g.shadowBlur=0;
+ g.save();g.translate(0,6);line(fish,'#86400f',7);fill(fish,'#bc5b13');g.restore();
+ line(fish,'#e77615',6);fill(fish,gradient(75,184,'#ffe990','#ffc046','#ea8621'));
+ line(fish,'#fff4ad',2);
+ g.save();g.translate(124,128);g.scale(.87,.82);g.translate(-124,-128);
+ line(fish,'#d57b1c',3.5);g.translate(0,3);line(fish,'#ffea87',2);g.restore();
+ const stamp=new Path2D('M157 92 Q138 128 157 163 M79 111 L79 144 M103 110 Q91 120 103 127 M103 132 Q91 142 103 149 M126 121 Q112 130 126 140');
+ g.save();g.translate(0,2.6);line(stamp,'#ffe38c',6);g.restore();line(stamp,'#c76f20',5);
+ for(let i=1;i<104;i++){
+    const x=(i*97)%223,y=72+((i*i*23)%113);
+    if(g.isPointInPath(fish,x*1.5,y*1.5))circle(x,y,.7+(i%4)*.25,i%2?'#bc600966':'#fff4ae9d');
+ }
+ circle(178,120,9,'#ffe9a0');circle(178,118,8.5,'#7c410e');circle(180,115,2.5,'#fff6b4');
+ line(new Path2D('M182 136 Q190 144 197 134'),'#a55514',4);
+ g.restore();gleam(74,65,1.32);gleam(211,64,.77);gleam(176,196,.85);
+ g.translate(256,0);
+ g.save();g.translate(124,128);g.rotate(-.13);g.translate(-124,-128);
+ line(fish,'#603316cf',19);line(fish,'#ff932c',13);line(fish,'#fff3a4',7);
+ circle(178,118,7,'#ffa627');circle(178,118,4,'#fff9cc');g.restore();
+ g.translate(256,0);
+ circle(128,128,101,'#3a260872');circle(128,126,96,'#fff6dc');
+ circle(128,126,90,gradient(36,216,'#ffdc83','#f1a648'));
+ circle(128,126,79,'#fff1b9');
+ line(new Path2D('M96 119 V100 A32 32 0 0 1 160 100 V119'),'#584127',14);
+ const lock=new Path2D('M90 108 H166 Q182 108 182 125 V163 Q182 180 166 180 H90 Q74 180 74 163 V125 Q74 108 90 108');
+ fill(lock,'#694124');circle(128,138,11,'#ffe08e');line(new Path2D('M128 140 V157'),'#ffe08e',9);
+ gleam(187,67,.94);
+ return a;
+}
+let badges;
+function prepareTreats(){
+ const sh=badges=pipeline(`#version 300 es
+ ${common}
+ uniform vec3 point;
+ uniform float width;
+ uniform int tile;
+ out vec2 uv;
+ void main(){
+    vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);
+    uv=vec2((q.x+float(min(2,tile)))/3.,1.-q.y);
+    vec3 d=point-eye;
+    if(tile>1)d+=width*((q.x-.5)*(tile==2?vec3(0,1,0):vec3(1,0,0))+vec3(0,0,q.y-.5));
+    float z=dot(d,sight),w=ortho>0.?1.:z;
+    vec2 p=vec2(dot(d,side),dot(d,up))+(tile>1?vec2(0.):(q-.5)*width);
+    gl_Position=vec4(p/halfSize,ortho>0.?z*.04-1.:z*1.0012-.048,w);
+ }`,`#version 300 es
+ precision highp float;
+ in vec2 uv;
+ uniform sampler2D art;
+ out vec4 result;
+ void main(){result=texture(art,uv);}`);
+ gl.uniform1i(sh.u('art'),12);
+ const tex=gl.createTexture();bindTex(12,tex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,treatAtlas());
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.generateMipmap(gl.TEXTURE_2D);
+}
+function drawTreats(c){
+ const sh=badges,f=hunt.food;
+ gl.bindVertexArray(null);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.depthMask(false);
+ setView(sh,c);
+ function paint(x,y,z,width,tile){
+    gl.uniform3f(sh.u('point'),x,y,z);gl.uniform1f(sh.u('width'),width);
+    gl.uniform1i(sh.u('tile'),tile);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ }
+ if(!c.ortho)for(const g of doors){
+    if(g.open||!g.rooms.length||g.amount<.96)continue;
+    const side=c.eye[g.axis]>(g.axis?g.y:g.x)?.045:-.045;
+    const x=g.x+(g.axis?0:side),y=g.y+(g.axis?side:0);
+    if(dot([x,y,.75],c.cut)>=c.cut[3])paint(x,y,.75,.255,2+g.axis);
+ }
+ if(kitten.bite){gl.depthMask(true);gl.disable(gl.BLEND);return}
+ const short=f.gap&&f.gap[4]<.26||f.z>2.43;
+ const z=f.z+(short?.043:.076);
+ const vec=[f.x-c.eye[0],f.y-c.eye[1],z-c.eye[2]],d=dot(vec,c.sight);
+ const unit=c.halfSize[0]*2*(c.ortho?1:d)/surface.clientWidth;
+ // Only the marker stays legible at a distance. The finger target is larger than the biscuit.
+ const size=clip(biscuitWidth/.77,unit*31,unit*75);
+ hunt.hit=d>.024&&!c.ortho?[surface.clientWidth*.5+dot(vec,c.side)/unit,surface.clientHeight*.5-dot(vec,c.up)/unit,Math.max(65,size/unit)]:null;
+ if(d>.024){
+    gl.depthFunc(gl.GREATER);paint(f.x,f.y,z,size,1);
+    gl.depthFunc(gl.LEQUAL);paint(f.x,f.y,z,size,0);
+ }
+ gl.depthMask(true);gl.disable(gl.BLEND);
+}
+
 const prefersQuiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const player={cat:false,nap:0,unfold:0,x:0,y:0,z:1.61,yaw:0,pitch:0},orbit={yaw:.594,pitch:-.746,zoom:1,focus:null};
 const keys=new Set(),joystick=[0,0],pointers=new Map();
@@ -2966,7 +3413,7 @@ function note(s,ms=2250){
 function intro(){
  const h=el('hint');clearTimeout(hintTimer);
  const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):player.cat?['抬头跳高处','向前钻桌底','点家具跳上去']:(mobileUI()?['摇杆移动','拖动环顾','靠近家具点跳跃']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
- if(chasing())items.splice(0,3,'拖动看小猫',mobileUI()?'摇杆跑动':'WASD 移动','看它朝哪儿跳');
+ if(chasing())items.splice(0,3,mobileUI()?'摇杆跑动':'WASD 移动','靠近吃饼干','答题开门');
  if(paws.napAt)items.splice(0,3,'拖动环顾','切换视角',viewing||overhead?'返回室内起床':'起床后继续走动');
  h.innerHTML=items.map(x=>'<span>'+x+'</span>').join('<em></em>');
  h.classList.remove('fade');
@@ -2979,10 +3426,11 @@ function activity(){
 }
 function showPlace(i){
  if(paws.napAt)return;
- if(viewing){viewAt(i);return}
- leaveOverview();setPose(i);
+ if(viewing){viewAt(i,false,player.cat?returnPose:null);return}
+ leaveOverview();enterArea(i,()=>setPose(i));
 }
 function setPose(i,photo=false){
+ finishBite();
  if(player.cat&&!paws.napAt)restPaws(true);
  cancelTour();
  const [name,,,x,y,f,g,t]=spots[i];
@@ -2998,11 +3446,12 @@ function cancelGuide(){
  guideTarget=null;player.guide=null;
 }
 function cancelTour(){
+ for(const g of doors)g.after=null;
  auto=null;cancelGuide();el('autopilot').hidden=true;
 }
 function goTo(x,y,room=-1){
  if(paws.napAt)return;
- cancelTour();
+ finishBite();cancelTour();
  const path=player.air?[[x,y]]:(player.cat?catWalk:walkRoute)(player,[x,y]);
  if(!path){note('这里无法落脚，请点开阔的地面');return}
  if(path.launch)jumpStart(path.launch);
@@ -3024,9 +3473,10 @@ function direction(){
  return [side,ahead];
 }
 function catControls(){
+ finishBite();
  const active=player.cat&&!viewing&&!overhead;
  document.body.classList.toggle('cat',!!active);
- el('chase').hidden=!active;
+ el('chase').hidden=el('tracker').hidden=!active;
  document.body.classList.toggle('chase',chasing());
  el('chaseText').textContent=kitten.on?'第一人称':'第三人称';
  kitten.cam=null;
@@ -3043,8 +3493,11 @@ function toggleCat(){
  if(p.air){note('落地后就能切换视角',950);return}
  cancelTour();clearInput();quiet();viewZoom=1;bob=walked=0;el('notice').hidden=true;
  const room=roomAt(p.x,p.y);
+ if(p.cat)hunt.saved={...p};
  p.cat=!p.cat;
- if(p.cat){
+ if(p.cat&&hunt.saved){
+    Object.assign(p,hunt.saved);hunt.saved=null;
+ }else if(p.cat){
     p.heading=p.yaw;
     if(p.on)p.on=PLAN.cat.tops.find(b=>inside(p.x,p.y,b)&&Math.abs(b[4]-p.feet)<.1&&catPerch(p.x,p.y,b[4]))||null;
     if(p.on)p.feet=p.on[4];
@@ -3065,7 +3518,8 @@ el('cat').onclick=toggleCat;
 function changePerspective(){
  if(!ready||!player.cat||viewing||overhead)return;
  kitten.on=!kitten.on;viewZoom=1;el('notice').hidden=true;
- if(player.on&&!paws.napAt)lookToPerch(player);
+ if(player.on&&!paws.napAt&&!kitten.on)lookToPerch(player);
+ else guideTarget=null;
  catControls();updateHUD();intro();change();
 }
 el('chase').onclick=changePerspective;
@@ -3074,6 +3528,7 @@ function canNap(){
 }
 el('sleep').onclick=()=>{
  if(!canNap()||paws.wakeAt)return;
+ finishBite();
  clearInput();unlock();quiet();cancelTour();el('notice').hidden=true;
  if(paws.napAt){
     clearTimeout(paws.timer);paws.timer=0;
@@ -3082,7 +3537,7 @@ el('sleep').onclick=()=>{
  }else{
     restPaws(true);
     if(chasing())kitten.goal=kitten.heading;
-    paws.napYaw=player.yaw+(chasing()?kitten.offset:0)+PI-.82;
+    paws.napYaw=player.yaw+PI-.82;
     if(prefersQuiet)player.nap=1;
     paws.napAt=performance.now();
  }
@@ -3093,10 +3548,12 @@ function jumpVector(){
  return [side*c+ahead*s,ahead*c-side*s];
 }
 function jumpStart(j){
+ finishBite();
  if(player.cat){j.origin=player.on;player.air=j;player.on=null;player.guide=null}
  else launch(player,j);
 }
 function lookToPerch(p){
+ if(chasing()){guideTarget=null;return}
  const j=p.guide;
  let yaw=p.yaw,pitch=p.on?(p.feet>1.35?-.435:-.34):.05;
  if(!chasing()&&!prefersQuiet){
@@ -3116,6 +3573,8 @@ function hop(hit=null){
  if(!ready||!walkOK||viewing||overhead||p.air||paws.napAt)return;
  const [vx,vy]=jumpVector();
  if(p.cat){
+    const ahead=gateAhead(p,vx||vy?vx*.26:Math.sin(p.yaw)*.26,vx||vy?vy*.26:Math.cos(p.yaw)*.26);
+    if(ahead&&!hit){stopAtDoor(ahead);return}
     let j=catJump(p,vx,vy,hit);
     if(!j&&hit){note(hit[2]>p.feet+1.1?'太高啦，先找个矮一点的落脚处':'离近一点，或换个方向试试',1500);return}
     if(!j&&p.on&&p.pitch>.39){note('换个角度找落脚处，低头可以跳下',1650);return}
@@ -3146,15 +3605,23 @@ function advance(dt){
     }
     return false;
  }
+ if(kitten.bite){
+    // Hold the landing while the paws pivot. Camera input stays independent.
+    p.yaw+=spin*dt*1.55/viewZoom;p.pitch=clip(p.pitch+tilt*dt*1.04/viewZoom,-1.36,1.29);
+    pawStride(0,dt);stepKitten(p,dt,0,0);return true;
+ }
  if(side||ahead||spin||tilt||p.air&&(!auto||auto.waiting)){
     if(side||ahead||spin||tilt)cancelTour();
     if(p.cat&&p.air&&(spin||tilt))p.air.turned=true;
     if(side||ahead)viewZoom=1;
-    p.yaw+=spin*dt*1.92/viewZoom;p.pitch=clip(p.pitch+tilt*dt*1.29/viewZoom,-1.36,1.29);turn=!!(spin||tilt);
+    p.yaw+=spin*dt*1.55/viewZoom;p.pitch=clip(p.pitch+tilt*dt*1.04/viewZoom,-1.36,1.29);turn=!!(spin||tilt);
     const dist=speed*dt/Math.max(1,Math.hypot(side,ahead));
     const c=Math.cos(p.yaw),s=Math.sin(p.yaw);
     let x=p.x,y=p.y;
-    move(p,(side*c+ahead*s)*dist,(ahead*c-side*s)*dist,dt);
+    const dx=(side*c+ahead*s)*dist,dy=(ahead*c-side*s)*dist;
+    const gate=gateAhead(p,dx,dy);
+    if(gate){stopAtDoor(gate);return true}
+    move(p,dx,dy,dt);
     distance=Math.hypot(p.x-x,p.y-y);
     if(!p.air&&auto?.waiting){
        if(auto.path.launch)auto.waiting=false;
@@ -3164,9 +3631,11 @@ function advance(dt){
     let [x,y]=auto.path[0],dx=x-p.x,dy=y-p.y,l=Math.hypot(dx,dy),rate=Math.min(l,dt*(!p.cat&&low?1.04:1.47));
     if(l>.0001){
        let a=p.x,b=p.y;
+       const gate=gateAhead(p,dx/l*rate,dy/l*rate);
+       if(gate){stopAtDoor(gate);return true}
        move(p,dx/l*rate,dy/l*rate,dt);
        distance=Math.hypot(p.x-a,p.y-b);
-       if(auto.aiming){
+       if(auto.aiming&&!chasing()){
           const ease=1-Math.exp(-6.3*dt);
           p.yaw=mixAngle(p.yaw,Math.atan2(dx,dy),ease);
           if(auto.room>=0)p.pitch+=((p.cat?.035:-.135)-p.pitch)*ease;
@@ -3177,13 +3646,14 @@ function advance(dt){
        p.x=x;p.y=y;auto.path.shift();
        if(!auto.path.length){
           const {room,aiming}=auto;cancelTour();
-          if(room>=0&&aiming){const q=spots[room];guideTarget=[Math.atan2(q[5],q[6]),p.cat?.055:q[7]]}
+          if(room>=0&&aiming&&!chasing()){const q=spots[room];guideTarget=[Math.atan2(q[5],q[6]),p.cat?.055:q[7]]}
        }
     }else if(auto.time>.65){cancelTour();note('已停在可通行的位置')}
  }else if(guideTarget){
     const ease=1-Math.exp(-6.4*dt),[yaw,pitch]=guideTarget;
     if(guideTarget.turn){
-       const start=guideTarget.turn,t=clip(start[2]+=dt/.76,0,1),k=t*t*(3-2*t);
+       const start=guideTarget.turn,angle=Math.abs(Math.atan2(Math.sin(yaw-start[0]),Math.cos(yaw-start[0])));
+       const t=clip(start[2]+=dt/Math.max(.8,angle*.83,Math.abs(pitch-start[1])*1.1),0,1),k=t*t*(3-2*t);
        p.yaw=mixAngle(start[0],yaw,k);p.pitch=start[1]+(pitch-start[1])*k;
     }else{p.yaw=mixAngle(p.yaw,yaw,ease);p.pitch+=(pitch-p.pitch)*ease}
     turn=true;
@@ -3231,7 +3701,10 @@ function camera(){
     c.eye=c.sight.map((d,i)=>cx*c.side[i]+cy*c.up[i]-28*d);
     return c;
  }
- if(chasing())return kitten.cam||(kitten.cam=kittenView(player,aspect,0));
+ if(chasing()){
+    const c=kitten.cam||(kitten.cam=kittenView(player,aspect,0));
+    return kitten.lens?{...c,eye:kitten.lens,anchor:c.eye,cut:kitten.clip}:c;
+ }
  const h=Math.min(1.21,Math.max(.573,.651/aspect)),w=Math.min(1.32,h*aspect)/viewZoom;
  const rest=player.nap;
  return basis([player.x,player.y,player.z+bob-rest*Math.max(0,player.z-player.feet-.133)],player.yaw,player.pitch+.14*paws.yawn-.19*paws.stretch,[w,w/aspect]);
@@ -3366,9 +3839,11 @@ function moveFans(t){
 }
 function frame(t){
  requested=0;
- if(!ready||document.hidden||mapDlg.open||helpDlg.open)return;
+ if(!ready||document.hidden||mapDlg.open||helpDlg.open||quiz.open)return;
  const ms=last?t-last:16.67;last=t;
- const changed=advance(clip(ms*.001,.001,.092));
+ const dt=clip(ms*.001,.001,.092);
+ const changed=advance(dt);
+ const opening=updateHunt(t,dt);
  const grooming=player.cat&&!viewing&&!overhead&&animatePaws(t,changed||moving||auto);
  const live=changed||moving,spinning=moveFans(t),watching=updateFilm(t,dirty||changed);
  if((live||spinning)&&ms>54&&ms<1200)slowCount++;else if(ms<31)slowCount=Math.max(0,slowCount-1);
@@ -3389,7 +3864,7 @@ function frame(t){
     if(changed||dirty||!grooming)updateHUD();
     dirty=false;needFull=live;
  }
- if(grooming||changed||spinning||watching||keys.size||auto||guideTarget||needFull||joystick[0]||joystick[1])requested=requestAnimationFrame(frame);
+ if(opening||grooming||changed||spinning||watching||keys.size||auto||guideTarget||needFull||joystick[0]||joystick[1])requested=requestAnimationFrame(frame);
  else last=0;
 }
 function setOverview(on){
@@ -3441,13 +3916,22 @@ function zoomView(r,x=innerWidth/2,y=innerHeight/2,dx=0,dy=0){
 }
 el('lens').onclick=()=>{if(overhead){orbit.zoom=1;orbit.focus=null}else viewZoom=1;change();surface.focus({preventScroll:true})};
 function leaveOverview(){if(overhead)setOverview(false)}
+function turnView(yaw,pitch){
+ // Keep a short input buffer. A quick flick must not leave a whole turn queued after release.
+ if(chasing()&&kitten.cam){
+    const limit=(d,gap,r)=>clip(d,Math.min(0,-r-gap),Math.max(0,r-gap));
+    yaw=limit(yaw,player.yaw-kitten.yaw,.125);
+    pitch=limit(pitch,player.pitch-kitten.pitch,.162);
+ }
+ player.yaw+=yaw;player.pitch=clip(player.pitch+pitch,-1.36,1.29);
+}
 function lookAround(dx,dy,touchDrag){
  if(overhead){
     orbit.yaw-=dx*.0065;orbit.pitch=clip(orbit.pitch-dy*.0042,-1.545,-.32);
  }else{
     cancelGuide();if(player.cat&&player.air)player.air.turned=true;if(auto)auto.aiming=false;
-    const speed=(touchDrag?2.04/Math.min(565,innerWidth):.0043)/viewZoom;
-    player.yaw-=dx*speed;player.pitch=clip(player.pitch+dy*speed*.91,-1.36,1.29);
+    const speed=(touchDrag?1.55/Math.min(610,innerWidth):.00355)/viewZoom;
+    turnView(-dx*speed,dy*speed*.79);
  }
  activity();
 }
@@ -3465,10 +3949,26 @@ function clickFloor(x,y){
     if(overhead)leaveOverview();
     return;
  }
+ if(xy?.gate){
+    if(!xy.gate.rooms.length)note('家门外没有饼干，去屋里找找吧');
+    else if(!xy.gate.open)askDoor(xy.gate);
+    else note('这扇门已经开啦',1100);
+    return;
+ }
+ if(player.cat&&!overhead&&hunt.hit){
+    const [u,v,r]=hunt.hit,f=hunt.food;
+    if(Math.hypot((x-u)/.43,(y-v)/.34)<=r){
+       if(!f.top)goTo(f.x,f.y);
+       else if(player.on===f.top)note('沿着这里走到饼干旁边吧');
+       else hop([f.x,f.y,f.top[4]]);
+       return;
+    }
+ }
  if(xy?.face){hop(xy.face);return}
  if(!xy||floorIndex(...xy)<0){note(overhead?'点房间内的地面进入':'请点地面行走，或打开户型图');return}
  if(overhead){
     const r=roomAt(...xy);
+    if(player.cat){leaveOverview();enterArea(r,()=>catGround(...xy)?goTo(...xy):setPose(r));return}
     if(!allowed(...xy)){showPlace(r);return}
     const yaw=orbit.yaw;
     leaveOverview();player.x=xy[0];player.y=xy[1];stand(player);player.z=player.cat?catEye(player):player.feet+(low?1.11:1.61);player.yaw=yaw;player.pitch=player.cat?.05:-.17;kitten.cam=null;change();
@@ -3497,6 +3997,7 @@ function drawPlan(full){
    ctx.beginPath();ctx.moveTo(...mapXY(player.x,player.y));for(let a of auto.path)ctx.lineTo(...mapXY(...a));
    ctx.strokeStyle='#ffda96';ctx.lineWidth=full?.004:.009;ctx.setLineDash([.017,.015]);ctx.stroke();ctx.setLineDash([]);
  }
+ drawHuntMap(ctx,full);
  const [x,y]=mapXY(player.x,player.y);
  ctx.save();ctx.translate(x,y);ctx.rotate(player.yaw);
  const grad=ctx.createRadialGradient(0,0,.008,0,0,.142);grad.addColorStop(0,'#ffcc6ecc');grad.addColorStop(1,'#fbc67800');
@@ -3527,6 +4028,8 @@ function updateHUD(){
     el('stick').setAttribute('aria-disabled',String(asleep));
  }
  if(player.cat&&!overhead&&!viewing){
+    const f=hunt.food;
+    if(f)el('bearing').style.transform='rotate('+(Math.atan2(f.x-player.x,f.y-player.y)-player.yaw)+'rad)';
     const jump=asleep||player.air||auto?null:catJump(player,...jumpVector());
     const target=jump?(jump.top?.[5]||'地面'):'';
     if(el('perch').textContent!==target)el('perch').textContent=target;
@@ -3539,13 +4042,17 @@ function clearInput(){
 }
 function unlock(){if(document.pointerLockElement)document.exitPointerLock()}
 function mapOpen(){
+ finishBite();
  unlock();clearInput();quiet();drawPlan(true);
  const r=roomAt(player.x,player.y);
  for(const [i,b]of Array.from(el('pins').children).entries()){
     b.disabled=!!paws.napAt;
+    b.classList.toggle('locked',player.cat&&!!gateFor(i));
+    b.classList.toggle('prize',player.cat&&hunt.food?.r===i);
     b.classList.toggle('active',r===i);if(i===r)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');
  }
  for(const id of ['toDoor','walk','jump'])el(id).disabled=!!paws.napAt;
+ el('mapGoal').hidden=!player.cat;
  mapDlg.showModal();
 }
 spots.forEach(([name,x,y],i)=>{
@@ -3571,6 +4078,7 @@ function helpOpen(){
  if(!viewing&&!overhead){
     rows.splice(1,0,['跳上家具',mobileUI()?'靠近并朝向家具，点跳跃':'靠近并朝向家具，按空格']);
     rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['切换猫咪视角',mobileUI()?'点第三人称或第一人称':'Q'],['猫咪跳高或跳下','借家具逐级跳高，低头跳下'],['钻进桌底、床底','靠近时自动伏低'],['小猫打盹','跳上椅子后点「睡觉」，点「起床」伸懒腰'],['睡着时','可以转动镜头、切换视角，起床后才能移动和跳跃']);
+    if(player.cat)rows.unshift(['鱼饼干','跟着箭头找，走到或跳到旁边就能吃'],['金色轮廓','饼干藏在了物体后面'],['开门','碰门或点门，选一道题答对就能开'],['离开房间','30 秒后门会自动关上'],['自由参观','点猫脸切换成人，再点回到小猫身边']);
     rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
  }
  if(!overhead)rows.push(['电视和电脑',mobileUI()?'轻点屏幕开关':'点击屏幕或对准后按 V']);
@@ -3581,7 +4089,7 @@ function helpOpen(){
  el('reset').disabled=!!paws.napAt;
  helpDlg.showModal();
 }
-for(const d of [helpDlg,mapDlg]){
+for(const d of [helpDlg,mapDlg,quiz]){
  if(!d.showModal){
     d.classList.add('legacy');
     d.showModal=()=>{d.open=true;d.setAttribute('open','')};
@@ -3618,7 +4126,7 @@ document.addEventListener('pointerlockerror',()=>note('无法锁定鼠标，可�
 document.addEventListener('mousemove',e=>{
  if(document.pointerLockElement!==surface)return;
  if(player.cat&&player.air)player.air.turned=true;
- player.yaw+=e.movementX*.0024/viewZoom;player.pitch=clip(player.pitch-e.movementY*.0023/viewZoom,-1.36,1.29);cancelGuide();
+ turnView(e.movementX*.0018/viewZoom,-e.movementY*.00154/viewZoom);cancelGuide();
  if(auto)auto.aiming=false;activity();
 });
 async function fullscreen(){
@@ -3642,6 +4150,7 @@ const moveKeys=['KeyW','KeyS','KeyD','KeyA','ArrowLeft','ArrowRight','ArrowUp','
 document.addEventListener('keydown',e=>{
  if(!ready||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
  const k=e.code;
+ if(quiz.open)return;
  if(mapDlg.open||helpDlg.open){
     if(k==='KeyM'&&mapDlg.open){e.preventDefault();mapDlg.close()}
     if(k==='Slash'&&helpDlg.open){e.preventDefault();helpDlg.close()}
@@ -3754,7 +4263,7 @@ surface.addEventListener('webglcontextlost',e=>{
  e.preventDefault();
  if(!walkOK)return;
  if(overhead)leaveOverview();
- walkOK=false;restPaws(false);clearInput();cancelTour();viewAt(roomAt(player.x,player.y),true);
+ walkOK=false;player.cat=false;restPaws(false);clearInput();cancelTour();viewAt(roomAt(player.x,player.y),true);
  if(ready){document.body.dataset.ready='panorama';note('图形资源被系统回收，已切换到全景。',4600)}
  else el('message').textContent='素材已就绪，当前设备使用全景模式。';
 });
@@ -3785,7 +4294,8 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     return result;
  }
  // Use the exact repository revision that contains this release's ciphertext.
- const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/2bbaa0ab811d7410ea97542f6b854bd034a53acc/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='2bbaa0ab811d7410ea97542f6b854bd034a53acc';
+ const mirror='https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/23808481ea5ff9c35b0fdd26ac6e618c7a59313e/visit/',contents='https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/',revision='23808481ea5ff9c35b0fdd26ac6e618c7a59313e';
+ const entry=["cddf39bf6263613bcfad4dd7",463110,19817941];
  let preferMirror=false,rawFailed=false,nextProbe=0,probes=0,busy=false,quota=10;
  const cooldown='visit-contents-until';
  try{if(Number(localStorage.getItem(cooldown))>Date.now())quota=0}catch{}
@@ -3801,9 +4311,14 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        const offset=prefix?prefix.length:0;
        const headers=offset?{Range:'bytes='+offset+'-'}:{};
        const api=route==='api';
-       const url=api?contents+path+'?ref='+revision:route==='raw'?mirror+path:path;
+       const tagged=path+'?v='+path.slice(7,19);
+       const site=revision&&path==='assets/'+entry[0]+'.bin'?tagged:path;
+       const url=api?contents+path+'?ref='+revision:route==='raw'?mirror+path:site;
        if(api)headers.Accept='application/vnd.github.raw+json';
-       const r=await fetch(url,{signal:control.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers});
+       const options={signal:control.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers};
+       let r=await fetch(url,options);
+       // A CDN can keep an early Pages 404 after the encrypted file has been deployed.
+       if(route==='site'&&r.status===404)r=await fetch(site===path?tagged:path,options);
        if(api&&(Number(r.headers.get('X-RateLimit-Remaining'))<=15||r.headers.has('Retry-After')||[403,429].includes(r.status))){
           quota=0;
           const reset=(Number(r.headers.get('X-RateLimit-Reset'))||0)*1000;
@@ -4004,7 +4519,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
     if(!secret)return ask('需要邀请才能进入。请粘贴朋友发来的完整链接，包含 # 后的内容。');
     active=secret;form.hidden=true;initial.hidden=false;$('sizeHint').hidden=false;
     document.body.removeAttribute('data-ready');
-    const entry=["30d3692d9d96558d33bf758d",394376,19749207],total=entry[2],loaded=new Map(),parts=new Map();
+    const total=entry[2],loaded=new Map(),parts=new Map();
     // A killed WebView can reopen this URL with no pagehide event. The marker contains no invitation.
     const forced=new URLSearchParams(location.search).get('mode')==='panorama';
     const marker='visit-start-'+entry[0];
@@ -4070,7 +4585,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("75GEYNHRR81jj9rrPCaXAt4GPcRSyE9PWaGZNiJ3mvGJh6eWhXUTODuQaRlSlP7oCZhUIGAmi2PkzIqcS9uj+650gRzbEqFcNNUpR/Qbn3TMcUO4Yl3XqFsob1VmSn37WlgWEXzxOhX+ar+aI+kCkVoH9AxuGLeyv+SyYvUmhr3PFlrduEA/dxi/p0HYM8VNA6TgDhuJq5k99KwF04YPpNtjwaY/eDqkznKYvRQHU70JjHAVgHgTzwTspr7WDoXDT8aGDt/N33f8fqpLw/ivPr5YDed7s3aeTx5Dl8wXWsf69xesjIRFqAxY25pTcDmRuvd+xVfg6ycd0ouNj6kghna3SggEasi2m64Qxz+u+h/xzYooVLRk54ZH25JRwzel27esPdBkK1TOpvbKuA3ecU285VFDKP9N0/UikHvQcCbO4n/xmYdwzyAqdbMLSviLx1kP1i5G/i42vVc9Qdj6aes98pyUHABAIePO/3eBthVB+25gM2e1cCd77LYi4bYAmrVU7AK7nPEVf4V3yBOdv73tbw0ve8DvFKoMvcHq79/aidt+gZxu/jybXyLgBPIfc2BO5WUViRb9jZR/KcY9JJNilNlmKxuPnbFxvDe9I0NwHKOYA0ne0YBd9ps55g=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("lCJOddN/40LnHraa4YkyHHMsbNTC8KGGkIclDzgc8lUwlWpme06ugIEtLy6GG5g5sUY+E/cgQWGdE1YUReYHusV3B4MH3WlBRpJzV3HBS/Kj/1S+cb2Ey/JeZawoUQqJ9gm7d9tiBuPoBeKhrh/XS9Rs7di9t82r7sKeCJ8xa+JFCCQwO2KDJkDmgcRn3Y6CE/i5AbmiEDaAaB5MWTSuBsIfN8W1FBMZAPgWHWsmMy55CJOaG+FiTXP3lltygccLa04XkHt0Hw5D73+BcgXorD+ZZprYG1Q0DQV1Cl6Efhe/ikjSeZYfpaHKM1kREbFrrzS3PeovXlA9n3wMtJCqqknqiEKipoki4JIQA59XuQ8Mntzl/dHOwN0AwnHExWNrp5Xq7YSDxxDktYWPayJ3O4PzJAdK3UkOwkdzZvBXMqkf/6DDLO8QaX/ND6iRry99mX9+cfFWmAGWS5hpvzgC8nW3G/zKhCT/4C3+gHGEN3IJCuclJCFuHgAohn62Qk6gtNAOk6HRHyJT3cy5eSL667cXlYS6w9BcGN1+/jHImq6feu9V18pDgaIAJyQ4tvJrX7lUoZ2PJOYfq5Vi9pzlunDRxTBFEgs956eNHS7P3+pkrvI2Dt3AuHxRhSKH3w=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
