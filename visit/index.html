@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-lnpnF68H/oz88jhMt1Tgp4ERJG9vEUd6OxZLblRk+8M='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/23808481ea5ff9c35b0fdd26ac6e618c7a59313e/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-Ok3NMmrRCPTEV+Cvi1yPQZwwXZU/KmwxlFwppL9x73Y='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/23808481ea5ff9c35b0fdd26ac6e618c7a59313e/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -171,7 +171,7 @@ body.online #message{font-size:15px}
 }
 @media(min-width:480px) and (max-height:455px){
  #mapDialog[open]{display:grid;grid-template-columns:auto 152px;grid-template-rows:auto 1fr;gap:10px 23px;align-items:start;padding:14px 20px}
- #board{grid-row:1/3;grid-column:1;width:min(52vw,calc(100vh - 50px));margin:0;min-width:0}
+ #board{grid-row:1/3;grid-column:1;width:min(52vw,calc(100vh - 50px),calc(100vw - 255px));margin:0;min-width:0}
  #mapDialog .dialogTop,#mapBottom{grid-column:2;width:100%}
  #mapDialog h2{font-size:18px}
  #mapBottom{align-self:center;flex-direction:column;gap:15px}
@@ -254,20 +254,39 @@ body.chase #hint.fade{visibility:hidden}
 #quiz h2 svg{width:27px;height:27px;color:#a96528}
 #quiz .close{background:#efe9dc;color:#525747;width:37px;height:37px}
 #quiz button:focus-visible{outline-color:#b05926;outline-offset:2px}
-#levels{display:flex;gap:4px;background:#eee8d9;border-radius:16px;padding:4px;margin:18px 0 12px}
-#levels button{flex:1;font-size:14px;border-radius:12px;min-height:40px;color:#4a554d;font-weight:550;letter-spacing:.015em}
-#levels button[aria-pressed=true]{background:#245747;color:#fffbed;box-shadow:0 2px 5px #1d433525}
-#question{min-height:144px;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;line-height:1.6;font-size:15px;gap:6px}
-#question strong{font-size:clamp(18px,4.8vw,21px);line-height:1.65;text-wrap:balance}
-#quiz .picture svg{width:96px;height:96px}
+#levels{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:19px 0 10px}
+#levels button{flex-direction:column;gap:1px;padding:10px 2px 13px;border-radius:24px;border:2px solid var(--edge);box-shadow:0 5px 0 var(--edge),inset 0 3px 0 #ffffff70;transition:transform .12s}
+#easy{background:linear-gradient(#c7ebff,#7dc7ff);--edge:#4f9ddc;color:#103f68}
+#hard{background:linear-gradient(#ffdfec,#ffabcb);--edge:#e37fa5;color:#812447}
+#levels svg{width:100%;height:auto;max-width:155px;stroke:none;pointer-events:none}
+#levels strong{font-size:clamp(18px,5.2vw,22px);letter-spacing:.035em}
+#question{display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;font-size:clamp(16px,4.5vw,18px);font-weight:600;gap:9px;margin-top:16px;outline:none}
 #question svg,#answers svg{display:block;stroke:none}
-#answers{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:13px 0 17px}
-#answers button{border:1px solid #e4dac5;background:#fffefa;border-radius:20px;min-height:92px;box-shadow:0 4px 0 #e8deca;font-size:25px;font-weight:650;color:#2b5145;transition:transform .12s}
-#answers button:active{transform:translateY(3px)}
-#answers svg{width:72%;height:auto;max-height:76px}
+#question>svg{width:100%;height:auto;max-height:184px}
+#answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 17px}
+#answers button{border:1px solid #e4dac5;background:#fffefa;border-radius:20px;min-height:92px;box-shadow:0 4px 0 #e8deca;transition:transform .12s}
+#levels button:active,#answers button:active{transform:translateY(3px)}
+#answers svg{width:82%;height:auto;max-height:83px}
 #answers .retry{border-color:#eda878;background:#fff0dd;box-shadow:0 4px 0 #edbf92}
 #answers .correct{border-color:#58ab7a;background:#dff4cf;box-shadow:0 4px 0 #98c487}
-#feedback{text-align:center;margin:0;color:#566654;font-size:14px;min-height:22px}
+#feedback{text-align:center;margin:0;color:#536553;font-size:14px;min-height:22px}
+#quizTitle{outline:none}
+#puzzleTools{display:flex;justify-content:center;margin:4px auto -6px}
+#puzzleTools button{color:#3c6157;font-size:14px;height:44px;gap:5px;padding:0 14px}
+#puzzleTools svg{width:16px;stroke-width:2.4}
+#puzzle.seek #answers{gap:0;margin:0 0 10px}
+#puzzle.seek #answers button{border:none;box-shadow:none;background:none;position:relative}
+#puzzle.seek #answers svg{width:100%;max-height:194px;overflow:visible}
+#puzzle.seek .peek{visibility:hidden;transform:translateY(65px)}
+#puzzle.seek .correct .peek,#puzzle.seek .watch .peek{visibility:visible}
+#puzzle.seek .correct .peek{transform:none;transition:transform .32s}
+#puzzle.seek .retry{filter:grayscale(.8);opacity:.55}
+#puzzle.seek .watch .peek{animation:hideCat 3.6s both}
+#answers.watch button{animation:trade 3.6s both;opacity:1;cursor:default}
+#answers.watch .jumper{z-index:1;--lift:-45%}
+@keyframes hideCat{0%,38%{transform:none}52%,100%{transform:translateY(65px)}}
+@keyframes trade{0%,55%{transform:translateX(var(--from))}76%{transform:translate(calc(var(--from) / 2),var(--lift,0%))}98%,100%{transform:none}}
+@media(hover:hover){#levels button:hover,#answers button:hover{filter:brightness(1.04)}}
 @media(max-width:950px){
  #tracker{top:calc(var(--top) + 98px);font-size:12px}
  .cat #cat:not([hidden])~#lens{top:calc(100% + 155px)}
@@ -276,18 +295,26 @@ body.chase #hint.fade{visibility:hidden}
 @media(max-height:540px) and (orientation:landscape){
  #quiz{width:min(525px,95vw);padding:10px 18px;border-radius:21px}
  #quiz .dialogTop{height:36px}#quiz h2{font-size:17px}
- #levels{margin:6px 0 10px}#levels button{min-height:34px}
- #question{float:left;width:42%;min-height:100px;padding-right:8px;gap:0;font-size:13px}
- #question strong{font-size:16px}#quiz .picture svg{width:66px;height:66px}
- #answers{gap:8px;min-height:93px;margin:12px 0}
+ #levels{margin:8px 0 10px}#levels button{padding:4px 0 7px;border-radius:18px}
+ #levels svg{height:min(33vh,125px)}#levels strong{font-size:18px}
+ #puzzle{display:grid;grid-template-columns:48% 1fr;gap:0 12px;align-items:center}
+ #question{grid-row:1/3;margin-top:0;gap:4px;font-size:15px}
+ #question>svg{max-height:min(46vh,170px)}
+ #answers{gap:8px;margin:12px 0}
  #answers button{min-height:70px;border-radius:15px}
- #feedback{clear:both;padding-top:5px}
+ #feedback{font-size:13px}
+ #puzzle.seek{display:block}#puzzle.seek #answers svg{max-height:min(41vh,163px)}
+ #puzzle.seek #answers{margin:0 auto;width:min(74vh,100%)}#puzzle.seek #feedback{line-height:20px}
+ #puzzleTools{margin:0 auto;grid-column:1/-1}
  .cat #hint,body.chase #hint{display:none}
  .cat #notice,.cat #autopilot,body.chase #notice,body.chase #autopilot{top:calc(var(--top) + 56px)}
  #tracker{max-width:35vw}
 }
-@media(max-width:370px){#quiz{padding:14px}#quiz h2{font-size:17px}#levels button{font-size:13px}#answers button{min-height:74px}#tracker{padding-right:9px;max-width:65vw}}
-@media(prefers-reduced-motion:reduce){#answers button{transition:none}}
+@media(max-width:370px){#quiz{padding:14px}#quiz h2{font-size:17px}#levels{gap:10px}#answers button{min-height:74px}#tracker{padding-right:9px;max-width:65vw}}
+@media(prefers-reduced-motion:reduce){
+ #levels button,#answers button,#puzzle.seek .correct .peek{transition:none}
+ #answers.watch button,#puzzle.seek .watch .peek{animation:none;transform:none}
+}
 </style>
 </head>
 <body class="online">
@@ -330,10 +357,79 @@ body.chase #hint.fade{visibility:hidden}
  <div id="board"><canvas id="plan" width="1344" height="1344"></canvas><div id="pins"></div></div>
  <div id="mapBottom"><div class="choice" aria-label="前往方式"><button id="jump" aria-pressed="true">直接到达</button><button id="walk" aria-pressed="false">步行过去</button></div><button id="toDoor"><svg viewBox="0 0 24 24"><path d="M4 21V3h15v18M2 21h20M15 12h-1"/></svg>从入户开始</button></div>
 </dialog>
-<dialog id="quiz" aria-labelledby="quizTitle" aria-describedby="feedback">
- <div class="dialogTop"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="3.5" y="10" width="17" height="12" rx="4" fill="#ffda82"/><path d="M12 15v2.5" stroke-width="3"/></svg><span id="quizTitle"></span></h2><button class="close" aria-label="暂不开门"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
- <div id="levels" role="group" aria-label="选择一道题"><button id="easy" aria-pressed="true">3 岁 · 找相同</button><button id="hard" aria-pressed="false">9 岁 · 动脑筋</button></div>
- <div id="question"></div><div id="answers"></div><p id="feedback" role="status"></p>
+<dialog id="quiz" aria-labelledby="quizTitle">
+ <div class="dialogTop"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="3.5" y="10" width="17" height="12" rx="4" fill="#ffda82"/><path d="M12 15v2.5" stroke-width="3"/></svg><span id="quizTitle" tabindex="-1" autofocus></span></h2><button class="close" aria-label="暂不开门"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <div id="levels" role="group" aria-label="选一个小朋友帮小猫开门">
+  <button id="easy" aria-label="戴小熊帽的男孩，捉迷藏">
+   <svg aria-hidden="true" viewBox="0 0 160 146">
+    <circle fill="#fff" opacity=".65" cx="80" cy="78" r="65"/>
+    <g transform="translate(13.6 22) scale(.83)">
+    <path fill="#368aca" d="M37 129Q41 104 80 104T123 129Q81 151 37 129Z"/>
+    <path fill="#fff" d="M58 108Q52 128 80 120Q107 128 102 108Z"/>
+    <path fill="#ffc889" d="M64 111H96Q80 131 64 111"/>
+    <g stroke="#2467a2" stroke-width="3" fill="#68bafb"><circle cx="37" cy="33" r="17"/><circle cx="123" cy="33" r="17"/></g>
+    <g fill="#ccedff"><circle cx="37" cy="33" r="10"/><circle cx="123" cy="33" r="10"/></g>
+    <path fill="#56aff6" stroke="#2467a2" stroke-width="3" d="M27 80C18 52 36 11 80 11S141 53 133 80Z"/>
+    <path stroke="#a5e0ff" stroke-width="6" d="M42 38Q52 22 73 20"/>
+    <path stroke="#543735" stroke-width="3" fill="#ffdbb1" d="M33 76C16 68 17 98 37 96C48 124 112 124 123 96C143 98 144 68 127 76V47H33Z"/>
+    <path fill="#64403a" d="M32 78Q23 47 39 44H122Q136 48 128 79L118 65L120 78Q107 72 104 56Q98 69 81 70L85 58Q75 72 56 70L62 60Q53 68 43 69L36 81Z"/>
+    <path fill="#92d8ff" stroke="#2467a2" stroke-width="3" d="M27 65Q20 64 24 51Q27 42 80 41T136 51Q140 64 133 65Q80 51 27 65Z"/>
+    <ellipse cx="80" cy="37" rx="12" ry="8" fill="#ffedcb"/>
+    <g fill="#324663"><circle cx="60" cy="30" r="3.2"/><circle cx="100" cy="30" r="3.2"/><path d="M75 33Q80 30 85 33Q85 37 80 38Q75 37 75 33"/></g>
+    <path stroke="#324663" stroke-width="2" d="M75 40Q78 42 80 37Q82 42 85 40"/>
+    <g fill="#ff9f8c"><ellipse cx="48" cy="92" rx="9" ry="5"/><ellipse cx="112" cy="92" rx="9" ry="5"/></g>
+    <ellipse fill="#432e30" cx="58" cy="83" rx="6.2" ry="8.1"/><circle fill="white" cx="56" cy="80" r="2.5"/>
+    <path stroke="#432e30" stroke-width="4" d="M96 85Q102 78 110 84"/>
+    <path fill="#ad4442" stroke="#562f2e" stroke-width="2.4" d="M69 92Q80 95 91 92C88 110 72 110 69 92Z"/>
+    <path fill="#ff938b" d="M73 100Q80 96 87 100Q80 109 73 100"/>
+    <path fill="#ffcf43" stroke="#bc7623" stroke-width="1.7" d="M80 120L84 126L91 127L86 132L87 139L80 136L73 139L74 132L69 127L76 126Z"/>
+    </g>
+    <path fill="#fff" d="M13 41Q14 51 23 52Q14 53 13 63Q12 53 3 52Q12 51 13 41M138 96Q140 110 152 111Q140 113 138 126Q136 113 124 111Q136 110 138 96"/>
+   </svg>
+   <strong>捉迷藏</strong>
+  </button>
+  <button id="hard" aria-label="扎高马尾的女孩，小侦探">
+   <svg aria-hidden="true" viewBox="0 0 160 146">
+    <circle fill="#fff" opacity=".65" cx="80" cy="78" r="65"/>
+    <g stroke="#533239" stroke-width="2.5" fill="#744039">
+     <path d="M61 30C46 -1 19 14 18 42S23 88 6 95Q46 110 52 63L54 36Z"/>
+     <path d="M42 78C32 65 32 28 58 13C88 -7 131 15 126 55Q126 75 113 85L78 100Z"/>
+    </g>
+    <path stroke="#aa6154" stroke-width="3" d="M25 63Q19 28 34 22M60 24Q67 17 80 17"/>
+    <path fill="#ff7295" stroke="#b43b60" stroke-width="2" d="M33 31Q38 18 49 17L53 24Q47 29 43 38Z"/>
+    <path fill="#f2849f" stroke="#ab4868" stroke-width="2" d="M37 124Q38 101 69 97H96Q123 102 127 123Q91 153 37 124Z"/>
+    <path fill="#ffcfab" stroke="#733c38" stroke-width="2" d="M73 87H93V101L83 113L72 101Z"/>
+    <path fill="#fffdf5" d="M71 96L83 109L95 96L103 102L92 118L83 111L74 118L63 102Z"/>
+    <path fill="#bc4567" stroke="#903853" stroke-width="1.6" d="M46 111L53 104Q60 116 59 136L50 132Q50 118 46 111M108 103L116 107Q112 116 112 133L103 137Q102 117 108 103"/>
+    <path fill="#fff" d="M106 120L113 118V123L106 125Z"/><circle fill="#fff5d7" cx="83" cy="124" r="2.5"/>
+    <path fill="#ffdcbb" stroke="#543035" stroke-width="2.6" d="M46 59C34 51 34 76 49 75Q54 87 74 95Q83 99 92 95Q111 86 116 74C131 75 132 51 119 59L114 36L80 24L51 40Z"/>
+    <path fill="#744039" d="M40 56Q44 30 72 23C97 12 124 26 123 57L117 67L115 51Q91 48 79 27Q75 42 47 51L47 68Z"/>
+    <path stroke="#573639" stroke-width="2" d="M47 51Q70 46 79 27Q90 47 115 51"/>
+    <path stroke="#af6551" stroke-width="3" d="M54 40Q65 36 70 29M91 28Q99 37 108 40"/>
+    <path fill="#ffd064" stroke="#b66532" stroke-width="1.5" d="M111 24L114 30L121 31L116 36L117 43L111 39L105 43L106 36L101 31L108 30Z"/>
+    <path stroke="#8a4d3a" stroke-width="2.2" d="M56 55Q62 51 69 53M96 53Q101 51 108 55"/>
+    <g fill="#482c31"><ellipse cx="64" cy="64" rx="5" ry="7"/><ellipse cx="101" cy="64" rx="5" ry="7"/></g>
+    <path stroke="#482c31" stroke-width="2.5" d="M55 58Q57 61 61 60Q65 56 69 61M96 61Q100 56 104 60Q108 61 110 58M75 79Q82 86 90 79"/>
+    <g fill="#fff"><circle cx="62.5" cy="61.5" r="2"/><circle cx="99.5" cy="61.5" r="2"/></g>
+    <g fill="#fa9f94"><ellipse cx="59" cy="74" rx="6.8" ry="3.5"/><ellipse cx="106" cy="74" rx="6.8" ry="3.5"/></g>
+    <path stroke="#c47a69" stroke-width="1.6" d="M82 69L80 72H83"/>
+    <path stroke="#653e46" stroke-width="10" d="M119 103L101 130"/><path stroke="#b47858" stroke-width="4" d="M119 103L101 130"/>
+    <path fill="#ffdbb1" stroke="#79413f" stroke-width="2" d="M95 129Q94 118 99 116C102 110 117 117 114 123Q110 136 105 137Z"/>
+    <circle fill="#c8f4ff" stroke="#6d4040" stroke-width="2.6" cx="126" cy="91" r="18"/><circle stroke="#ffbd3b" stroke-width="4" cx="126" cy="91" r="14.7"/>
+    <path stroke="#fff" stroke-width="3.5" d="M118 91Q119 85 125 83"/>
+    <path fill="#fff" d="M12 37Q13 48 23 49Q13 50 12 61Q11 50 1 49Q11 48 12 37M139 24Q141 36 152 37Q141 39 139 51Q137 39 126 37Q137 36 139 24"/>
+   </svg>
+   <strong>小侦探</strong>
+  </button>
+ </div>
+ <div id="puzzle" hidden>
+  <div id="question" tabindex="-1"></div><div id="answers"></div>
+  <p id="feedback" role="status"></p>
+  <div id="puzzleTools">
+   <button id="swapRole"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5L3 12L10 19M3 12H21"/></svg>换个角色</button>
+   <button id="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8A9 9 0 1 1 4 15M5 3V9H11"/></svg>再看一次</button>
+  </div>
+ </div>
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
  <div class="dialogTop"><h2 id="helpTitle">漫游操作</h2><button class="close" aria-label="关闭操作说明"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
@@ -3041,7 +3137,7 @@ const doors=PLAN.hunt.gates.map(([rooms,from,b],id)=>{
  if(rooms.length){catBoxes.push(box);sightBoxes.push(box)}
  return gate;
 });
-const hunt={food:null,score:0,saved:null,level:3};
+const hunt={food:null,score:0,saved:null};
 const quiz=el('quiz'),chooseOne=a=>a[Math.floor(Math.random()*a.length)];
 const bins=spots.map(()=>new Map());
 for(const [i,u,v,h,r] of PLAN.hunt.food){
@@ -3182,31 +3278,17 @@ function drawHuntMap(ctx,full){
  ctx.fillStyle='#ffac32';ctx.fill();ctx.strokeStyle='#fff5c4';ctx.lineWidth=full?.004:.012;ctx.stroke();
 }
 
-// Simple silhouettes can be matched without reading, colour names or counting.
+// Shared symbols for the boxes, tangled threads and treasure map.
 const pictureSet=[
  ['苹果','<path fill="#ed6452" d="M49 31C9 11 6 68 32 86Q39 91 50 86Q64 91 71 84C94 56 89 14 49 31Z"/><path stroke="#80512c" stroke-width="6" d="M50 37Q52 24 43 16"/><path fill="#5f9c51" d="M52 26Q50 7 76 10Q74 28 52 26"/><path stroke="#ffc0a9" stroke-width="6" d="M26 49Q27 42 33 40"/>'],
  ['月亮','<path fill="#725bc1" d="M62 9A41 41 0 1 0 91 67A35 35 0 0 1 62 9"/><path fill="#edab37" d="M72 20L77 33L90 38L77 43L72 56L67 43L54 38L67 33Z"/><path stroke="#423771" stroke-width="4" d="M25 55Q32 61 38 53"/>'],
  ['小鱼','<path fill="#46a9cf" d="M66 39L89 23Q94 50 89 77L66 61Q32 92 6 50Q32 8 66 39"/><path fill="#1579a3" d="M43 56Q64 59 56 71Q47 70 43 56"/><circle fill="#17415c" cx="28" cy="46" r="5"/><circle fill="white" cx="29" cy="44" r="1.6"/>'],
  ['小花','<g fill="#ef809a"><circle cx="50" cy="26" r="19"/><circle cx="27" cy="43" r="19"/><circle cx="73" cy="43" r="19"/><circle cx="36" cy="71" r="19"/><circle cx="64" cy="71" r="19"/></g><circle fill="#ffcf5c" cx="50" cy="51" r="17"/><circle fill="#fff7c9" cx="45" cy="46" r="5"/>'],
  ['胡萝卜','<path stroke="#51a45f" stroke-width="12" d="M64 32L64 12M68 32L83 17M70 35L91 34"/><path fill="#f19338" d="M15 85Q32 27 45 24C63 15 85 39 74 54Q62 71 15 89Q12 90 15 85"/><path stroke="#cc652a" stroke-width="5" d="M39 35L49 44M52 72L45 64M24 63L30 67"/>'],
- ['小树','<path fill="#92603c" d="M43 58H58L61 90H40Z"/><path fill="#5aab65" d="M50 5Q22 6 25 31C0 35 5 74 36 68Q49 80 66 68C96 73 99 34 75 31Q77 5 50 5"/><path stroke="#bde083" stroke-width="7" d="M36 28Q37 17 48 17"/>']
+ ['小树','<path fill="#92603c" d="M43 58H58L61 90H40Z"/><path fill="#5aab65" d="M50 5Q22 6 25 31C0 35 5 74 36 68Q49 80 66 68C96 73 99 34 75 31Q77 5 50 5"/><path stroke="#bde083" stroke-width="7" d="M36 28Q37 17 48 17"/>'],
+ ['蘑菇','<rect x="33" y="43" width="34" height="46" rx="16" fill="#fee0a5" stroke="#b96e3b" stroke-width="4"/><path fill="#e85449" d="M7 53C7 -3 93 -3 93 53Q87 65 50 62T7 53"/><g fill="#fff3d9"><circle cx="25" cy="42" r="7"/><circle cx="50" cy="26" r="9"/><circle cx="73" cy="43" r="7"/></g>'],
+ ['太阳','<path stroke="#f79420" stroke-width="7" d="M50 6V13M50 87V94M6 50H13M87 50H94M19 19L24 24M76 76L81 81M19 81L24 76M76 24L81 19"/><circle cx="50" cy="50" r="28" fill="#ffbc2c"/><path stroke="#974b2d" stroke-width="5" d="M38 45V47M62 45V47M44 58Q50 65 56 58"/>']
 ];
-function pic(i){return '<svg aria-hidden="true" viewBox="0 0 100 100">'+pictureSet[i][1]+'</svg>'}
-function mathQuestion(){
- const n=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
- const a=n(3,9),b=n(3,9),c=n(2,12),d=n(12,59);
- const [task,result]=chooseOne([
-    [a+' × '+b+' ＋ '+c,a*b+c],
-    [(a*b+c)+' − '+a+' × '+b,c],
-    ['（'+(a*b+d)+' − '+d+'）÷ '+b,a],
-    ['每袋有 '+a+' 块饼干，'+b+' 袋送出 '+c+' 块，还剩几块？',a*b-c],
-    [a+' 分 '+c+' 秒是多少秒？',a*60+c],
-    ['一根 '+(a*b+c)+' 厘米的彩带剪去 '+c+' 厘米，剩下的平均分成 '+b+' 段，每段几厘米？',a]
- ].filter(q=>q[1]>0));
- const delta=chooseOne([1,2,3,5,10]);
- const nums=[result,result+delta,result>delta?result-delta:result+delta+1];
- return {task,result,nums};
-}
 function shuffle(a){
  for(let i=a.length-1;i;i--){
     const j=Math.floor(Math.random()*(i+1));
@@ -3214,50 +3296,163 @@ function shuffle(a){
  }
  return a;
 }
-let challenge;
-function displayQuestion(level){
+const marks=[
+ ['条纹','<path stroke="#b95c2e" stroke-width="6" d="M38 24L40 33M50 22V35M62 24L60 33"/>'],
+ ['爱心','<path fill="#c64450" d="M50 38C29 26 45 17 50 25C56 17 71 26 50 38"/>'],
+ ['星星','<path fill="#99502a" d="M50 20L54 26L61 27L56 32L57 39L50 35L43 39L44 32L39 27L46 26Z"/>']
+];
+const collars=[
+ ['蝴蝶结','<path fill="#f46580" stroke="#9f324c" stroke-width="2" d="M50 84Q24 62 31 94Q42 94 50 86Q76 105 69 75Q59 76 50 84Z"/><circle fill="#ffd8da" stroke="#9f324c" stroke-width="2" cx="50" cy="85" r="5"/>'],
+ ['铃铛','<path stroke="#33966e" stroke-width="7" d="M29 77Q50 85 71 77"/><circle fill="#ffcd37" stroke="#ab5d29" stroke-width="2" cx="50" cy="86" r="10"/><path stroke="#8a491e" stroke-width="3" d="M41 85H59M50 91V95"/>'],
+ ['三角巾','<path fill="#51b4e6" stroke="#216ca4" stroke-width="2" d="M29 75Q50 81 71 75L50 97Z"/><path stroke="#fff" stroke-width="3" d="M43 84L50 89L57 84"/>']
+];
+function puzzleCat(mark,collar){
+ return '<path fill="#ffa840" stroke="#9e5029" stroke-width="3" d="M12 42L11 8Q12 3 18 7L35 20Q51 16 65 20L83 7Q89 4 89 10L88 42C115 96 -15 96 12 42Z"/>'+
+    '<path fill="#ff937c" d="M18 31L17 15L30 24M82 31L83 15L70 24"/>'+marks[mark][1]+
+    '<path fill="#fff5d8" d="M24 70Q50 33 76 70Q50 82 24 70"/><g fill="#502f25"><ellipse cx="32" cy="49" rx="4.5" ry="6"/><ellipse cx="68" cy="49" rx="4.5" ry="6"/></g>'+
+    '<path stroke="#64351e" stroke-width="2.5" d="M44 60Q47 64 50 58Q53 64 56 60"/><path fill="#a44b4b" d="M45 55Q50 50 55 55L50 59Z"/>'+
+    '<path stroke="#ff8885" stroke-width="5" d="M21 57H27M73 57H79"/>'+collars[collar][1];
+}
+function photoPuzzle(){
+ const [a,b]=shuffle([0,1,2]),[c,d]=shuffle([0,1,2]);
+ const cats=shuffle([[a,c],[a,d],[b,c]]);
+ const shot=(x,y,angle,top,h)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')"><rect fill="#f0dbbd" x="-4" y="-4" width="124" height="'+(h+12)+'" rx="4"/><rect fill="white" x="-4" y="-6" width="124" height="'+(h+12)+'" rx="4"/><clipPath id="piece'+top+'"><rect width="116" height="'+h+'"/></clipPath><g clip-path="url(#piece'+top+')"><rect width="116" height="'+h+'" fill="#d2eced"/><g transform="scale(1.16) translate(0 -'+top+')">'+puzzleCat(a,c)+'</g></g><path stroke="#f1c46c" stroke-opacity=".76" stroke-width="13" stroke-linecap="butt" d="M34 -4H83"/></g>';
+ return {task:'照片拼起来，是哪只小猫？',tip:'看看额头的花纹和脖子上的装饰',hint:'两处都要一样哦',
+    art:shot(20,32,-7,0,48)+shot(163,15,7,56,52),height:104,
+    alt:'照片里，额头有'+marks[a][0]+'，戴着'+collars[c][0],
+    choices:cats.map(([m,k])=>[marks[m][0]+'，戴着'+collars[k][0],puzzleCat(m,k)]),
+    answer:cats.findIndex(([m,k])=>m===a&&k===c)};
+}
+function pictureChoices(){
+ return shuffle(pictureSet.slice()).slice(0,3);
+}
+function threadPuzzle(){
+ const choices=pictureChoices(),start=chooseOne([0,1,2]),right=Math.random()<.5;
+ const colors=shuffle(['#ba5786','#2788c3','#489967']);
+ const mid=right?[1,0,2]:[0,2,1],end=right?[2,0,1]:[1,2,0];
+ const x=i=>50+i*100,labels=choices.map(p=>p[0]);
+ let art='';
+ for(let i=0;i<3;i++){
+    const u=x(i),v=x(mid[i]),w=x(end[i]);
+    const path='M'+u+' 29C'+u+' 55 '+v+' 47 '+v+' 78S'+w+' 100 '+w+' 131';
+    art+='<path stroke="#fff9ec" stroke-width="14" d="'+path+'"/><path stroke="'+colors[i]+'" stroke-width="7" d="'+path+'"/>';
+    art+='<circle fill="'+colors[i]+'" cx="'+u+'" cy="29" r="7"/><g transform="translate('+(u-24)+' 126) scale(.48)">'+choices[i][1]+'</g>';
+ }
+ art+='<g transform="translate('+x(start)+' 17)" stroke="#9b551f" stroke-width="2.8" fill="#ffca3c"><path d="M9 -4H35V6H29V3H25V6H19V3H9Z"/><circle r="12"/><circle r="5" fill="#fff9ec"/></g>';
+ return {task:'金钥匙连着哪个图案？',art,height:174,alt:'钥匙在'+['左边','中间','右边'][start]+'。从左到右的线依次连着'+end.map(i=>labels[i]).join('、'),
+    tip:'从钥匙出发，沿着同一根线走',hint:'交叉的地方，沿着原来的颜色走',choices,answer:end[start]};
+}
+const mapSteps=[[-3,'上'],[1,'右'],[3,'下'],[-1,'左']];
+function treasurePuzzle(){
+ const tiles=shuffle(pictureSet.slice());
+ const start=chooseOne([0,1,2,3,4,5,6,7,8]),visited=[start],steps=[];
+ let at=start;
+ for(let i=0;i<3;i++){
+    const step=chooseOne(mapSteps.filter(([d])=>at+d>=0&&at+d<9&&!visited.includes(at+d)&&Math.abs(at%3-(at+d)%3)<2));
+    steps.push(step);at+=step[0];visited.push(at);
+ }
+ tiles.splice(start,0,['爪印','<g fill="#a04926"><path d="M24 68Q50 20 76 68Q90 94 50 82Q10 94 24 68"/><ellipse cx="17" cy="43" rx="10" ry="13"/><ellipse cx="37" cy="25" rx="10" ry="14"/><ellipse cx="63" cy="25" rx="10" ry="14"/><ellipse cx="83" cy="43" rx="10" ry="13"/></g>']);
+ let art='';
+ tiles.forEach((pic,i)=>{
+    const x=64+i%3*58,y=2+Math.floor(i/3)*52;
+    art+='<rect x="'+x+'" y="'+y+'" width="55" height="49" rx="10" fill="'+(i===start?'#ffd675':'#f4e7cd')+'"/><g transform="translate('+(x+6)+' '+(y+3)+') scale(.43)">'+pic[1]+'</g>';
+ });
+ steps.forEach((step,i)=>{
+    art+='<path transform="translate('+(94+i*56)+' 178) rotate('+mapSteps.indexOf(step)*90+')" stroke="#2a705f" stroke-width="6" d="M0 12V-12M-10 -2L0 -12L10 -2"/>';
+ });
+ const choices=shuffle([tiles[at],tiles[visited[1]],tiles[visited[2]]]);
+ return {task:'从爪印出发，跟着箭头去寻宝',art,height:196,alt:'地图从左到右、从上到下是'+tiles.map(t=>t[0]).join('、')+'。箭头依次向'+steps.map(s=>s[1]).join('、'),
+    tip:'每个箭头走一格，最后停在哪里？',hint:'按下面的箭头，从左往右慢慢走',choices,answer:choices.indexOf(tiles[at])};
+}
+function hidingPuzzle(){
+ const labels=pictureChoices();
+ const answer=chooseOne([0,1,2]),other=answer===1?chooseOne([0,2]):1;
+ const paint=shuffle([['#7ed5bf','#358677'],['#ffb1a3','#c05454'],['#95c5fe','#436db2']]);
+ const choices=labels.map(([name,icon],i)=>{
+    const [color,rim]=paint[i];
+    const cat=i===answer?'<g class="peek"><g transform="translate(11 13) scale(.78)">'+puzzleCat(0,0)+'</g></g>':'';
+    return [name+'盒子',cat+'<g stroke="'+rim+'" stroke-width="3" fill="'+color+'"><rect x="10" y="90" width="80" height="65" rx="10"/><rect x="6" y="83" width="88" height="16" rx="5"/></g>'+
+       '<circle cx="50" cy="126" r="22" fill="#fffbee"/><g transform="translate(29 105) scale(.42)">'+icon+'</g>'];
+ });
+ return {task:'小猫躲进了哪个盒子？',tip:'点一点，看看小猫在不在里面',hint:'这里是空的，再找找看',choices,answer,other};
+}
+const mysteries=[threadPuzzle,treasurePuzzle,photoPuzzle];
+let challenge,lastMystery,deck=[];
+function detectivePuzzle(){
+ if(!deck.length){
+    deck=shuffle(mysteries.slice());
+    if(deck[0]===lastMystery)deck.reverse();
+ }
+ lastMystery=deck.shift();
+ return lastMystery();
+}
+function showRoles(){
  if(!challenge||challenge.won)return;
- hunt.level=level;
- const easy=level===3,{art,math}=challenge;
- el('easy').setAttribute('aria-pressed',String(easy));el('hard').setAttribute('aria-pressed',String(!easy));
- const board=el('question');
- board.classList.toggle('picture',easy);
- if(easy)board.setAttribute('aria-label','选出和'+pictureSet[art][0]+'一样的图案');else board.removeAttribute('aria-label');
- board.innerHTML=easy?'<div>'+pic(art)+'</div>选出和上面一样的图案':'<strong>'+math.task+'</strong>';
- el('feedback').textContent='答对其中一题就能开门';
- const answers=el('answers');answers.replaceChildren();
- for(const value of easy?challenge.choices:math.nums){
+ clearTimeout(challenge.timer);
+ el('puzzle').hidden=true;el('levels').hidden=false;
+ el('question').replaceChildren();el('answers').replaceChildren();el('feedback').textContent='';
+ if(quiz.open)el('quizTitle').focus();
+}
+function displayQuestion(seek){
+ const round=challenge;
+ if(!round||round.won)return;
+ clearTimeout(round.timer);
+ const q=seek?(round.hide??=hidingPuzzle()):(round.mystery??=detectivePuzzle());
+ const board=el('question'),answers=el('answers'),feedback=el('feedback');
+ el('levels').hidden=true;el('puzzle').hidden=false;
+ el('puzzle').classList.toggle('seek',seek);
+ el('replay').hidden=!seek;
+ board.textContent=q.task;board.removeAttribute('aria-label');
+ if(!seek)board.insertAdjacentHTML('beforeend','<svg role="img" aria-label="'+q.alt+'" viewBox="0 0 300 '+q.height+'">'+q.art+'</svg>');
+ feedback.textContent=q.tip;
+ answers.replaceChildren();answers.classList.remove('watch');
+ q.choices.forEach(([name,art],i)=>{
     const b=document.createElement('button');
-    if(easy){b.innerHTML=pic(value);b.setAttribute('aria-label',pictureSet[value][0])}
-    else b.textContent=value;
+    b.setAttribute('aria-label',name);
+    b.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 '+(seek?165:100)+'">'+art+'</svg>';
     b.onclick=()=>{
-       if(!challenge||challenge.won)return;
-       if(value!==(easy?art:math.result)){
-          el('feedback').textContent='再试一次吧，也可以换一道题';
-          b.classList.add('retry');return;
+       if(challenge!==round||round.won||b.disabled)return;
+       if(i!==q.answer){
+          feedback.textContent=q.hint;b.classList.add('retry');return;
        }
-       const {gate,after}=challenge;
-       challenge.won=true;
-       b.classList.add('correct');el('feedback').textContent='答对啦！门开了';
-       unlockDoor(gate,after);
-       setTimeout(()=>{if(quiz.open&&challenge?.won)quiz.close()},prefersQuiet?0:480);
+       round.won=true;
+       b.classList.add('correct');feedback.textContent=seek?'找到啦！门开了':'谜底揭晓，门开啦！';
+       unlockDoor(round.gate,round.after);
+       setTimeout(()=>{if(quiz.open&&challenge===round)quiz.close()},prefersQuiet?0:seek?950:480);
     };
     answers.append(b);
+ });
+ if(seek){
+    const buttons=answers.children;
+    for(const [i,b] of [...buttons].entries()){
+       b.disabled=true;
+       const from=i===q.answer?q.other:i===q.other?q.answer:i;
+       b.style.setProperty('--from',((from-i)*100)+'%');
+    }
+    buttons[q.answer].classList.add('jumper');
+    board.setAttribute('aria-label','看好小猫，它正躲进'+q.choices[q.answer][0]);
+    feedback.textContent='看好小猫，它要藏起来啦！';
+    answers.classList.add('watch');
+    round.timer=setTimeout(()=>{
+       answers.classList.remove('watch');board.removeAttribute('aria-label');
+       for(const b of buttons)b.disabled=false;
+       feedback.textContent=q.tip;
+    },prefersQuiet?2100:3600);
  }
+ board.focus({preventScroll:true});
 }
 function askDoor(g,after=null){
  if(quiz.open||!g||g.open||!player.cat||paws.napAt||!g.rooms.length)return;
  if(player.air){note('等小猫落地再开门吧',1200);return}
  finishBite();unlock();clearInput();cancelTour();quiet();hud(true);el('notice').hidden=true;
- const choices=shuffle(pictureSet.map((_,i)=>i)).slice(0,3),math=mathQuestion();
- shuffle(math.nums);
- challenge={gate:g,after,choices,art:chooseOne(choices),math};
+ challenge={gate:g,after};
  el('quizTitle').textContent='打开'+spots[g.rooms[0]][0]+'的门';
- displayQuestion(hunt.level);quiz.showModal();
+ showRoles();quiz.showModal();
 }
-quiz.addEventListener('close',()=>{challenge=null;clearInput();surface.focus({preventScroll:true});change()});
-el('easy').onclick=()=>displayQuestion(3);
-el('hard').onclick=()=>displayQuestion(9);
+quiz.addEventListener('close',()=>{clearTimeout(challenge?.timer);challenge=null;clearInput();surface.focus({preventScroll:true});change()});
+el('easy').onclick=el('replay').onclick=()=>displayQuestion(true);
+el('hard').onclick=()=>displayQuestion(false);
+el('swapRole').onclick=showRoles;
 el('tracker').onclick=()=>mapOpen();
 
 // Keep the baked wood, glass, handles and reflections. The mesh has two spare bytes per vertex.
@@ -4078,7 +4273,7 @@ function helpOpen(){
  if(!viewing&&!overhead){
     rows.splice(1,0,['跳上家具',mobileUI()?'靠近并朝向家具，点跳跃':'靠近并朝向家具，按空格']);
     rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['切换猫咪视角',mobileUI()?'点第三人称或第一人称':'Q'],['猫咪跳高或跳下','借家具逐级跳高，低头跳下'],['钻进桌底、床底','靠近时自动伏低'],['小猫打盹','跳上椅子后点「睡觉」，点「起床」伸懒腰'],['睡着时','可以转动镜头、切换视角，起床后才能移动和跳跃']);
-    if(player.cat)rows.unshift(['鱼饼干','跟着箭头找，走到或跳到旁边就能吃'],['金色轮廓','饼干藏在了物体后面'],['开门','碰门或点门，选一道题答对就能开'],['离开房间','30 秒后门会自动关上'],['自由参观','点猫脸切换成人，再点回到小猫身边']);
+    if(player.cat)rows.unshift(['鱼饼干','跟着箭头找，走到或跳到旁边就能吃'],['金色轮廓','饼干藏在了物体后面'],['开门','先点小朋友的头像，再玩捉迷藏或当小侦探'],['离开房间','30 秒后门会自动关上'],['自由参观','点猫脸切换成人，再点回到小猫身边']);
     rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
  }
  if(!overhead)rows.push(['电视和电脑',mobileUI()?'轻点屏幕开关':'点击屏幕或对准后按 V']);
@@ -4585,7 +4780,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("lCJOddN/40LnHraa4YkyHHMsbNTC8KGGkIclDzgc8lUwlWpme06ugIEtLy6GG5g5sUY+E/cgQWGdE1YUReYHusV3B4MH3WlBRpJzV3HBS/Kj/1S+cb2Ey/JeZawoUQqJ9gm7d9tiBuPoBeKhrh/XS9Rs7di9t82r7sKeCJ8xa+JFCCQwO2KDJkDmgcRn3Y6CE/i5AbmiEDaAaB5MWTSuBsIfN8W1FBMZAPgWHWsmMy55CJOaG+FiTXP3lltygccLa04XkHt0Hw5D73+BcgXorD+ZZprYG1Q0DQV1Cl6Efhe/ikjSeZYfpaHKM1kREbFrrzS3PeovXlA9n3wMtJCqqknqiEKipoki4JIQA59XuQ8Mntzl/dHOwN0AwnHExWNrp5Xq7YSDxxDktYWPayJ3O4PzJAdK3UkOwkdzZvBXMqkf/6DDLO8QaX/ND6iRry99mX9+cfFWmAGWS5hpvzgC8nW3G/zKhCT/4C3+gHGEN3IJCuclJCFuHgAohn62Qk6gtNAOk6HRHyJT3cy5eSL667cXlYS6w9BcGN1+/jHImq6feu9V18pDgaIAJyQ4tvJrX7lUoZ2PJOYfq5Vi9pzlunDRxTBFEgs956eNHS7P3+pkrvI2Dt3AuHxRhSKH3w=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("EtRfNOF3bmCzeklZOlZyVJniwTqdAfbz8Oa+eIUqswE+zKPq9bLc1P48Kxld1ZX/oa3N9Y2TZDVheeWIl7VbyHqwxbeK6sVto0oMpSFQ07EGw2NOQWO7hMu6WHkrop5WVQE8bhyhfN0uq0j2tOIdAW3ayHE42OfoPC8BxBomcwWOR7n+imP9QjxRiQaQyZGSS08da9lk7UDjuPqmDa7HNxc/clVEvZjcUNQxdbvg77ZnhBXUkBl0AalbWmBmgcRx6xbZR26FJQpdIpt87SOA4FLsTB3EhsS8vapbodzCrpejFQAhA8CZZjZ2F29Cj4iwrbzxoTEnepdF/JLK5yUfB91KqLJcVeIamnfMaDp1uCYMlNy5m/BHs8rjpF/qyIKM2YlrMUTpndCFet/YSUhKuyrKvDttz2PARPm3ivfxuaAMAS+ubKvAgLeQuMbzXnxrpMP88WCsLrR1JcgniRfadTaaBOTmV5/mXETlxxHtKXuvlNHDr9uLmtzK3HbGIUxO9dPRopkfCgv+G0yhP/2Jbn8vexTJS/sil9zpvTuDlRzhHZ93CWGgYblxKJOeEmAESOpPkHDEG4NVrCjgLB3OArE+qP9Fe8WPo2HERrlf1KYe3/ZBA0rh/2dT8MvtqQ=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
