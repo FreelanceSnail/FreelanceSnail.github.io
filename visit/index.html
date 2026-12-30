@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-Ok3NMmrRCPTEV+Cvi1yPQZwwXZU/KmwxlFwppL9x73Y='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/23808481ea5ff9c35b0fdd26ac6e618c7a59313e/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-rOpnnb+M8VyZco1D3ow4I4+AyMK/jx7U0giYphEJ3pE=' 'sha256-lnbeKnd2NpOyTyvoEqe1LIH6Rn+PNRyMrb341c9x5rU='; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com/FreelanceSnail/FreelanceSnail.github.io/23808481ea5ff9c35b0fdd26ac6e618c7a59313e/visit/assets/ https://api.github.com/repos/FreelanceSnail/FreelanceSnail.github.io/contents/visit/assets/; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#1f302b">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -271,8 +271,8 @@ body.chase #hint.fade{visibility:hidden}
 #answers .correct{border-color:#58ab7a;background:#dff4cf;box-shadow:0 4px 0 #98c487}
 #feedback{text-align:center;margin:0;color:#536553;font-size:14px;min-height:22px}
 #quizTitle{outline:none}
-#puzzleTools{display:flex;justify-content:center;margin:4px auto -6px}
-#puzzleTools button{color:#3c6157;font-size:14px;height:44px;gap:5px;padding:0 14px}
+#puzzleTools{display:flex;justify-content:center;margin:4px auto -6px;width:100%;gap:5px;flex-wrap:wrap}
+#puzzleTools button{color:#3c6157;font-size:14px;height:44px;gap:4px;padding:0 clamp(6px,1.6vw,10px);border-radius:14px;font-weight:550}
 #puzzleTools svg{width:16px;stroke-width:2.4}
 #puzzle.seek #answers{gap:0;margin:0 0 10px}
 #puzzle.seek #answers button{border:none;box-shadow:none;background:none;position:relative}
@@ -314,6 +314,120 @@ body.chase #hint.fade{visibility:hidden}
 @media(prefers-reduced-motion:reduce){
  #levels button,#answers button,#puzzle.seek .correct .peek{transition:none}
  #answers.watch button,#puzzle.seek .watch .peek{animation:none;transform:none}
+}
+#puzzleTools #nudge{background:#ffe8a9;color:#744819}
+#puzzle.solved #puzzleTools{visibility:hidden}
+#puzzle.solved #feedback{font-weight:bold;color:#257749}
+.trailMarks{display:flex;gap:6px}
+.trailMarks i{width:23px;height:6px;border-radius:5px;background:#e4ded1}
+.trailMarks .lit{background:#ed9163}
+#answers .correct{animation:pop .4s ease-out}
+#activity{position:relative;display:grid;place-self:center;width:min(100%,312px,calc(100vh - 250px));width:min(100%,312px,calc(100dvh - 250px));aspect-ratio:1;margin:14px auto;border-radius:20px;touch-action:none;isolation:isolate}
+#activity svg{display:block;width:100%;height:100%;stroke:none;pointer-events:none}
+#activity button{position:relative;min-width:0;min-height:0;touch-action:manipulation;transition:transform .2s}
+#activity button:enabled:active{transform:scale(.94)}
+#activity button:focus-visible{z-index:5}
+#activity .suggest{outline:4px solid #ffb72b;outline-offset:-3px;box-shadow:0 0 0 3px #fff6d3;z-index:4;animation:pop .48s}
+#activity.pond{aspect-ratio:10/9;overflow:hidden;background:linear-gradient(#b0eff3,#63cee6 66%,#4bb0d5)}
+#activity.pond button{position:absolute;width:39%;height:30%}
+#activity.pond button svg{width:78%;transform:scaleX(var(--face,1));animation:swim 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 3px 0 #2065833b)}
+#activity.pond button:disabled{opacity:0;pointer-events:none}
+#activity.pipes{max-width:90%}
+@keyframes swim{from{transform:translate(-13%,-6%) scaleX(var(--face,1)) rotate(-7deg)}to{transform:translate(13%,10%) scaleX(var(--face,1)) rotate(6deg)}}
+#activity.pairs{aspect-ratio:1.32;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:9px}
+#activity.pairs button{border-radius:16px;background:repeating-linear-gradient(40deg,#76b6da 0 8px,#80bede 8px 16px);border:3px solid #fff;box-shadow:0 3px 0 #4e8ab3,0 0 0 1px #b2cbda;transition:transform .23s ease}
+#activity.pairs button:after{content:"?";position:absolute;font:bold 35px/1 Georgia;color:white;text-shadow:0 2px 1px #3d86a5}
+#activity.pairs button svg{width:80%;height:80%;visibility:hidden;transform:rotateY(180deg)}
+#activity.pairs .face{transform:rotateY(180deg);background:white;box-shadow:0 3px 0 #decfb4,0 0 0 1px #ecdcbf}
+#activity.pairs .face svg{visibility:visible}
+#activity.pairs .face:after{display:none}
+#activity.pairs .paired{background:#dff6dc;border-color:#91cf91}
+#activity.drums{position:relative;grid-template-columns:repeat(3,1fr);gap:4%;align-items:end;aspect-ratio:1.23;background:linear-gradient(#ffdfa2,#fff3c9 65%,#f4c184 65%);padding:0 5% 10%;border-bottom:6px solid #d69459}
+#activity.drums>svg{position:absolute;left:50%;top:5%;width:32%;height:44%;transform:translateX(-50%);transition:left .27s ease-out}
+#activity.drums button{border-radius:50%/27%;height:47%;margin-bottom:4%;background:repeating-linear-gradient(65deg,#ce7159 0 11px,#ffd380 11px 17px);box-shadow:0 5px #974934,0 12px 0 #b36a3438}
+#activity.drums button:before{content:"";position:absolute;inset:-8% -4% 24%;background:#fffcf0;border:4px solid #ac563c;border-radius:50%}
+#activity.drums button svg{position:relative;width:72%;height:73%;top:-14%}
+#activity.drums .lit{transform:translateY(-12%) scale(1.07);box-shadow:0 4px #805025,0 0 0 5px #ffc124,0 0 16px 12px #fff9bb}
+#activity.drums .lit:before{background:#fff468}
+#activity.tiles{background:#fff7df;box-shadow:0 0 0 5px #e7cf9f}
+#activity.tiles button{position:absolute;width:50%;height:50%;border:2px solid #fff8e7;border-radius:15px;overflow:hidden;transition:top .31s,left .31s,transform .2s}
+#activity.tiles .chosen{transform:scale(.92);box-shadow:0 0 0 5px #ef9644;z-index:1}
+#activity.tower{aspect-ratio:300/215;overflow:hidden;background:linear-gradient(#abe2fa,#ecfdff 70%);grid-template-columns:repeat(3,1fr)}
+#activity.tower>svg{position:absolute}
+#activity.tower .peg{border-radius:18px;align-self:stretch;transition:background .2s}
+#activity.tower .peg:before{content:"";position:absolute;top:31%;bottom:20.3%;width:13%;border-radius:20px 20px 2px 2px;background:linear-gradient(90deg,#a85a34,#ffcb84 40%,#c97a46);box-shadow:0 0 0 1px #955930}
+#activity.tower .target:before{background:linear-gradient(90deg,#d79031,#fff7a8,#ffb723)}
+#activity.tower .target svg{position:absolute;width:40%;height:19%;top:11%;filter:drop-shadow(0 2px 0 #fff)}
+#activity.tower [aria-pressed=true]{background:#fff3ac73}
+#activity.tower .canDrop{background:#fbffff55;outline:3px dashed #439378;outline-offset:-5px}
+.donut{position:absolute;z-index:6;height:13%;border-radius:100px;transform:translate(-50%,-50%);pointer-events:none;background:var(--c);border:2px solid var(--lo);box-shadow:inset 0 -5px 0 #74220430,0 2px 2px #633c2b33,inset 0 4px 0 #ffffff63;transition:top .23s}
+.donut:after{content:"";position:absolute;top:30%;left:20%;right:20%;height:25%;border-radius:7px;background:repeating-linear-gradient(115deg,#fff7d5 0 3px,transparent 3px 8px)}
+.donut0{--c:#ff91a6;--lo:#b84d65}.donut1{--c:#8f83e0;--lo:#5e50a0}.donut2{--c:#ffb245;--lo:#b3642c}
+.donut.raised{box-shadow:0 0 0 4px white,0 6px 5px #653d3238;z-index:7}
+#activity.slide{background-color:#edd1a5;background-image:linear-gradient(#C5925d66 1px,transparent 1px),linear-gradient(90deg,#C5925d66 1px,transparent 1px);background-size:20% 20%;border-radius:12px;box-shadow:0 0 0 5px #b5784d,0 8px 0 #88532f}
+#activity.slide>svg{position:absolute;width:13%;height:18%;left:92%;top:41%;z-index:2;background:#ffedb4;border:2px solid #c48838;border-radius:50%;animation:floatFish 1.4s infinite alternate}
+@keyframes floatFish{to{transform:translateX(9%)}}
+#activity .block,#activity .drop{position:absolute;border-radius:13px;touch-action:none}
+#activity .block{border:2px solid transparent;transition:left .25s,top .25s;cursor:grab}
+#activity .block:before{content:"";position:absolute;inset:0;border:2px solid #98603c;border-radius:10px;background:linear-gradient(170deg,#ffe7b7,#edb571);box-shadow:inset 0 -5px 0 #bf784d,inset 0 3px 0 #fff2db}
+#activity .tall:before{background:linear-gradient(120deg,#a8e0cc,#69baa5);box-shadow:inset 0 -5px 0 #469783,inset 0 3px 0 #d7fff1;border-color:#428577}
+#activity .kitten:before{background:#fff7db;border-color:#ce612d;box-shadow:inset 0 -5px 0 #ef9860}
+#activity .block svg{position:relative;max-width:68%;max-height:68%;margin-bottom:3px}
+#activity .wide svg{width:34%}#activity .tall svg{height:34%}
+#activity .kitten svg{width:47%;max-height:96%}
+#activity .block[aria-pressed=true]{outline:3px solid white;outline-offset:-3px;z-index:3}
+#activity .block.drag{cursor:grabbing;transition:none;z-index:6}
+#activity button.block:enabled:active{transform:none}
+#activity .drop{width:20%;height:20%;background:#fff8d9;color:#287865;box-shadow:inset 0 0 0 3px #d29446}
+#activity .drop svg{width:60%}
+#activity .drop.suggest{background:#ffcb45;color:#814519}
+#activity.pipes,#activity.stars{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);box-shadow:0 5px #80a482;background:#a2d8a5;overflow:visible}
+#activity.pipes>svg{position:absolute;top:3%;width:10%;height:19%;left:-7%;z-index:2}
+#activity.pipes>svg+svg{top:78%;left:97%}
+#activity.pipes button,#activity.pipes span{overflow:hidden;border-radius:10px;box-shadow:inset 0 0 0 1.5px #7ab990;background:#bce5bd}
+#activity.pipes span{display:grid;place-items:center;background:#94cc9c}
+#activity.pipes span svg{width:65%;height:65%}
+#activity.pipes button svg{transition:transform .23s ease;pointer-events:none}
+#activity.pipes .stream{stroke:#c4d8cd}#activity.pipes .drops{stroke:none}
+#activity.pipes .wet .stream{stroke:#34acee}
+#activity.pipes .wet .drops{stroke:#cff9fc;animation:flow 1.4s infinite linear}
+#activity.pipes .wet.reverse .drops{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-50}}
+#activity.stars{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:4%;background:radial-gradient(#fcf5dc80 1px,transparent 2px) 5px 9px/31px 37px,linear-gradient(#302e69,#62569c);box-shadow:0 5px #2c295a}
+#activity.stars button{border-radius:50%;color:#9893ce}
+#activity.stars svg{width:85%;height:85%;transition:transform .26s}
+#activity.stars .starBody{fill:currentColor;stroke:#655898}
+#activity.stars .awake{visibility:hidden}
+#activity.stars [aria-pressed=true]{color:#ffda52}
+#activity.stars [aria-pressed=true] .starBody{stroke:#ee9a35;filter:drop-shadow(0 0 5px #fff4ac99)}
+#activity.stars [aria-pressed=true] .awake{visibility:visible}
+#activity.stars [aria-pressed=true] .asleepStar{visibility:hidden}
+#activity.stars [aria-pressed=true] svg{transform:scale(1.09) rotate(-5deg)}
+@keyframes pop{50%{transform:scale(1.08)}}
+#puzzle.play #feedback{min-height:24px}
+@media(max-width:365px){
+ #puzzleTools button{gap:3px;padding:0 5px;font-size:13px}
+ #puzzleTools{gap:3px}
+ #puzzleTools svg{width:14px}
+ #feedback{font-size:13px}
+}
+@media(max-height:580px) and (orientation:portrait){
+ #puzzle.trail #question>svg{max-height:calc(100vh - 377px)}
+ #puzzle #question{margin-top:6px;gap:4px}
+ #puzzle #feedback{font-size:13px}
+ #quiz{padding:12px 14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #puzzle.play{grid-template-columns:49% 1fr;grid-template-rows:1fr auto 1fr;gap:0 12px;align-items:center}
+ #puzzle.play #question{grid-area:1/2;align-self:end;margin:0 0 6px}
+ #puzzle.play #activity{grid-row:1/4;grid-column:1;width:min(96%,calc(100vh - 105px));margin:7px auto}
+ #puzzle.play #feedback{grid-area:2/2;min-height:0;padding:0 6px}
+ #puzzle.play #puzzleTools{grid-area:3/2;align-self:start;margin:8px auto 0;display:grid;grid-template-columns:repeat(2,1fr)}
+ #puzzle.play #puzzleTools button{height:40px;font-size:13px;padding:0 6px}
+ #puzzle.trail #question>svg{max-height:min(128px,40vh)}
+}
+@media(prefers-reduced-motion:reduce){
+ #activity *,#activity *:before,#answers .correct{animation:none!important}
 }
 </style>
 </head>
@@ -360,7 +474,7 @@ body.chase #hint.fade{visibility:hidden}
 <dialog id="quiz" aria-labelledby="quizTitle">
  <div class="dialogTop"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="3.5" y="10" width="17" height="12" rx="4" fill="#ffda82"/><path d="M12 15v2.5" stroke-width="3"/></svg><span id="quizTitle" tabindex="-1" autofocus></span></h2><button class="close" aria-label="暂不开门"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <div id="levels" role="group" aria-label="选一个小朋友帮小猫开门">
-  <button id="easy" aria-label="戴小熊帽的男孩，捉迷藏">
+  <button id="easy" aria-label="戴小熊帽的男孩，小玩家">
    <svg aria-hidden="true" viewBox="0 0 160 146">
     <circle fill="#fff" opacity=".65" cx="80" cy="78" r="65"/>
     <g transform="translate(13.6 22) scale(.83)">
@@ -386,7 +500,7 @@ body.chase #hint.fade{visibility:hidden}
     </g>
     <path fill="#fff" d="M13 41Q14 51 23 52Q14 53 13 63Q12 53 3 52Q12 51 13 41M138 96Q140 110 152 111Q140 113 138 126Q136 113 124 111Q136 110 138 96"/>
    </svg>
-   <strong>捉迷藏</strong>
+   <strong>小玩家</strong>
   </button>
   <button id="hard" aria-label="扎高马尾的女孩，小侦探">
    <svg aria-hidden="true" viewBox="0 0 160 146">
@@ -423,11 +537,13 @@ body.chase #hint.fade{visibility:hidden}
   </button>
  </div>
  <div id="puzzle" hidden>
-  <div id="question" tabindex="-1"></div><div id="answers"></div>
+  <div id="question" tabindex="-1"></div><div id="answers"></div><div id="activity" hidden></div>
   <p id="feedback" role="status"></p>
   <div id="puzzleTools">
-   <button id="swapRole"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5L3 12L10 19M3 12H21"/></svg>换个角色</button>
-   <button id="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8A9 9 0 1 1 4 15M5 3V9H11"/></svg>再看一次</button>
+   <button id="swapRole"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5L3 12L10 19M3 12H21"/></svg>换人</button>
+   <button id="cycleGame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H6C12 6 12 18 18 18H22M3 18H6Q7 18 9 15M14 9Q16 6 18 6H22M18 2L22 6L18 10M18 14L22 18L18 22"/></svg>换游戏</button>
+   <button id="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8A9 9 0 1 1 4 15M5 3V9H11"/></svg><span>重来</span></button>
+   <button id="nudge" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17C9 13 5 13 5 8A7 7 0 1 1 19 8C19 13 15 13 15 17ZM10 21H14"/></svg>提示</button>
   </div>
  </div>
 </dialog>
@@ -435,7 +551,7 @@ body.chase #hint.fade{visibility:hidden}
  <div class="dialogTop"><h2 id="helpTitle">漫游操作</h2><button class="close" aria-label="关闭操作说明"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <div id="tips"></div>
  <div id="helpActions"><button id="look">鼠标跟随</button><button id="low">降低视线</button><button id="reset">回到客厅</button><button id="simple">切换到流畅画质</button></div>
- <details><summary>关于这套房子</summary><p>根据两段家庭视频还原。客厅方砖为 80 × 80 厘米，站立视线约 1.61 米。层高、门洞和家具尺寸为估测，不能用作施工依据。</p><p>保留固定家具和视频中的日常用品。猫咪模式下，答对一道题就能开门。人物参观时房门打开。餐厅挂图取自视频画框内的地图。窗外为模拟庭院，照片用无人风景代替。部分材质和风景来自 Poly Haven 的 CC0 素材。</p><p>所有漫游素材会在进入前下载。请只把完整链接转给信任的朋友。可以在户型图中选择房间，切换到高清全景后，拖动查看四周。</p></details>
+ <details><summary>关于这套房子</summary><p>根据两段家庭视频还原。客厅方砖为 80 × 80 厘米，站立视线约 1.61 米。层高、门洞和家具尺寸为估测，不能用作施工依据。</p><p>保留固定家具和视频中的日常用品。猫咪模式下，先选小朋友，再玩通一个小游戏就能开门。人物参观时房门打开。餐厅挂图取自视频画框内的地图。窗外为模拟庭院，照片用无人风景代替。部分材质和风景来自 Poly Haven 的 CC0 素材。</p><p>所有漫游素材会在进入前下载。请只把完整链接转给信任的朋友。可以在户型图中选择房间，切换到高清全景后，拖动查看四周。</p></details>
 </dialog>
 <div id="loading">
   <div id="sunroom" aria-hidden="true"><div id="window"></div><div id="sun"></div><div id="shadow"></div></div>
@@ -3147,6 +3263,11 @@ for(const [i,u,v,h,r] of PLAN.hunt.food){
  if(!bins[r].has(bin))bins[r].set(bin,[]);
  bins[r].get(bin).push({x,y,z,r,top,gap});
 }
+// The desk shares the bedroom, both balconies connect and the ceiling spans two rooms.
+const foodArea=r=>({9:8,6:5,4:0})[r]??r;
+const recentAreas=[];
+function foodKind(f){return f.top?(f.z>1.10?0:1):f.gap?2:3}
+const locationsByKind=[0,1,2,3].map(k=>bins.map(groups=>[...groups.values()].filter(a=>foodKind(a[0])===k)));
 function foodName(f){
  const name=spots[f.r][0],place=f.top?.[5]||f.gap?.[5];
  return place?name+' · '+place:name;
@@ -3163,12 +3284,16 @@ function spawnFood(){
     }));
  }
  if(!food){
-    const pool=bins.map((groups,r)=>[...groups.values()].filter(a=>a.some(f=>Math.hypot(f.x-p.x,f.y-p.y)>1.2)))
-      .filter(a=>a.length);
-    const area=chooseOne(pool),above=area.filter(a=>a[0].top),below=area.filter(a=>!a[0].top);
-    const zone=chooseOne(!above.length||below.length&&Math.random()<.48?below:above);
-    food=chooseOne(zone.filter(f=>Math.hypot(f.x-p.x,f.y-p.y)>1.2));
+    // Choose the kind before the room so even a very large patch of floor stays rare.
+    const roll=Math.random(),kind=roll<.60?0:roll<.85?1:roll<.94?2:3;
+    const far=f=>Math.hypot(f.x-p.x,f.y-p.y)>1.2;
+    const areas=locationsByKind[kind].map(area=>area.filter(a=>a.some(far))).filter(a=>a.length);
+    const fresh=areas.filter(a=>!recentAreas.includes(foodArea(a[0][0].r)));
+    const zone=chooseOne(chooseOne(fresh.length?fresh:areas));
+    food=chooseOne(zone.filter(far));
  }
+ recentAreas.push(foodArea(food.r));
+ if(recentAreas.length>2)recentAreas.shift();
  hunt.food=food;
  el('score').textContent=hunt.score;
  el('foodName').textContent=foodName(food);
@@ -3278,6 +3403,8 @@ function drawHuntMap(ctx,full){
  ctx.fillStyle='#ffac32';ctx.fill();ctx.strokeStyle='#fff5c4';ctx.lineWidth=full?.004:.012;ctx.stroke();
 }
 
+el('tracker').onclick=()=>mapOpen();
+
 // Shared symbols for the boxes, tangled threads and treasure map.
 const pictureSet=[
  ['苹果','<path fill="#ed6452" d="M49 31C9 11 6 68 32 86Q39 91 50 86Q64 91 71 84C94 56 89 14 49 31Z"/><path stroke="#80512c" stroke-width="6" d="M50 37Q52 24 43 16"/><path fill="#5f9c51" d="M52 26Q50 7 76 10Q74 28 52 26"/><path stroke="#ffc0a9" stroke-width="6" d="M26 49Q27 42 33 40"/>'],
@@ -3346,11 +3473,18 @@ const mapSteps=[[-3,'上'],[1,'右'],[3,'下'],[-1,'左']];
 function treasurePuzzle(){
  const tiles=shuffle(pictureSet.slice());
  const start=chooseOne([0,1,2,3,4,5,6,7,8]),visited=[start],steps=[];
- let at=start;
- for(let i=0;i<3;i++){
-    const step=chooseOne(mapSteps.filter(([d])=>at+d>=0&&at+d<9&&!visited.includes(at+d)&&Math.abs(at%3-(at+d)%3)<2));
-    steps.push(step);at+=step[0];visited.push(at);
+ function extend(at){
+    if(steps.length===5)return true;
+    for(const step of shuffle(mapSteps.slice())){
+       const next=at+step[0];
+       if(next<0||next>8||visited.includes(next)||Math.abs(at%3-next%3)>1)continue;
+       visited.push(next);steps.push(step);
+       if(extend(next))return true;
+       visited.pop();steps.pop();
+    }
  }
+ extend(start);
+ const at=visited.at(-1);
  tiles.splice(start,0,['爪印','<g fill="#a04926"><path d="M24 68Q50 20 76 68Q90 94 50 82Q10 94 24 68"/><ellipse cx="17" cy="43" rx="10" ry="13"/><ellipse cx="37" cy="25" rx="10" ry="14"/><ellipse cx="63" cy="25" rx="10" ry="14"/><ellipse cx="83" cy="43" rx="10" ry="13"/></g>']);
  let art='';
  tiles.forEach((pic,i)=>{
@@ -3358,9 +3492,9 @@ function treasurePuzzle(){
     art+='<rect x="'+x+'" y="'+y+'" width="55" height="49" rx="10" fill="'+(i===start?'#ffd675':'#f4e7cd')+'"/><g transform="translate('+(x+6)+' '+(y+3)+') scale(.43)">'+pic[1]+'</g>';
  });
  steps.forEach((step,i)=>{
-    art+='<path transform="translate('+(94+i*56)+' 178) rotate('+mapSteps.indexOf(step)*90+')" stroke="#2a705f" stroke-width="6" d="M0 12V-12M-10 -2L0 -12L10 -2"/>';
+    art+='<path transform="translate('+(54+i*48)+' 178) rotate('+mapSteps.indexOf(step)*90+')" stroke="#2a705f" stroke-width="6" d="M0 12V-12M-10 -2L0 -12L10 -2"/>';
  });
- const choices=shuffle([tiles[at],tiles[visited[1]],tiles[visited[2]]]);
+ const choices=shuffle([tiles[at],tiles[visited[3]],tiles[visited[4]]]);
  return {task:'从爪印出发，跟着箭头去寻宝',art,height:196,alt:'地图从左到右、从上到下是'+tiles.map(t=>t[0]).join('、')+'。箭头依次向'+steps.map(s=>s[1]).join('、'),
     tip:'每个箭头走一格，最后停在哪里？',hint:'按下面的箭头，从左往右慢慢走',choices,answer:choices.indexOf(tiles[at])};
 }
@@ -3376,70 +3510,163 @@ function hidingPuzzle(){
  });
  return {task:'小猫躲进了哪个盒子？',tip:'点一点，看看小猫在不在里面',hint:'这里是空的，再找找看',choices,answer,other};
 }
-const mysteries=[threadPuzzle,treasurePuzzle,photoPuzzle];
-let challenge,lastMystery,deck=[];
-function detectivePuzzle(){
- if(!deck.length){
-    deck=shuffle(mysteries.slice());
-    if(deck[0]===lastMystery)deck.reverse();
+
+// An operation changes just one ring's peg or one sliding piece's first square.
+function shortestPlan(start,moves,done){
+ const seen=new Set([start.join()]),queue=[[start,[]]];
+ for(let head=0;head<queue.length;head++){
+    const [state,path]=queue[head];
+    if(done(state))return path;
+    for(const move of moves(state)){
+       const next=state.slice();next[move[0]]=move[1];
+       const key=next.join();
+       if(!seen.has(key)){seen.add(key);queue.push([next,path.concat([move])])}
+    }
  }
- lastMystery=deck.shift();
- return lastMystery();
+}
+function ringMoves(state){
+ const moves=[];
+ for(let disk=0;disk<3;disk++){
+    if(state.indexOf(state[disk])!==disk)continue;
+    for(let post=0;post<3;post++){
+       const top=state.indexOf(post);
+       if(top<0||top>disk)moves.push([disk,post]);
+    }
+ }
+ return moves;
+}
+function slidingPieces(grid){
+ return [...new Set('K'+grid.replaceAll('.',''))].map(letter=>{
+    const head=grid.indexOf(letter),step=grid[head+1]===letter?1:5;
+    return {head,step,len:1+(grid.lastIndexOf(letter)-head)/step};
+ });
+}
+function slideMoves(pieces,state){
+ const occupied=new Set(),moves=[];
+ pieces.forEach(({step,len},i)=>{
+    for(let j=0;j<len;j++)occupied.add(state[i]+j*step);
+ });
+ pieces.forEach(({step,len},i)=>{
+    const a=state[i],at=step===1?a%5:Math.floor(a/5);
+    for(const d of [-1,1]){
+       for(let k=d;at+k>=0&&at+k+len<=5;k+=d){
+          const next=a+k*step;
+          if(occupied.has(next+(d>0?len-1:0)*step))break;
+          moves.push([i,next]);
+       }
+    }
+ });
+ return moves;
+}
+function starLights(presses){
+ let lights=511;
+ for(let i=0;i<9;i++)if(presses>>i&1){
+    for(let j=0;j<9;j++)if(Math.abs(j%3-i%3)+Math.abs(Math.floor(j/3)-Math.floor(i/3))<=1)lights^=1<<j;
+ }
+ return lights;
+}
+const pipeDir=[-4,1,4,-1];
+function turnPipe(mask){return (mask<<1&15)|(mask>>3)}
+function pipeSolution(route){
+ const cells=Array(16).fill(0);
+ route.forEach((i,n)=>{
+    const back=n?route[n-1]-i:-1,front=n<route.length-1?route[n+1]-i:1;
+    cells[i]=(1<<pipeDir.indexOf(back))|(1<<pipeDir.indexOf(front));
+ });
+ return cells;
+}
+function waterPath(cells){
+ const wet=new Map();
+ let pos=0,inlet=8;
+ while(cells[pos]&inlet&&!wet.has(pos)){
+    wet.set(pos,inlet);
+    const out=cells[pos]^inlet;
+    if(pos===15&&out===2)return {wet,done:wet.size===cells.filter(Boolean).length};
+    const step=pipeDir[Math.log2(out)];
+    if(Math.abs(pos%4-(pos+step)%4)>1)break;
+    inlet=turnPipe(turnPipe(out));pos+=step;
+ }
+ return {wet,done:false};
+}
+
+const slideLayouts=[
+ '..EEE..BF.KKBF.AGCCDAG..D','ECC..EGGBFKKDBF..D....AAA','GEEB.G.FB.KKF..DDC....CAA',
+ 'B.FFEB.DGEKKDG...CC...AAA','..FAA..F.GKKE.GCCE.B..DDB','.CCC..FFF.KKDG.EBDG.EBAA.',
+ 'GGECC..EF.KK.FBADDDBA....','C.GG.C.F..KKFA..EEA.BBDD.'
+];
+const pipeRoutes=[
+ [0,1,2,6,5,4,8,9,13,14,15],[0,4,8,12,13,9,5,6,7,11,15],
+ [0,1,2,6,5,4,8,9,10,11,15],[0,1,5,6,7,11,10,9,13,14,15],
+ [0,4,8,9,5,1,2,6,10,11,15],[0,4,8,12,13,9,5,6,10,11,15],
+ [0,4,8,9,13,14,10,6,7,11,15],[0,1,5,4,8,9,10,6,7,11,15],
+ [0,4,5,1,2,3,7,6,10,11,15],[0,4,5,9,10,6,2,3,7,11,15],
+ [0,1,5,9,8,12,13,14,10,11,15],[0,1,5,4,8,9,13,14,10,11,15]
+];
+function gameDeck(values){
+ let last,bag=[];
+ return ()=>{
+    if(!bag.length){
+       bag=shuffle(values.slice());
+       if(bag[0]===last)bag.reverse();
+    }
+    return last=bag.shift();
+ };
+}
+const nextSlide=gameDeck(slideLayouts),nextPipe=gameDeck(pipeRoutes);
+const gameSets={
+ easy:{pond:pondGame,pairs:pairGame,drums:drumGame,tiles:tileGame,seek:hideGame},
+ hard:{slide:slideGame,tower:towerGame,pipes:pipeGame,stars:starGame,trail:trailGame}
+};
+const drawGame={easy:gameDeck(Object.keys(gameSets.easy)),hard:gameDeck(Object.keys(gameSets.hard))};
+const gameBox=el('activity'),gameTitle=el('question'),gameNote=el('feedback'),gameHint=el('nudge'),gameReplay=el('replay');
+let challenge;
+const gameIcon=(art,view='0 0 100 100')=>'<svg aria-hidden="true" viewBox="'+view+'">'+art+'</svg>';
+function doorButton(name,html,press,container=gameBox){
+ const b=document.createElement('button');
+ b.innerHTML=html;b.setAttribute('aria-label',name);
+ b.onclick=e=>{if(challenge&&!challenge.won&&!b.disabled)press(b,e)};
+ container.append(b);return b;
+}
+function gameAfter(ms,fn){
+ const round=challenge;
+ clearTimeout(round.timer);
+ round.timer=setTimeout(()=>{if(challenge===round&&!round.won)fn()},ms);
+}
+function gameTools(replay,hint,label='重来'){
+ gameReplay.hidden=!replay;gameReplay.onclick=replay;
+ gameReplay.querySelector('span').textContent=label;
+ gameHint.hidden=!hint;gameHint.onclick=hint;
+}
+function doorWin(message,delay=900){
+ const round=challenge;
+ if(!round||round.won)return;
+ clearTimeout(round.timer);round.won=true;
+ gameNote.textContent=message;el('puzzle').classList.add('solved');
+ unlockDoor(round.gate,round.after);
+ setTimeout(()=>{if(quiz.open&&challenge===round)quiz.close()},prefersQuiet?0:delay);
+}
+function clearDoorGame(){
+ clearTimeout(challenge?.timer);
+ el('answers').replaceChildren();el('answers').className='';
+ gameBox.replaceChildren();gameBox.className='';
+ gameTitle.replaceChildren();gameTitle.removeAttribute('aria-label');gameNote.textContent='';
+ el('puzzle').className='';gameTools(null,null);
 }
 function showRoles(){
  if(!challenge||challenge.won)return;
- clearTimeout(challenge.timer);
- el('puzzle').hidden=true;el('levels').hidden=false;
- el('question').replaceChildren();el('answers').replaceChildren();el('feedback').textContent='';
+ clearDoorGame();el('puzzle').hidden=true;el('levels').hidden=false;
  if(quiz.open)el('quizTitle').focus();
 }
-function displayQuestion(seek){
- const round=challenge;
- if(!round||round.won)return;
- clearTimeout(round.timer);
- const q=seek?(round.hide??=hidingPuzzle()):(round.mystery??=detectivePuzzle());
- const board=el('question'),answers=el('answers'),feedback=el('feedback');
+function playDoor(role){
+ if(!challenge||challenge.won)return;
+ clearDoorGame();challenge.role=role;
+ const name=drawGame[role](),classic=name==='seek'||name==='trail';
  el('levels').hidden=true;el('puzzle').hidden=false;
- el('puzzle').classList.toggle('seek',seek);
- el('replay').hidden=!seek;
- board.textContent=q.task;board.removeAttribute('aria-label');
- if(!seek)board.insertAdjacentHTML('beforeend','<svg role="img" aria-label="'+q.alt+'" viewBox="0 0 300 '+q.height+'">'+q.art+'</svg>');
- feedback.textContent=q.tip;
- answers.replaceChildren();answers.classList.remove('watch');
- q.choices.forEach(([name,art],i)=>{
-    const b=document.createElement('button');
-    b.setAttribute('aria-label',name);
-    b.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 '+(seek?165:100)+'">'+art+'</svg>';
-    b.onclick=()=>{
-       if(challenge!==round||round.won||b.disabled)return;
-       if(i!==q.answer){
-          feedback.textContent=q.hint;b.classList.add('retry');return;
-       }
-       round.won=true;
-       b.classList.add('correct');feedback.textContent=seek?'找到啦！门开了':'谜底揭晓，门开啦！';
-       unlockDoor(round.gate,round.after);
-       setTimeout(()=>{if(quiz.open&&challenge===round)quiz.close()},prefersQuiet?0:seek?950:480);
-    };
-    answers.append(b);
- });
- if(seek){
-    const buttons=answers.children;
-    for(const [i,b] of [...buttons].entries()){
-       b.disabled=true;
-       const from=i===q.answer?q.other:i===q.other?q.answer:i;
-       b.style.setProperty('--from',((from-i)*100)+'%');
-    }
-    buttons[q.answer].classList.add('jumper');
-    board.setAttribute('aria-label','看好小猫，它正躲进'+q.choices[q.answer][0]);
-    feedback.textContent='看好小猫，它要藏起来啦！';
-    answers.classList.add('watch');
-    round.timer=setTimeout(()=>{
-       answers.classList.remove('watch');board.removeAttribute('aria-label');
-       for(const b of buttons)b.disabled=false;
-       feedback.textContent=q.tip;
-    },prefersQuiet?2100:3600);
- }
- board.focus({preventScroll:true});
+ el('puzzle').className=classic?name:'play';
+ gameBox.hidden=classic;el('answers').hidden=!classic;
+ gameBox.className=name;
+ gameSets[role][name]();
+ gameTitle.focus({preventScroll:true});
 }
 function askDoor(g,after=null){
  if(quiz.open||!g||g.open||!player.cat||paws.napAt||!g.rooms.length)return;
@@ -3449,11 +3676,432 @@ function askDoor(g,after=null){
  el('quizTitle').textContent='打开'+spots[g.rooms[0]][0]+'的门';
  showRoles();quiz.showModal();
 }
-quiz.addEventListener('close',()=>{clearTimeout(challenge?.timer);challenge=null;clearInput();surface.focus({preventScroll:true});change()});
-el('easy').onclick=el('replay').onclick=()=>displayQuestion(true);
-el('hard').onclick=()=>displayQuestion(false);
+quiz.addEventListener('close',()=>{
+ if(quiz.open)return;
+ clearDoorGame();challenge=null;clearInput();surface.focus({preventScroll:true});change();
+});
+el('easy').onclick=()=>playDoor('easy');
+el('hard').onclick=()=>playDoor('hard');
 el('swapRole').onclick=showRoles;
-el('tracker').onclick=()=>mapOpen();
+el('cycleGame').onclick=()=>playDoor(challenge.role);
+el('puzzle').addEventListener('click',e=>{if(challenge?.won)e.stopPropagation()},true);
+
+function pictureAnswers(q,seek,correct){
+ const answers=el('answers');
+ answers.replaceChildren();
+ q.choices.forEach(([name,art],i)=>{
+    doorButton(name,gameIcon(art,'0 0 100 '+(seek?165:100)),b=>{
+       if(i!==q.answer){gameNote.textContent=q.hint;b.classList.add('retry');return}
+       b.classList.add('correct');
+       for(const child of answers.children)child.disabled=true;
+       correct();
+    },answers);
+ });
+}
+function hideGame(){
+ const q=hidingPuzzle(),answers=el('answers');
+ gameTitle.textContent=q.task;
+ function watch(){
+    pictureAnswers(q,true,()=>doorWin('找到啦！门开了',950));
+    [...answers.children].forEach((b,i)=>{
+       b.disabled=true;
+       const from=i===q.answer?q.other:i===q.other?q.answer:i;
+       b.style.setProperty('--from',((from-i)*100)+'%');
+    });
+    answers.children[q.answer].classList.add('jumper');
+    gameTitle.setAttribute('aria-label','看好小猫，它正躲进'+q.choices[q.answer][0]);
+    gameNote.textContent='看好小猫，它要藏起来啦！';
+    answers.classList.add('watch');
+    gameAfter(prefersQuiet?2100:3600,()=>{
+       answers.classList.remove('watch');gameTitle.removeAttribute('aria-label');
+       for(const b of answers.children)b.disabled=false;
+       gameNote.textContent=q.tip;
+    });
+ }
+ gameTools(watch,null,'重看');watch();
+}
+function trailGame(){
+ const clues=[threadPuzzle(),treasurePuzzle(),photoPuzzle()];
+ function stage(i){
+    const q=clues[i];
+    gameTitle.innerHTML='<span class="trailMarks" aria-label="寻宝第'+(i+1)+'关，共三关">'+
+      clues.map((_,k)=>'<i class="'+(k<=i?'lit':'')+'"></i>').join('')+'</span>'+q.task+
+      '<svg role="img" aria-label="'+q.alt+'" viewBox="0 0 300 '+q.height+'">'+q.art+'</svg>';
+    gameNote.textContent=q.tip;
+    pictureAnswers(q,false,()=>{
+       if(i===2)return doorWin('三个线索都找到了！');
+       gameNote.textContent=i?'找到照片了，看看是谁？':'拿到钥匙了，出发寻宝！';
+       gameAfter(700,()=>{stage(i+1);gameTitle.focus({preventScroll:true})});
+    });
+ }
+ stage(0);
+}
+
+function pondGame(){
+ gameTitle.textContent='帮小橘猫捞小鱼';
+ gameNote.textContent='点一点游动的小鱼，把它们送给小猫';
+ gameBox.innerHTML=gameIcon(
+    '<path fill="#a8db96" d="M0 0H300V86Q276 106 237 82Q144 47 62 90Q24 105 0 88Z"/>'+
+    '<path fill="#77b477" d="M0 86Q-4 54 26 72Q14 47 55 68Q50 29 85 73L99 77Q41 106 0 95M224 75Q243 42 249 67Q267 30 278 60Q288 39 300 45V88Z"/>'+
+    '<g transform="translate(105 2) scale(.9)">'+puzzleCat(0,1)+'</g>'+
+    '<rect x="83" y="69" width="134" height="19" rx="7" fill="#eeb779" stroke="#ae6e43" stroke-width="3"/>'+
+    '<path stroke="#fff1d2" stroke-width="14" d="M121 70H130M170 70H179"/>'+
+    '<path stroke="white" opacity=".65" stroke-width="4" d="M90 109H123M173 105H191M17 182H37M127 202H164M276 165H292M212 255H242"/>'+
+    '<g fill="#d0fcff" opacity=".7"><circle cx="52" cy="110" r="5"/><circle cx="243" cy="182" r="4"/><circle cx="137" cy="164" r="3"/><circle cx="180" cy="157" r="6"/><circle cx="115" cy="251" r="6"/></g>'+
+    '<path fill="#58b596" d="M28 245L56 225A34 26 0 1 0 54 254ZM277 111L248 124A33 19 0 1 0 251 97Z"/>'+
+    '<g transform="translate(4 200) scale(.39)">'+pictureSet[3][1]+'</g>','0 0 300 270');
+ const colors=shuffle([['#ff8647','#b74d37'],['#4d89e9','#24529d'],['#ff7186','#c23b69'],['#ffcf38','#dc862c']]);
+ let eaten=0;
+ colors.forEach(([body,fin],i)=>{
+    const fish=pictureSet[2][1].replace('#46a9cf',body).replace('#1579a3',fin);
+    const b=doorButton('小鱼 '+(i+1),gameIcon(fish),()=>{
+       b.disabled=true;
+       const dx=gameBox.clientWidth*.5-b.offsetLeft-b.offsetWidth/2,dy=gameBox.clientHeight*.2-b.offsetTop-b.offsetHeight/2;
+       if(!prefersQuiet)b.animate?.([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(.28)',opacity:0}],{duration:520,easing:'ease-in'});
+       if(++eaten===4)doorWin('喵！小猫吃饱啦');
+       else gameNote.textContent=eaten===3?'还差一条啦！':'再捞一条给小猫吧';
+    });
+    b.style.left=(i%2?51:10)+'%';b.style.top=(i<2?38:68)+'%';
+    b.firstChild.style.animationDelay=(-i*.77)+'s';
+    if(i===0||i===3)b.style.setProperty('--face','-1');
+ });
+}
+function pairGame(){
+ gameTitle.textContent='翻一翻，找出三对好朋友';
+ const icons=pictureChoices(),order=shuffle([0,0,1,1,2,2]);
+ const cards=order.map((v,i)=>doorButton(icons[v][0],gameIcon(icons[v][1]),()=>turn(i)));
+ let first=-1,matched=0,busy=true;
+ function show(i,face){
+    cards[i].classList.toggle('face',face);
+    cards[i].setAttribute('aria-label',face?icons[order[i]][0]:'第'+(i+1)+'张牌，背面');
+ }
+ function turn(i){
+    if(busy||first===i)return;
+    show(i,true);
+    if(first<0){first=i;gameNote.textContent='另一张藏在哪儿？';return}
+    const prev=first;first=-1;
+    if(order[i]===order[prev]){
+       for(const n of [i,prev]){cards[n].disabled=true;cards[n].classList.add('paired')}
+       if(++matched===3)return doorWin('好朋友都找到啦！');
+       gameNote.textContent='配对成功，再找一对';
+    }else{
+       busy=true;gameNote.textContent='看清楚，再试一次';
+       gameAfter(950,()=>{show(i,false);show(prev,false);busy=false;gameNote.textContent='翻两张一样的牌'});
+    }
+ }
+ function peek(){
+    first=-1;busy=true;gameNote.textContent='记住朋友们藏在哪里';
+    cards.forEach((b,i)=>show(i,true));
+    gameAfter(2400,()=>{
+       cards.forEach((b,i)=>{if(!b.disabled)show(i,false)});
+       busy=false;gameNote.textContent='翻两张一样的牌';
+    });
+ }
+ gameTools(peek,null,'再看');peek();
+}
+function drumGame(){
+ gameTitle.textContent='跟小猫一起拍小鼓';
+ const order=shuffle([0,1,2]);if(Math.random()<.5)order[2]=order[0];
+ const drumIcons=shuffle([1,3,7]).map(n=>pictureSet[n]);
+ let count=2,at=0,watching=true;
+ gameBox.innerHTML=gameIcon(puzzleCat(2,0));
+ const pads=drumIcons.map(([name,art],i)=>doorButton(name+'鼓',gameIcon(art),b=>{
+    if(watching)return;
+    if(i!==order[at]){
+       watching=true;gameNote.textContent='我们慢一点，再看一遍';
+       gameAfter(800,play);return;
+    }
+    for(const pad of pads)pad.classList.toggle('lit',pad===b);
+    at++;
+    if(at===count){
+       if(count===3)return doorWin('小鼓手，配合得真好！');
+       count=3;gameNote.textContent='好棒！再多拍一下';watching=true;
+       gameAfter(900,play);
+    }else{
+       gameNote.textContent='对啦，下一面呢？';
+       gameAfter(300,()=>b.classList.remove('lit'));
+    }
+ }));
+ function play(){
+    watching=true;at=0;
+    pads.forEach(b=>{b.disabled=true;b.classList.remove('lit');b.removeAttribute('aria-pressed')});
+    let i=0;
+    function beat(){
+       if(i===count){
+          gameNote.textContent='轮到你了，照刚才的顺序点';
+          pads.forEach(b=>{b.disabled=false;b.removeAttribute('aria-pressed')});
+          watching=false;return;
+       }
+       const j=order[i++],b=pads[j];
+       gameNote.textContent='看小猫拍鼓 · '+drumIcons[j][0];
+       b.classList.add('lit');b.setAttribute('aria-pressed','true');
+       gameBox.firstChild.style.left=[18,50,82][j]+'%';
+       gameAfter(790,()=>{
+          b.classList.remove('lit');b.setAttribute('aria-pressed','false');
+          gameAfter(230,beat);
+       });
+    }
+    gameNote.textContent='看好亮起来的小鼓';gameAfter(520,beat);
+ }
+ gameTools(play,null,'重看');play();
+}
+function tileGame(){
+ gameTitle.textContent='拼回小猫的照片';
+ const scene='<rect width="200" height="200" fill="#b8e6fd"/><g transform="translate(5 5) scale(.57)">'+pictureSet[7][1]+'</g>'+
+    '<path fill="white" d="M128 46Q116 27 137 28C140 7 170 14 170 28Q196 28 186 46Z"/>'+
+    '<path fill="#97ca77" d="M0 103Q32 73 99 110Q144 85 200 97V200H0Z"/>'+
+    '<path fill="#68b19d" d="M0 155Q82 119 200 165V200H0Z"/>'+
+    '<g transform="translate(34 37) scale(1.32)">'+puzzleCat(chooseOne([0,1,2]),chooseOne([0,1,2]))+'</g>'+
+    '<g transform="translate(5 124) scale(.58)">'+pictureSet[6][1]+'</g>'+
+    '<g transform="translate(145 130) scale(.52)">'+pictureSet[3][1]+'</g>'+
+    '<path stroke="#fff6ae" stroke-width="5" d="M54 181L58 173M66 181V172M148 187L151 180"/>';
+ const initial=chooseOne([[1,3,0,2],[2,0,3,1],[3,2,0,1],[2,3,1,0]]);
+ let pos=[0,1,2,3],held=-1,busy=true;
+ const tiles=pos.map(i=>doorButton('照片碎片 '+(i+1),gameIcon(scene,(i%2*100)+' '+(i>1?100:0)+' 100 100'),()=>pick(i)));
+ function layout(){
+    tiles.forEach((b,i)=>{
+       b.style.left=(pos[i]%2*50)+'%';b.style.top=(pos[i]>1?50:0)+'%';
+       b.classList.toggle('chosen',held===i);b.classList.remove('suggest');
+       b.setAttribute('aria-label',['太阳','白云','蘑菇','小花'][i]+'，现在在'+['左上','右上','左下','右下'][pos[i]]);
+    });
+ }
+ function pick(i){
+    if(busy)return;
+    if(held<0){held=i;gameNote.textContent='再点一块，交换位置'}
+    else{
+       [pos[i],pos[held]]=[pos[held],pos[i]];held=-1;
+       gameNote.textContent='再拼拼看';
+       if(pos.every((p,k)=>p===k))doorWin('小猫的照片拼好啦！');
+    }
+    layout();
+ }
+ function preview(){
+    if(!busy)initial.splice(0,4,...pos);
+    pos=[0,1,2,3];busy=true;held=-1;layout();
+    gameNote.textContent='看一看小猫的照片';
+    gameAfter(1900,()=>{pos=initial.slice();layout();busy=false;gameNote.textContent='点两块图片，让它们交换位置'});
+ }
+ gameTools(preview,()=>{
+    if(busy)return;
+    const n=pos.findIndex((p,i)=>p!==i);
+    held=-1;layout();
+    tiles[n].classList.add('suggest');tiles[pos.indexOf(n)].classList.add('suggest');
+    gameNote.textContent='把亮起来的两块换一换';
+ },'看图');
+ preview();
+}
+
+function towerGame(){
+ const origin=chooseOne([0,2]),goal=2-origin,side=['左','中','右'],flavors=['草莓','蓝莓','蜂蜜'];
+ let state,held;
+ gameTitle.textContent='把三层甜甜圈搬到星星柱';
+ gameBox.innerHTML=gameIcon('<path fill="white" opacity=".65" d="M6 77Q-8 58 15 56C19 31 50 33 56 55Q68 49 74 57Q97 56 91 77ZM228 68Q217 55 236 54C244 28 265 32 268 45Q293 42 291 68Z"/>'+
+    '<path fill="#b2d994" d="M0 167Q94 106 169 155Q237 123 300 142V215H0Z"/><path fill="#83bc79" d="M0 175Q95 145 237 168L300 153V215H0Z"/>'+
+    '<rect x="10" y="174" width="280" height="18" rx="8" fill="#a66340"/><rect x="10" y="171" width="280" height="13" rx="6" fill="#fad393"/>','0 0 300 215');
+ const posts=side.map((s,p)=>{
+    const b=doorButton('',p===goal?gameIcon('<path fill="#ffd94e" stroke="#a06422" stroke-width="6" d="M50 6L64 34L95 39L72 61L78 92L50 77L22 92L28 61L5 39L36 34Z"/><path stroke="white" stroke-width="6" d="M35 43H44L51 29"/>'):'',()=>tap(p));
+    b.className='peg'+(p===goal?' target':'');return b;
+ });
+ const rings=flavors.map((f,d)=>{
+    const ring=document.createElement('span');ring.className='donut donut'+d;
+    ring.style.width=(17+d*6.5)+'%';gameBox.append(ring);return ring;
+ });
+ function render(){
+    posts.forEach((b,p)=>{
+       const stack=flavors.filter((f,d)=>state[d]===p),active=held>=0&&state[held]===p;
+       b.classList.remove('suggest');b.setAttribute('aria-pressed',String(active));
+       b.setAttribute('aria-label',side[p]+'柱'+(goal===p?'，星星目标':'')+'，'+(stack.join('、')||'空'));
+       b.classList.toggle('canDrop',held>=0&&ringMoves(state).some(m=>m[0]===held&&m[1]===p));
+    });
+    rings.forEach((r,d)=>{
+       r.style.left=(state[d]*100/3+100/6)+'%';
+       r.style.top=(d===held?16:73-state.slice(d+1).filter(p=>p===state[d]).length*13)+'%';
+       r.classList.toggle('raised',d===held);
+    });
+ }
+ function start(){
+    state=[origin,origin,origin];held=-1;render();
+    gameNote.textContent='点柱子拿起顶层，大圈不能压小圈';
+ }
+ const done=a=>a.every(i=>i===goal);
+ function tap(p){
+    if(held<0){
+       held=state.indexOf(p);render();
+       gameNote.textContent=held<0?'先点有甜甜圈的柱子':'点另一根柱子，放下'+flavors[held]+'圈';return;
+    }
+    const from=state[held],ring=rings[held];
+    if(p===from){held=-1;render();gameNote.textContent='这次拿哪个？';return}
+    if(!ringMoves(state).some(m=>m[0]===held&&m[1]===p)){
+       gameNote.textContent='放不下，大圈要放在小圈下面';return;
+    }
+    state[held]=p;held=-1;render();
+    if(!prefersQuiet)ring.animate?.([{left:(from*100/3+100/6)+'%',top:'16%'},{left:ring.style.left,top:'12%'},{left:ring.style.left,top:ring.style.top}],{duration:420,easing:'ease-in-out'});
+    gameNote.textContent=state[2]===goal?'让小圈叠在大圈上面':'借中间的柱子，把大圈先送过去';
+    if(done(state))doorWin('甜甜圈搬好啦！');
+ }
+ gameTools(start,()=>{
+    held=-1;render();
+    const [d,to]=shortestPlan(state,ringMoves,done)[0];
+    posts[state[d]].classList.add('suggest');
+    gameNote.textContent='先点'+side[state[d]]+'柱，拿'+flavors[d]+'圈放到'+side[to]+'柱';
+ });start();
+}
+function slideGame(){
+ const pieces=slidingPieces(nextSlide()),moves=s=>slideMoves(pieces,s),done=s=>s[0]===13;
+ const markers=shuffle(pictureSet.filter(p=>p[0]!=='小鱼'));
+ const prompt='顺着木箱拖动，也可点木箱再点亮格';
+ let state,held,drag;
+ gameTitle.textContent='推开木箱，让小猫吃到右边的鱼';
+ gameBox.innerHTML=gameIcon(pictureSet[2][1]);
+ const blocks=pieces.map(({step,len},i)=>{
+    const b=doorButton('',gameIcon(i?markers[i-1][1]:puzzleCat(0,0)),(b,e)=>{
+       if(e.detail&&b.moved)return;
+       select(held===i?-1:i);
+    });
+    b.className='block '+(step===1?'wide':'tall')+(i?'':' kitten');
+    b.style.width=(step===1?len:1)*20+'%';b.style.height=(step===5?len:1)*20+'%';
+    b.onkeydown=e=>{
+       const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key];
+       if(!delta||Math.abs(delta)!==step||challenge?.won)return;
+       e.preventDefault();
+       if(moves(state).some(([n,to])=>n===i&&to===state[i]+delta))move(i,state[i]+delta);
+    };
+    b.onpointerdown=e=>{
+       if(!e.isPrimary||e.button!==0||challenge?.won)return;
+       b.moved=false;
+       const options=moves(state).filter(([n])=>n===i).map(m=>m[1]);
+       drag={id:e.pointerId,start:step===1?e.clientX:e.clientY,cell:gameBox.clientWidth/5,
+          lo:Math.min(state[i],...options),hi:Math.max(state[i],...options),to:state[i]};
+       b.setPointerCapture(e.pointerId);
+    };
+    b.onpointermove=e=>{
+       if(e.pointerId!==drag?.id)return;
+       const change=(step===1?e.clientX:e.clientY)-drag.start;
+       if(!b.moved&&Math.abs(change)<5)return;
+       if(!b.moved){select(i);b.classList.add('drag');b.moved=true}
+       const a=state[i],offset=clip(change/drag.cell,(drag.lo-a)/step,(drag.hi-a)/step);
+       drag.to=a+Math.round(offset)*step;
+       b.style[step===1?'left':'top']=((step===1?a%5:Math.floor(a/5))+offset)*20+'%';
+    };
+    b.onpointerup=b.onpointercancel=e=>{
+       if(e.pointerId!==drag?.id)return;
+       const to=drag.to;drag=null;
+       if(!b.moved)return;
+       b.classList.remove('drag');
+       if(to!==state[i]&&e.type==='pointerup')move(i,to);
+       else render();
+    };
+    return b;
+ });
+ function place(b,k){b.style.left=k%5*20+'%';b.style.top=Math.floor(k/5)*20+'%'}
+ function render(){
+    blocks.forEach((b,i)=>{
+       const k=state[i];place(b,k);
+       const what=i?markers[i-1][0]+'木箱':'小猫';
+       b.setAttribute('aria-label',what+'，'+(pieces[i].step===1?'横向':'竖向')+'，第'+(Math.floor(k/5)+1)+'行第'+(k%5+1)+'列');
+    });
+ }
+ function select(i,hint){
+    gameBox.querySelectorAll('.drop').forEach(b=>b.remove());held=i;
+    blocks.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+    gameNote.textContent=prompt;
+    if(i<0)return;
+    const {step,len}=pieces[i],options=moves(state).filter(m=>m[0]===i);
+    if(!options.length){gameNote.textContent='这边卡住了，先挪开别的木箱';return}
+    gameNote.textContent=hint===undefined?'沿箭头移动，点亮格也可以':'把选中的'+(i?'箱子':'小猫')+'移到金色箭头';
+    for(const [,to] of options){
+       const forward=to>state[i],angle=(step===5?90:0)+(forward?0:180);
+       const name=step===5?(forward?'下':'上'):(forward?'右':'左');
+       const b=doorButton('向'+name+'移'+Math.abs(to-state[i])/step+'格',gameIcon('<path d="M19 50H80M55 23L82 50L55 77" stroke="currentColor" stroke-width="12"/>'),()=>move(i,to));
+       b.className='drop'+(hint===to?' suggest':'');b.firstChild.style.transform='rotate('+angle+'deg)';
+       place(b,to+(forward?(len-1)*step:0));
+    }
+ }
+ function move(i,to){
+    if(!moves(state).some(m=>m[0]===i&&m[1]===to))return;
+    state[i]=to;render();select(-1);
+    blocks[i].focus({preventScroll:true});
+    if(done(state))doorWin('小猫吃到小鱼啦！');
+ }
+ function start(){state=pieces.map(p=>p.head);render();select(-1)}
+ gameTools(start,()=>select(...shortestPlan(state,moves,done)[0]));start();
+}
+
+function pipeGame(){
+ const route=nextPipe(),target=pipeSolution(route);
+ const initial=target.slice(),angles=Array(16).fill(0);
+ for(const i of shuffle(route.slice()).slice(0,8)){
+    const turns=(target[i]===5||target[i]===10)?1:chooseOne([1,1,2,3]);
+    for(let t=0;t<turns;t++)initial[i]=turnPipe(initial[i]);
+ }
+ const bends=[3,6,12,9];
+ let cells;
+ gameTitle.textContent='接好所有水管，把水送给小鱼';
+ gameBox.innerHTML=gameIcon('<path fill="#2f9ede" d="M49 4Q17 44 17 60A33 33 0 0 0 83 60Q83 43 49 4"/><path stroke="#cff7ff" stroke-width="8" d="M32 63L35 54"/>')+gameIcon(pictureSet[2][1]);
+ const buttons=target.map((v,i)=>{
+    if(!v){
+       const plant=document.createElement('span');
+       plant.innerHTML=gameIcon(chooseOne([pictureSet[3],pictureSet[5],pictureSet[6]])[1]);
+       gameBox.append(plant);return;
+    }
+    const bend=bends.includes(v),path=bend?'M50 -2V25Q50 50 75 50H102':'M-2 50H102';
+    return doorButton('',gameIcon('<path stroke="#508371" stroke-width="45" d="'+path+'"/><path stroke="#f7ffec" stroke-width="34" d="'+path+'"/><path class="stream" stroke-width="20" d="'+path+'"/><path class="drops" stroke-width="5" stroke-dasharray="7 18" d="'+path+'"/>'),()=>{
+       cells[i]=turnPipe(cells[i]);angles[i]+=90;render();
+    });
+ });
+ function render(){
+    const {wet,done}=waterPath(cells);
+    buttons.forEach((b,i)=>{
+       if(!b)return;
+       b.firstChild.style.transform='rotate('+angles[i]+'deg)';
+       b.classList.toggle('wet',wet.has(i));b.classList.remove('suggest');
+       const start=bends.includes(target[i])?0:3;
+       b.classList.toggle('reverse',wet.get(i)!==(1<<((start+angles[i]/90)%4)));
+       const ports=['上','右','下','左'].filter((_,j)=>cells[i]>>j&1).join('');
+       b.setAttribute('aria-label','第'+(Math.floor(i/4)+1)+'行第'+(i%4+1)+'列，'+ports+'相连'+(wet.has(i)?'，有水':''));
+    });
+    gameNote.textContent='从左上的水滴出发，点水管转弯';
+    if(done)doorWin('水流通了，小鱼回来啦！');
+ }
+ function start(){
+    cells=initial.slice();
+    cells.forEach((v,i)=>{angles[i]=v===10?0:v===5?90:bends.indexOf(v)*90});
+    render();
+ }
+ gameTools(start,()=>{
+    const next=route.find(i=>target[i]!==cells[i]);
+    buttons.forEach((b,i)=>b?.classList.toggle('suggest',i===next));
+    gameNote.textContent='转动第'+(Math.floor(next/4)+1)+'行第'+(next%4+1)+'列亮起的水管';
+ });start();
+}
+function starGame(){
+ const places=['左上','上方','右上','左边','中间','右边','左下','下方','右下'];
+ const todo=shuffle([0,1,2,3,4,5,6,7,8]).slice(0,chooseOne([4,5]));
+ const initial=todo.reduce((v,i)=>v|(1<<i),0);
+ let presses;
+ gameTitle.textContent='让九颗小星星一起亮起来';
+ const art=gameIcon('<path class="starBody" stroke-width="4" d="M44 12Q50 0 56 12L66 30L87 34Q99 37 90 47L76 62L78 83Q79 94 69 90L50 80L31 90Q20 95 22 83L24 62L9 47Q0 37 13 34L34 30Z"/>'+
+    '<path stroke="#fff" opacity=".6" stroke-width="5" d="M19 42L33 39"/><g class="awake"><path stroke="#653748" stroke-width="5" d="M36 49V54M64 49V54M44 59Q50 65 56 59"/><path stroke="#fa9567" stroke-width="6" d="M29 59H33M67 59H71"/></g><path class="asleepStar" stroke="#493e78" stroke-width="5" d="M29 51Q35 58 41 51M59 51Q65 58 71 51"/>');
+ const stars=Array.from({length:9},(_,i)=>doorButton('',art,()=>{
+    presses^=1<<i;render();
+ }));
+ function render(){
+    const lit=starLights(presses);
+    stars.forEach((b,i)=>{
+       const glowing=!!(lit>>i&1);
+       b.classList.remove('suggest');b.setAttribute('aria-pressed',String(glowing));
+       b.setAttribute('aria-label',places[i]+'的星星，'+(glowing?'亮':'暗'));
+    });
+    gameNote.textContent='点一颗，它和上下左右都会变亮或变暗';
+    if(lit===511)doorWin('夜空亮起来啦！');
+ }
+ function start(){presses=initial;render()}
+ gameTools(start,()=>{
+    const next=stars.findIndex((_,i)=>presses>>i&1);
+    stars.forEach((b,i)=>b.classList.toggle('suggest',i===next));
+    gameNote.textContent='先点'+places[next]+'的星星，看看旁边的变化';
+ });start();
+}
 
 // Keep the baked wood, glass, handles and reflections. The mesh has two spare bytes per vertex.
 const leafMatrices=new Float32Array(4*PLAN.hunt.leaves.length);
@@ -3608,7 +4256,7 @@ function note(s,ms=2250){
 function intro(){
  const h=el('hint');clearTimeout(hintTimer);
  const items=viewing?['拖动环顾',mobileUI()?'双指缩放':'滚轮缩放','户型图换房间']:overhead?(mobileUI()?['拖动旋转','双指平移缩放','点地面进入']:['拖动旋转','滚轮缩放','点击地面进入']):player.cat?['抬头跳高处','向前钻桌底','点家具跳上去']:(mobileUI()?['摇杆移动','拖动环顾','靠近家具点跳跃']:['<kbd>W A S D</kbd> 移动','拖动环顾','点击地面行走']);
- if(chasing())items.splice(0,3,mobileUI()?'摇杆跑动':'WASD 移动','靠近吃饼干','答题开门');
+ if(chasing())items.splice(0,3,mobileUI()?'摇杆跑动':'WASD 移动','靠近吃饼干','闯关开门');
  if(paws.napAt)items.splice(0,3,'拖动环顾','切换视角',viewing||overhead?'返回室内起床':'起床后继续走动');
  h.innerHTML=items.map(x=>'<span>'+x+'</span>').join('<em></em>');
  h.classList.remove('fade');
@@ -4273,7 +4921,7 @@ function helpOpen(){
  if(!viewing&&!overhead){
     rows.splice(1,0,['跳上家具',mobileUI()?'靠近并朝向家具，点跳跃':'靠近并朝向家具，按空格']);
     rows.splice(2,0,['猫咪模式',mobileUI()?'点猫脸切换':'K'],['切换猫咪视角',mobileUI()?'点第三人称或第一人称':'Q'],['猫咪跳高或跳下','借家具逐级跳高，低头跳下'],['钻进桌底、床底','靠近时自动伏低'],['小猫打盹','跳上椅子后点「睡觉」，点「起床」伸懒腰'],['睡着时','可以转动镜头、切换视角，起床后才能移动和跳跃']);
-    if(player.cat)rows.unshift(['鱼饼干','跟着箭头找，走到或跳到旁边就能吃'],['金色轮廓','饼干藏在了物体后面'],['开门','先点小朋友的头像，再玩捉迷藏或当小侦探'],['离开房间','30 秒后门会自动关上'],['自由参观','点猫脸切换成人，再点回到小猫身边']);
+    if(player.cat)rows.unshift(['鱼饼干','跟着箭头找，多看看柜顶和高处'],['金色轮廓','饼干藏在了物体后面'],['开门','先选小朋友，玩通一个游戏就开门'],['离开房间','30 秒后门会自动关上'],['自由参观','点猫脸切换成人，再点回到小猫身边']);
     rows.push(['打开或关闭落地扇',mobileUI()?'轻点扇罩':'点击扇罩或按 E']);
  }
  if(!overhead)rows.push(['电视和电脑',mobileUI()?'轻点屏幕开关':'点击屏幕或对准后按 V']);
@@ -4780,7 +5428,7 @@ startHome().catch(()=>fail('未能打开场景，请重新载入。'));
        try{
           if(!index){
              key=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
-             const list=Uint8Array.from(atob("EtRfNOF3bmCzeklZOlZyVJniwTqdAfbz8Oa+eIUqswE+zKPq9bLc1P48Kxld1ZX/oa3N9Y2TZDVheeWIl7VbyHqwxbeK6sVto0oMpSFQ07EGw2NOQWO7hMu6WHkrop5WVQE8bhyhfN0uq0j2tOIdAW3ayHE42OfoPC8BxBomcwWOR7n+imP9QjxRiQaQyZGSS08da9lk7UDjuPqmDa7HNxc/clVEvZjcUNQxdbvg77ZnhBXUkBl0AalbWmBmgcRx6xbZR26FJQpdIpt87SOA4FLsTB3EhsS8vapbodzCrpejFQAhA8CZZjZ2F29Cj4iwrbzxoTEnepdF/JLK5yUfB91KqLJcVeIamnfMaDp1uCYMlNy5m/BHs8rjpF/qyIKM2YlrMUTpndCFet/YSUhKuyrKvDttz2PARPm3ivfxuaAMAS+ubKvAgLeQuMbzXnxrpMP88WCsLrR1JcgniRfadTaaBOTmV5/mXETlxxHtKXuvlNHDr9uLmtzK3HbGIUxO9dPRopkfCgv+G0yhP/2Jbn8vexTJS/sil9zpvTuDlRzhHZ93CWGgYblxKJOeEmAESOpPkHDEG4NVrCjgLB3OArE+qP9Fe8WPo2HERrlf1KYe3/ZBA0rh/2dT8MvtqQ=="),c=>c.charCodeAt(0));
+             const list=Uint8Array.from(atob("ZphomL+cGBNYLc2v1D0S9mcRBDoRN3U7Cobxt+KXvmwZ+PpHwlr8Q78ZI3u1t8WkeF+TUe6gVF5GMrAukKqRSN5KMhVgWiDUsjPtTdut6eYHJPQ81pAmPMvIA6eJRhoSeroifZcY/v1yBnq5VvJptHFaO8PF/R+aSxeJm9h2Sgf/jqw5jPyh3qS8rALHlHVYetok36Qw199trpnfZuZftc2w1qIjk0iNus4bIJW5OCeWjl9zbN6q+an7a7f7F3co0u/bV7LDIWjgKY1k8lyhFZZqoXG0A2tS9V4mV1IBAU+zfRtWsodidt5UNTLkQuZN5YfiK9bymqTXX3I1CbswB7Ddpda3tYS6lRlttkY+hEtuLXVy4jGdijhXAQwoOkP01RGsPUAuFBryLhQDz7ddSLC4423QoVRtpXiZ6o/qDH1GLR8VQm/0M4Y1PtQ3oogWNPqFBqMyoDcEAyh+lqUpP4p/R6LUHvWqyw/mlgBAdoRA/tyZ6sYr5+jPOS4Gd5TCRy2hFUeBrrgR6hZGKrrC9kzUFxCratEP//KgYheXuvilIxXNpN482XNyzHYcH1lBUuXLrrU/8Pa8bS/Lp/iUdDvAAFHGbFzJfxRIS2KrK5JHXH3M25BFWY8CkHJicA=="),c=>c.charCodeAt(0));
              const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:list.subarray(0,12),additionalData:encoder.encode('list:'+entry[0])},key,list.subarray(12));
              const decoded=JSON.parse(decoder.decode(plain));
              if(!Object.keys(decoded).length||!Object.keys(decoded).every((n,i)=>n==='part'+i)||entry[1]+Object.values(decoded).reduce((a,x)=>a+x[1],0)!==total)throw Error('Invalid index');
